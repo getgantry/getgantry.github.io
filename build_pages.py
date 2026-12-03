@@ -16,8 +16,8 @@ from build_docs import GITHUB
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://getgantry.github.io"
-UPDATED = "2026-11-23"
-APP_VERSION = "0.29.0"
+UPDATED = "2026-12-03"
+APP_VERSION = "0.31.0"
 # Features that are built on a branch but not merged yet. The pages show the text for the shipped state only when
 # the flag is True; flip a flag when its branch merges and rebuild.
 FLAGS = {
@@ -48,6 +48,7 @@ GUIDES = {
     "containers-on-external-drive": ("monthly", "0.7"),
     "docker-run-to-container": ("monthly", "0.7"),
     "scan-container-images-mac": ("monthly", "0.7"),
+    "dev-containers-apple-container": ("monthly", "0.7"),
 }
 # Commands in the guides and in the terminal walk-through of the Kubernetes page (key "k8s"). Not translated.
 GUIDE_CODE = {
@@ -99,6 +100,37 @@ GUIDE_CODE = {
                 "trivy image --input python-img --format spdx-json -o sbom.spdx.json",
         "gate": "grype oci-dir:python-img --fail-on high\necho $?",
     },
+    "dev-containers-apple-container": {
+        "file": "mkdir -p ~/projects/api/.devcontainer && cd ~/projects/api\n"
+                "printf 'flask==3.1.0\\n' > requirements.txt\n"
+                "cat > .devcontainer/devcontainer.json <<'EOF'\n"
+                "{\n"
+                "  // Python API with Flask\n"
+                "  \"name\": \"api\",\n"
+                "  \"image\": \"python:3.12-alpine\",\n"
+                "  \"forwardPorts\": [8000],\n"
+                "  \"containerEnv\": { \"FLASK_APP\": \"app.py\" },\n"
+                "  \"postCreateCommand\": \"pip install --no-cache-dir -r requirements.txt\",\n"
+                "  \"postStartCommand\": \"python --version\",\n"
+                "}\n"
+                "EOF",
+        "app": "cat > app.py <<'EOF'\n"
+               "from flask import Flask\n\n"
+               "app = Flask(__name__)\n\n\n"
+               "@app.get(\"/\")\n"
+               "def hello():\n"
+               "    return \"Hello from the dev container\\n\"\n"
+               "EOF",
+        "flask": "flask run --host 0.0.0.0 --port 8000",
+        "cli": "cd ~/projects/api\n"
+               "container run -d --name api-dev -p 8000:8000 \\\n"
+               "  -v \"$PWD\":/workspaces/api -w /workspaces/api \\\n"
+               "  -e FLASK_APP=app.py python:3.12-alpine sleep infinity\n"
+               "container exec api-dev pip install --no-cache-dir -r requirements.txt\n"
+               "container exec -d api-dev flask run --host 0.0.0.0 --port 8000\n"
+               "curl localhost:8000\n"
+               "container exec -it api-dev sh",
+    },
 }
 # Screenshots of features: key -> (section, path). Until the file exists, the page has a TODO-SCREENSHOT comment
 # in its place. Each release has its own folder under assets/shots/.
@@ -116,6 +148,14 @@ SHOTS = {
     "storage-pane": ("guide containers-on-external-drive, section #gantry", "assets/shots/0.27.0/storage-pane.png"),
     "cluster-overview": ("page apple-container-kubernetes, section #nodes", "assets/shots/0.27.0/cluster-overview.png"),
     "scan-sheet": ("guide scan-container-images-mac, section #gantry", "assets/shots/0.29.0/image-scan-sheet.png"),
+    "migrate": ("features #fleet; guide docker-desktop-to-apple-container #assistant", "assets/shots/0.31.0/migrate.png"),
+    "devc-plan": ("guide dev-containers-apple-container #open", "assets/shots/0.31.0/devcontainer-plan.png"),
+    "devc-run": ("features #containers; guide dev-containers-apple-container #run", "assets/shots/0.31.0/devcontainer-run.png"),
+    "ask": ("features #agents (Ask Gantry)", "assets/shots/0.31.0/ask.png"),
+    "domains": ("features #containers (local domain)", "assets/shots/0.31.0/domains.png"),
+    "undo": ("features #containers (Undo)", "assets/shots/0.31.0/undo.png"),
+    "volume-menu": ("features #volumes (volume menu)", "assets/shots/0.31.0/volume-menu.png"),
+    "backup-sheet": ("features #volumes (backup schedule)", "assets/shots/0.31.0/backup-sheet.png"),
 }
 # Rows of guide.table that the home page shows in the section "Command to control".
 HOME_COMMANDS = [0, 3, 4, 5, 12, 13, 27, 28]
@@ -484,6 +524,9 @@ def figures(t, names, root):
         "home_explain": ("home-explain", h["new"]["shot_explain_alt"], h["new"]["shot_explain_caption"]),
         "home_menubar": ("home-menubar", h["latest"]["shot_menubar_alt"], h["latest"]["shot_menubar_caption"]),
     }
+    r = h["r031"]["shots"]
+    all_figs.update({f"r031_{k}": (k, r[k]["alt"], r[k]["caption"])
+                     for k in ("migrate", "devc-run", "ask", "domains", "undo", "volume-menu", "backup-sheet")})
     return {name: shot(*all_figs[name], root, "            ", eager=(name == "home_hero"),
                        label=f'<span class="fig-n">{h["ia"]["fig"]} {i}</span>')
             for i, name in enumerate(names, 1)}
@@ -516,8 +559,9 @@ def render_features(langs, lang, t):
         faq_ld(url, [(q["q"], q["a"]) for q in t["home"]["faq"]["items"]]),
     ]
     ctx["ld"] = ld_dump(graph, "  ")
-    ctx["shots"] = figures(t, ["home_stats", "home_kube", "home_fleet", "home_overview", "home_usage", "home_explain",
-                               "home_menubar"], root)
+    ctx["shots"] = figures(t, ["home_stats", "r031_domains", "r031_undo", "r031_devc-run", "r031_volume-menu",
+                               "r031_backup-sheet", "home_kube", "home_fleet", "home_overview", "home_usage",
+                               "r031_migrate", "home_explain", "home_menubar", "r031_ask"], root)
     out = render(template("features.html"), ctx)
     # The strings link to sibling pages as seen from the home page; this page is one folder deeper.
     slugs = "|".join(re.escape(x) for x in sorted([*filter(None, PAGES), *GUIDES], key=len, reverse=True))
@@ -702,7 +746,8 @@ def sitemap(langs):
 def languages_section(langs):
     out = ["## Languages", "",
            "The home page, the apple/container guide, the Kubernetes page (with the Kubernetes on a Mac walk-through), "
-           "the comparison and the how-to guides (moving from Docker Desktop, external drives, docker run) are also "
+           "the comparison and the how-to guides (moving from Docker Desktop, external drives, docker run, image "
+           "scans, dev containers) are also "
            "available "
            "in these languages. Each language uses the same paths under its prefix, for example "
            f"{SITE}/de/apple-container/. The documentation is in English only.", ""]

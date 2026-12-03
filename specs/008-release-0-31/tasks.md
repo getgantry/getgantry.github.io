@@ -18,5 +18,5 @@ description: "Task list for the Gantry 0.31.0 site update"
 - [x] T010 Run `build_docs.py`, `build_pages.py`, `build_pages.py --check` and `scripts/check_links.py`. Result: 27 languages ok, 282 pages, 26369 links, 0 problems, 0 pages with `<ul id=`. The 2 TODO-SCREENSHOT markers are from 0.29.0 guides and are not part of this change
 - [x] T011 Local HTTP server: home, features, the new guide, the Docker Desktop guide and the comparison in 27 languages. Also the 0.31.0 WebP files, `llms.txt`, `llms-full.txt`, `sitemap.xml`. Result: 154 URLs. All return HTTP 200
 - [x] T012 Orca browser: home, features and the new guide in 27 languages (81 pages). Result: all images load and each page links to the new guide. The pages have no template markers and the console has no errors
-- [ ] T013 Open the PR. Do not merge before the 0.31.0 release
+- [x] T013 Open the PR. Do not merge before the 0.31.0 release. Result: PR #12 is open
 - [ ] T014 After the merge, send the changed URLs to IndexNow (coordinator)

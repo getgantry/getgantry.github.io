@@ -47,7 +47,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Gantry контролна табла са Docker и apple/container хостовима">
-  <meta property="article:modified_time" content="2026-11-23">
+  <meta property="article:modified_time" content="2026-12-03">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Прелазак са Docker Desktop-а на Apple container: команде, Compose, волумени и недостаци">
   <meta name="twitter:description" content="Прелазак са Docker Desktop-а на Apple-ов алат container на Mac-у: која docker команда одговара којој container команди, пренос слика, волумена и Compose датотека и шта још недостаје.">
@@ -68,7 +68,7 @@
       "description": "Прелазак са Docker Desktop-а на Apple-ов алат container на Mac-у: која docker команда одговара којој container команди, пренос слика, волумена и Compose датотека и шта још недостаје.",
       "url": "https://getgantry.github.io/sr/docker-desktop-to-apple-container/",
       "inLanguage": "sr",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-03",
       "image": "https://getgantry.github.io/assets/dashboard.png",
       "author": {
         "@type": "Organization",
@@ -157,6 +157,14 @@
             "@type": "Answer",
             "text": "Да. apple/container је отвореног кода под лиценцом Apache 2.0, а Gantry је под лиценцом MIT. Оба су бесплатна за предузећа било које величине."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Да ли Gantry може да копира моје слике и волумене из Docker Desktop у Apple container?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Датотека ▸ Пређи са Docker Desktop или OrbStack… копира означене слике и изабране волумене из Docker погона на apple/container хост, по једну операцију за сваку ставку, са напретком у Активности. Извор остаје непромењен."
+          }
         }
       ]
     },
@@ -182,41 +190,48 @@
         {
           "@type": "HowToStep",
           "position": 3,
+          "name": "Нека Gantry обави прелазак",
+          "text": "Gantry 0.31 има помоћника за прелазак. Чита стари погон и копира на apple/container. У извору ништа не зауставља, не мења нити уклања.",
+          "url": "https://getgantry.github.io/sr/docker-desktop-to-apple-container/#assistant"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
           "name": "Пренос слика",
           "text": "Слике из регистра: поново их повуците командом container image pull. Локалне слике које постоје само у Docker-у: сачувајте их у архиву и учитајте је. container image load чита OCI архиве, а новије верзије Docker-а командом docker save записују OCI распоред. Ако учитавање не успе, пошаљите слику у регистар и повуците је.",
           "url": "https://getgantry.github.io/sr/docker-desktop-to-apple-container/#images"
         },
         {
           "@type": "HowToStep",
-          "position": 4,
+          "position": 5,
           "name": "Пренос именованих волумена",
           "text": "Docker чува податке волумена унутар своје VM. Копирајте сваки волумен у tar датотеку помоћу краткотрајног контејнера, а затим га распакујте у нови apple/container волумен:",
           "url": "https://getgantry.github.io/sr/docker-desktop-to-apple-container/#volumes"
         },
         {
           "@type": "HowToStep",
-          "position": 5,
+          "position": 6,
           "name": "Compose датотеке",
           "text": "container CLI нема команду compose. Уместо тога отворите docker-compose.yml у Gantry-ју (из Finder-а, преко Датотека ▸ Отвори Compose датотеку… или превлачењем). Gantry гради сервисе са build:, креира мрежу пројекта и именоване волумене и покреће сервисе редоследом из depends_on. Сервиси се међусобно досежу по имену сервиса преко DNS алијаса мреже.",
           "url": "https://getgantry.github.io/sr/docker-desktop-to-apple-container/#compose"
         },
         {
           "@type": "HowToStep",
-          "position": 6,
+          "position": 7,
           "name": "Мреже и портови",
           "text": "-p 8080:80 објављује порт на localhost, као у Docker-у. Сваки контејнер има и сопствену IP адресу. Креирајте локални DNS домен командом sudo container system dns create test и покрећите контејнере уз --dns-domain test: добијају имена као што је web.test. container network create прави корисничке мреже; контејнери на истој мрежи досежу једни друге. Не постоји режим --network host, none ни container:.",
           "url": "https://getgantry.github.io/sr/docker-desktop-to-apple-container/#networks"
         },
         {
           "@type": "HowToStep",
-          "position": 7,
+          "position": 8,
           "name": "Шта недостаје",
-          "text": "Нема Docker Engine API-ја. Алати који комуницирају са /var/run/docker.sock, као што су Testcontainers, Docker SDK-ови или Dev Containers, не виде apple/container. Нема смерница поновног покретања. --restart није доступан; контејнер се не покреће поново сам од себе. Нема Compose-а у CLI-ју. Gantry покреће Compose датотеке: погледајте Compose датотеке. Нема проширења за Docker Desktop. Само цели CPU-ови: --cpus 0.5 не ради. Kubernetes ради другачије: користите container cluster, погледајте Kubernetes на Mac-у.",
+          "text": "Нема Docker Engine API-ја. Алати који разговарају са /var/run/docker.sock, на пример Testcontainers или Docker SDK-ови, не виде apple/container. Ни проширење VS Code Dev Containers, али Gantry покреће devcontainer.json: погледајте Развојни контејнери са apple/container. Нема смерница поновног покретања. --restart није доступан; контејнер се не покреће поново сам од себе. Нема Compose-а у CLI-ју. Gantry покреће Compose датотеке: погледајте Compose датотеке. Нема проширења за Docker Desktop. Само цели CPU-ови: --cpus 0.5 не ради. Kubernetes ради другачије: користите container cluster, погледајте Kubernetes на Mac-у.",
           "url": "https://getgantry.github.io/sr/docker-desktop-to-apple-container/#missing"
         },
         {
           "@type": "HowToStep",
-          "position": 8,
+          "position": 9,
           "name": "Задржите оба током преласка",
           "text": "Gantry управља apple/container-ом и било којим Docker механизмом (Docker Desktop, OrbStack, Colima или Docker преко SSH-а) у једној бочној траци. Преносите један по један пројекат, а Docker задржите за алате којима је потребан његов API. Када вам више не треба, можете да уклоните Docker Desktop.",
           "url": "https://getgantry.github.io/sr/docker-desktop-to-apple-container/#both"
@@ -281,7 +296,7 @@
 <p class="page-lead">Apple-ов алат <code>container</code> покреће исте OCI слике као Docker, па се већина вашег рада преноси уз неколико измена у командама. Овај водич упоређује Docker и <code>container</code>, преноси слике и волумене и наводи недостатке које треба да знате пре преласка.</p>
 
 <div class="tldr">
-<p><strong>Укратко.</strong> Инсталирајте потписани пакет <code>container</code>, замените <code>docker</code> са <code>container</code> за run, build, logs, exec и images, копирајте именоване волумене преко tar датотеке и отворите свој <code>docker-compose.yml</code> у Gantry-ју, јер CLI нема <code>compose</code>. Док испробавате, Docker Desktop може да остане инсталиран.</p>
+<p><strong>Укратко.</strong> Инсталирајте потписани пакет <code>container</code>, замените <code>docker</code> са <code>container</code> за run, build, logs, exec и images, копирајте именоване волумене преко tar датотеке и отворите свој <code>docker-compose.yml</code> у Gantry-ју, јер CLI нема <code>compose</code>. Док испробавате, Docker Desktop може да остане инсталиран. Gantry 0.31 може уместо вас да пренесе хостове, слике и волумене: <strong>Датотека ▸ Пређи са Docker Desktop или OrbStack…</strong>.</p>
 </div>
 
 <h2 id="why">Шта се мења</h2>
@@ -316,6 +331,17 @@
 </tbody>
 </table></div>
 <p>Већина заставица за <code>run</code> је иста: <code>-d</code>, <code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--name</code>, <code>--rm</code>, <code>-it</code>, <code>-w</code>, <code>--entrypoint</code>, <code>--cpus</code> и <code>-m</code>. Да бисте претворили дугу команду, налепите је у Gantry: погледајте <a href="../docker-run-to-container/">Креирање контејнера из docker run команде</a>.</p>
+
+<h2 id="assistant">Нека Gantry обави прелазак</h2>
+<p>Gantry 0.31 има помоћника за прелазак. Чита стари погон и копира на apple/container. У извору ништа не зауставља, не мења нити уклања.</p>
+<ol>
+  <li>Изаберите <strong>Датотека ▸ Пређи са Docker Desktop или OrbStack…</strong> или кликните на картицу добродошлице на контролној табли.</li>
+  <li><strong>Хостови.</strong> Gantry приказује Docker Desktop, OrbStack, Colima и Rancher Desktop са оним што је пронашао: апликацијом, сокетом и Docker контекстом. Кликните <strong>Додај хостове</strong>. Контекст који је већ хост приказан је као већ додат.</li>
+  <li><strong>Слике и волумени.</strong> Изаберите Docker хост као извор и apple/container хост као одредиште, затим означене слике и волумене. Свака копија ради у Активности са својим напретком. Слика која је већ на одредишту није изабрана.</li>
+  <li><strong>Compose пројекти.</strong> Gantry приказује пројекте са њиховим сервисима и фасциклама. Отворите сваки <code>docker-compose.yml</code> на apple/container хосту, погледајте <a href="#compose">Compose датотеке</a>.</li>
+</ol>
+<figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="Gantry помоћник Пређи са Docker Desktop или OrbStack, корак Хостови, са Docker Desktop и OrbStack пронађеним по апликацији, сокету и Docker контексту" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><b>Пређи са Docker Desktop или OrbStack.</b> Корак 1 додаје као хостове погоне које је Gantry пронашао.</figcaption></figure>
+<div class="callout callout-note"><span class="callout-tag">Напомена</span><div>За копирање стари погон мора да ради. Слика за <code>amd64</code> приказује своју архитектуру, јер на Apple silicon-у ради у емулацији. Команде испод обављају исте кораке ручно.</div></div>
 
 <h2 id="images">Пренос слика</h2>
 <p>Слике из регистра: поново их повуците командом <code>container image pull</code>. Локалне слике које постоје само у Docker-у: сачувајте их у архиву и учитајте је. <code>container image load</code> чита OCI архиве, а новије верзије Docker-а командом <code>docker save</code> записују OCI распоред. Ако учитавање не успе, пошаљите слику у регистар и повуците је.</p>
@@ -354,7 +380,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 
 <h2 id="missing">Шта недостаје</h2>
 <ul>
-  <li><strong>Нема Docker Engine API-ја.</strong> Алати који комуницирају са <code>/var/run/docker.sock</code>, као што су Testcontainers, Docker SDK-ови или Dev Containers, не виде apple/container.</li>
+  <li><strong>Нема Docker Engine API-ја.</strong> Алати који разговарају са <code>/var/run/docker.sock</code>, на пример Testcontainers или Docker SDK-ови, не виде apple/container. Ни проширење VS Code Dev Containers, али Gantry покреће <code>devcontainer.json</code>: погледајте <a href="../dev-containers-apple-container/">Развојни контејнери са apple/container</a>.</li>
   <li><strong>Нема смерница поновног покретања.</strong> <code>--restart</code> није доступан; контејнер се не покреће поново сам од себе.</li>
   <li><strong>Нема Compose-а у CLI-ју.</strong> Gantry покреће Compose датотеке: погледајте <a href="#compose">Compose датотеке</a>.</li>
   <li><strong>Нема проширења за Docker Desktop.</strong></li>
@@ -370,6 +396,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
   <li><a href="../containers-on-external-drive/">Контејнери и волумени на спољном диску на Mac-у</a></li>
   <li><a href="../docker-run-to-container/">Контејнер из docker run команде на Mac-у (docker run у container run)</a></li>
   <li><a href="../scan-container-images-mac/">Скенирање слика контејнера на рањивости на Mac-у помоћу Trivy-ја и Grype-а</a></li>
+  <li><a href="../dev-containers-apple-container/">Развојни контејнери са Apple container на Mac-у: devcontainer.json без Docker-а</a></li>
   <li><a href="../apple-container/">Apple container GUI за Mac: комплетан водич за apple/container</a></li>
   <li><a href="../apple-container-kubernetes/">Kubernetes на Apple container-у: GUI за container cluster и Kubernetes прегледач</a></li>
   <li><a href="../compare/">Gantry, Docker Desktop, OrbStack и Podman Desktop на Mac-у: поређење (2026)</a></li>
@@ -382,9 +409,10 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 <details class="faq-item"><summary>Да ли docker compose ради са Apple container-ом?</summary><p>Не из CLI-ја: не постоји <code>container compose</code>. Gantry чита <code>docker-compose.yml</code> и уместо вас покреће сервисе на apple/container-у.</p></details>
 <details class="faq-item"><summary>Могу ли да користим Docker Desktop и Apple container истовремено?</summary><p>Да. Не деле слике ни волумене, али могу да раде један поред другог. Gantry приказује оба у једном прозору.</p></details>
 <details class="faq-item"><summary>Да ли је Apple container бесплатан за комерцијалну употребу?</summary><p>Да. apple/container је отвореног кода под лиценцом Apache 2.0, а Gantry је под лиценцом MIT. Оба су бесплатна за предузећа било које величине.</p></details>
+<details class="faq-item"><summary>Да ли Gantry може да копира моје слике и волумене из Docker Desktop у Apple container?</summary><p>Да. <strong>Датотека ▸ Пређи са Docker Desktop или OrbStack…</strong> копира означене слике и изабране волумене из Docker погона на apple/container хост, по једну операцију за сваку ставку, са напретком у Активности. Извор остаје непромењен.</p></details>
 </div>
 
-<p class="updated">Последње ажурирање: 2026-11-23.</p>
+<p class="updated">Последње ажурирање: 2026-12-03.</p>
     </article>
     <footer class="docs-foot">
       <a href="../">Почетна</a>

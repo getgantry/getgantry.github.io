@@ -47,7 +47,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Přehled flotily v Gantry s hostiteli Docker a apple/container">
-  <meta property="article:modified_time" content="2026-11-23">
+  <meta property="article:modified_time" content="2026-12-03">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Z Docker Desktop na Apple container: příkazy, Compose, svazky a mezery">
   <meta name="twitter:description" content="Přechod z Docker Desktop na nástroj container od Applu na Macu: který příkaz docker odpovídá kterému příkazu container, jak přenést image, svazky a soubory Compose a co zatím chybí.">
@@ -68,7 +68,7 @@
       "description": "Přechod z Docker Desktop na nástroj container od Applu na Macu: který příkaz docker odpovídá kterému příkazu container, jak přenést image, svazky a soubory Compose a co zatím chybí.",
       "url": "https://getgantry.github.io/cs/docker-desktop-to-apple-container/",
       "inLanguage": "cs",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-03",
       "image": "https://getgantry.github.io/assets/dashboard.png",
       "author": {
         "@type": "Organization",
@@ -157,6 +157,14 @@
             "@type": "Answer",
             "text": "Ano. apple/container je open source pod licencí Apache 2.0 a Gantry je pod licencí MIT. Obojí je zdarma pro firmy jakékoli velikosti."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Může Gantry zkopírovat moje image a svazky z Docker Desktop do Apple container?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ano. Soubor ▸ Přejít z Docker Desktop nebo OrbStack… zkopíruje otagované image a vybrané svazky z enginu Docker na hostitele apple/container, jednu operaci na každou položku, s průběhem v Aktivitě. Zdroj zůstane beze změny."
+          }
         }
       ]
     },
@@ -182,41 +190,48 @@
         {
           "@type": "HowToStep",
           "position": 3,
+          "name": "Nechte přechod na Gantry",
+          "text": "Gantry 0.31 má průvodce přechodem. Čte starý engine a kopíruje na apple/container. Ve zdroji nic nezastaví, nezmění ani neodstraní.",
+          "url": "https://getgantry.github.io/cs/docker-desktop-to-apple-container/#assistant"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
           "name": "Přenos imagů",
           "text": "Image z registru: stáhněte je znovu příkazem container image pull. Místní image, které existují jen v Dockeru: uložte je do archivu a ten načtěte. container image load čte archivy OCI a novější verze Dockeru zapisují příkazem docker save layout OCI. Pokud načtení selže, odešlete image do registru a stáhněte ho.",
           "url": "https://getgantry.github.io/cs/docker-desktop-to-apple-container/#images"
         },
         {
           "@type": "HowToStep",
-          "position": 4,
+          "position": 5,
           "name": "Přesun pojmenovaných svazků",
           "text": "Docker drží data svazků uvnitř svého virtuálního stroje. Každý svazek zkopírujte do souboru tar pomocí krátce běžícího kontejneru a pak ho rozbalte do nového svazku apple/container:",
           "url": "https://getgantry.github.io/cs/docker-desktop-to-apple-container/#volumes"
         },
         {
           "@type": "HowToStep",
-          "position": 5,
+          "position": 6,
           "name": "Soubory Compose",
           "text": "CLI container nemá příkaz compose. Místo toho otevřete docker-compose.yml v Gantry (Finder, Soubor ▸ Otevřít soubor Compose… nebo přetažením). Gantry sestaví služby s build:, vytvoří síť projektu a pojmenované svazky a spustí služby v pořadí podle depends_on. Služby se navzájem najdou podle názvu služby díky aliasům DNS v síti.",
           "url": "https://getgantry.github.io/cs/docker-desktop-to-apple-container/#compose"
         },
         {
           "@type": "HowToStep",
-          "position": 6,
+          "position": 7,
           "name": "Sítě a porty",
           "text": "-p 8080:80 publikuje port na localhost, stejně jako v Dockeru. Každý kontejner má také vlastní IP adresu. Vytvořte místní doménu DNS příkazem sudo container system dns create test a spouštějte kontejnery s --dns-domain test: dostanou názvy jako web.test. container network create vytváří uživatelské sítě; kontejnery ve stejné síti na sebe vidí. Režim --network host, none ani container: neexistuje.",
           "url": "https://getgantry.github.io/cs/docker-desktop-to-apple-container/#networks"
         },
         {
           "@type": "HowToStep",
-          "position": 7,
+          "position": 8,
           "name": "Co chybí",
-          "text": "Žádné Docker Engine API. Nástroje, které komunikují s /var/run/docker.sock, například Testcontainers, Docker SDK nebo Dev Containers, apple/container nevidí. Žádné zásady restartu. --restart není k dispozici; kontejner se sám znovu nespustí. Žádný Compose v CLI. Soubory Compose spouští Gantry: viz Soubory Compose. Žádná rozšíření Docker Desktop. Jen celá CPU: --cpus 0.5 nefunguje. Kubernetes funguje jinak: použijte container cluster, viz Kubernetes na Macu.",
+          "text": "Žádné API Docker Engine. Nástroje, které mluví s /var/run/docker.sock, například Testcontainers nebo SDK Dockeru, apple/container nevidí. Rozšíření VS Code Dev Containers také ne, ale Gantry spouští devcontainer.json: viz Vývojové kontejnery s apple/container. Žádné zásady restartu. --restart není k dispozici; kontejner se sám znovu nespustí. Žádný Compose v CLI. Soubory Compose spouští Gantry: viz Soubory Compose. Žádná rozšíření Docker Desktop. Jen celá CPU: --cpus 0.5 nefunguje. Kubernetes funguje jinak: použijte container cluster, viz Kubernetes na Macu.",
           "url": "https://getgantry.github.io/cs/docker-desktop-to-apple-container/#missing"
         },
         {
           "@type": "HowToStep",
-          "position": 8,
+          "position": 9,
           "name": "Během přechodu mějte obojí",
           "text": "Gantry spravuje apple/container i libovolný engine Docker (Docker Desktop, OrbStack, Colima nebo Docker přes SSH) v jednom postranním panelu. Přenášejte jeden projekt po druhém a Docker si nechte pro nástroje, které potřebují jeho API. Až ho přestanete potřebovat, můžete Docker Desktop odinstalovat.",
           "url": "https://getgantry.github.io/cs/docker-desktop-to-apple-container/#both"
@@ -281,7 +296,7 @@
 <p class="page-lead">Nástroj <code>container</code> od Applu spouští stejné image OCI jako Docker, takže většinu práce přenesete s několika změnami v příkazech. Tento průvodce převádí Docker na <code>container</code>, přenáší image a svazky a uvádí mezery, o kterých byste měli vědět, než přejdete.</p>
 
 <div class="tldr">
-<p><strong>Ve zkratce.</strong> Nainstalujte podepsaný balíček <code>container</code>, u run, build, logs, exec a imagů nahraďte <code>docker</code> za <code>container</code>, pojmenované svazky zkopírujte přes soubor tar a <code>docker-compose.yml</code> otevřete v Gantry, protože CLI nemá <code>compose</code>. Během zkoušení můžete mít Docker Desktop dál nainstalovaný.</p>
+<p><strong>Ve zkratce.</strong> Nainstalujte podepsaný balíček <code>container</code>, u run, build, logs, exec a imagů nahraďte <code>docker</code> za <code>container</code>, pojmenované svazky zkopírujte přes soubor tar a <code>docker-compose.yml</code> otevřete v Gantry, protože CLI nemá <code>compose</code>. Během zkoušení můžete mít Docker Desktop dál nainstalovaný. Gantry 0.31 za vás zvládne hostitele, image a svazky: <strong>Soubor ▸ Přejít z Docker Desktop nebo OrbStack…</strong>.</p>
 </div>
 
 <h2 id="why">Co se mění</h2>
@@ -316,6 +331,17 @@
 </tbody>
 </table></div>
 <p>Většina příznaků <code>run</code> je stejná: <code>-d</code>, <code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--name</code>, <code>--rm</code>, <code>-it</code>, <code>-w</code>, <code>--entrypoint</code>, <code>--cpus</code> a <code>-m</code>. Dlouhý příkaz převedete tak, že ho vložíte do Gantry: viz <a href="../docker-run-to-container/">Kontejner z příkazu docker run</a>.</p>
+
+<h2 id="assistant">Nechte přechod na Gantry</h2>
+<p>Gantry 0.31 má průvodce přechodem. Čte starý engine a kopíruje na apple/container. Ve zdroji nic nezastaví, nezmění ani neodstraní.</p>
+<ol>
+  <li>Zvolte <strong>Soubor ▸ Přejít z Docker Desktop nebo OrbStack…</strong>, nebo klikněte na uvítací kartu v přehledu.</li>
+  <li><strong>Hostitelé.</strong> Gantry ukáže Docker Desktop, OrbStack, Colima a Rancher Desktop s tím, co našel: aplikací, socketem a kontextem Dockeru. Klikněte na <strong>Přidat hostitele</strong>. Kontext, který už je hostitelem, je označen jako už přidaný.</li>
+  <li><strong>Image a svazky.</strong> Vyberte hostitele Docker jako zdroj a hostitele apple/container jako cíl, pak otagované image a svazky. Každá kopie běží v Aktivitě s průběhem. Image, která už na cíli je, není vybraná.</li>
+  <li><strong>Projekty Compose.</strong> Gantry vypíše projekty s jejich službami a složkami. Otevřete každý <code>docker-compose.yml</code> na hostiteli apple/container, viz <a href="#compose">Soubory Compose</a>.</li>
+</ol>
+<figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="Průvodce Gantry Přejít z Docker Desktop nebo OrbStack, krok Hostitelé, s Docker Desktop a OrbStack nalezenými podle aplikace, socketu a kontextu Dockeru" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><b>Přejít z Docker Desktop nebo OrbStack.</b> Krok 1 přidá enginy, které Gantry našel, jako hostitele.</figcaption></figure>
+<div class="callout callout-note"><span class="callout-tag">Poznámka</span><div>Ke kopírování musí starý engine běžet. Image <code>amd64</code> ukazuje svou architekturu, protože na Apple silicon běží v emulaci. Příkazy níže dělají stejné kroky ručně.</div></div>
 
 <h2 id="images">Přenos imagů</h2>
 <p>Image z registru: stáhněte je znovu příkazem <code>container image pull</code>. Místní image, které existují jen v Dockeru: uložte je do archivu a ten načtěte. <code>container image load</code> čte archivy OCI a novější verze Dockeru zapisují příkazem <code>docker save</code> layout OCI. Pokud načtení selže, odešlete image do registru a stáhněte ho.</p>
@@ -354,7 +380,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 
 <h2 id="missing">Co chybí</h2>
 <ul>
-  <li><strong>Žádné Docker Engine API.</strong> Nástroje, které komunikují s <code>/var/run/docker.sock</code>, například Testcontainers, Docker SDK nebo Dev Containers, apple/container nevidí.</li>
+  <li><strong>Žádné API Docker Engine.</strong> Nástroje, které mluví s <code>/var/run/docker.sock</code>, například Testcontainers nebo SDK Dockeru, apple/container nevidí. Rozšíření VS Code Dev Containers také ne, ale Gantry spouští <code>devcontainer.json</code>: viz <a href="../dev-containers-apple-container/">Vývojové kontejnery s apple/container</a>.</li>
   <li><strong>Žádné zásady restartu.</strong> <code>--restart</code> není k dispozici; kontejner se sám znovu nespustí.</li>
   <li><strong>Žádný Compose v CLI.</strong> Soubory Compose spouští Gantry: viz <a href="#compose">Soubory Compose</a>.</li>
   <li><strong>Žádná rozšíření Docker Desktop.</strong></li>
@@ -370,6 +396,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
   <li><a href="../containers-on-external-drive/">Kontejnery a svazky na externím disku na Macu</a></li>
   <li><a href="../docker-run-to-container/">Kontejner z příkazu docker run na Macu (docker run na container run)</a></li>
   <li><a href="../scan-container-images-mac/">Skenování imagů kontejnerů na zranitelnosti na Macu pomocí Trivy a Grype</a></li>
+  <li><a href="../dev-containers-apple-container/">Vývojové kontejnery s Apple container na Macu: devcontainer.json bez Dockeru</a></li>
   <li><a href="../apple-container/">GUI pro Apple container na Macu: kompletní průvodce apple/container</a></li>
   <li><a href="../apple-container-kubernetes/">Kubernetes na Apple container: GUI pro container cluster a prohlížeč Kubernetes</a></li>
   <li><a href="../compare/">Gantry vs. Docker Desktop vs. OrbStack vs. Podman Desktop na Macu (2026)</a></li>
@@ -382,9 +409,10 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 <details class="faq-item"><summary>Funguje docker compose s Apple container?</summary><p>Z CLI ne: <code>container compose</code> neexistuje. Gantry přečte <code>docker-compose.yml</code> a spustí služby na apple/container za vás.</p></details>
 <details class="faq-item"><summary>Mohu používat Docker Desktop a Apple container současně?</summary><p>Ano. Nesdílejí image ani svazky, ale mohou běžet vedle sebe. Gantry ukazuje oba v jednom okně.</p></details>
 <details class="faq-item"><summary>Je Apple container zdarma pro komerční použití?</summary><p>Ano. apple/container je open source pod licencí Apache 2.0 a Gantry je pod licencí MIT. Obojí je zdarma pro firmy jakékoli velikosti.</p></details>
+<details class="faq-item"><summary>Může Gantry zkopírovat moje image a svazky z Docker Desktop do Apple container?</summary><p>Ano. <strong>Soubor ▸ Přejít z Docker Desktop nebo OrbStack…</strong> zkopíruje otagované image a vybrané svazky z enginu Docker na hostitele apple/container, jednu operaci na každou položku, s průběhem v Aktivitě. Zdroj zůstane beze změny.</p></details>
 </div>
 
-<p class="updated">Naposledy aktualizováno 2026-11-23.</p>
+<p class="updated">Naposledy aktualizováno 2026-12-03.</p>
     </article>
     <footer class="docs-foot">
       <a href="../">Domů</a>

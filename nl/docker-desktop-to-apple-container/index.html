@@ -47,7 +47,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Gantry-vlootdashboard met Docker- en apple/container-hosts">
-  <meta property="article:modified_time" content="2026-11-23">
+  <meta property="article:modified_time" content="2026-12-03">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Overstappen van Docker Desktop naar Apple container: commando&#x27;s, Compose, volumes en ontbrekende functies">
   <meta name="twitter:description" content="Stap op een Mac over van Docker Desktop naar Apples container-tool: welk docker-commando bij welk container-commando hoort, images, volumes en Compose-bestanden meenemen, en wat nog ontbreekt.">
@@ -68,7 +68,7 @@
       "description": "Stap op een Mac over van Docker Desktop naar Apples container-tool: welk docker-commando bij welk container-commando hoort, images, volumes en Compose-bestanden meenemen, en wat nog ontbreekt.",
       "url": "https://getgantry.github.io/nl/docker-desktop-to-apple-container/",
       "inLanguage": "nl",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-03",
       "image": "https://getgantry.github.io/assets/dashboard.png",
       "author": {
         "@type": "Organization",
@@ -157,6 +157,14 @@
             "@type": "Answer",
             "text": "Ja. apple/container is open source onder de Apache 2.0-licentie, en Gantry valt onder de MIT-licentie. Beide zijn gratis voor bedrijven van elke grootte."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan Gantry mijn images en volumes uit Docker Desktop naar Apple container kopiëren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Archief ▸ Overstappen van Docker Desktop of OrbStack… kopieert de getagde images en de gekozen volumes van de Docker-engine naar een apple/container-host, één bewerking per stuk, met de voortgang in Activiteit. De bron blijft zoals hij is."
+          }
         }
       ]
     },
@@ -182,41 +190,48 @@
         {
           "@type": "HowToStep",
           "position": 3,
+          "name": "Laat Gantry de overstap doen",
+          "text": "Gantry 0.31 heeft een assistent voor de overstap. Hij leest de oude engine en kopieert naar apple/container. Bij de bron stopt, wijzigt of verwijdert hij niets.",
+          "url": "https://getgantry.github.io/nl/docker-desktop-to-apple-container/#assistant"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
           "name": "Je images meenemen",
           "text": "Images uit een registry: pull ze opnieuw met container image pull. Lokale images die alleen in Docker bestaan: sla ze op in een archief en laad dat. container image load leest OCI-archieven, en recente Docker-versies schrijven met docker save een OCI-layout. Mislukt het laden, push de image dan naar een registry en pull hem.",
           "url": "https://getgantry.github.io/nl/docker-desktop-to-apple-container/#images"
         },
         {
           "@type": "HowToStep",
-          "position": 4,
+          "position": 5,
           "name": "Benoemde volumes verhuizen",
           "text": "Docker bewaart volumegegevens in zijn VM. Kopieer elk volume met een kortlevende container naar een tar-bestand en pak het daarna uit in een nieuw apple/container-volume:",
           "url": "https://getgantry.github.io/nl/docker-desktop-to-apple-container/#volumes"
         },
         {
           "@type": "HowToStep",
-          "position": 5,
+          "position": 6,
           "name": "Compose-bestanden",
           "text": "De container-CLI heeft geen compose-commando. Open de docker-compose.yml in plaats daarvan in Gantry (Finder, Archief ▸ Open Compose-bestand… of slepen). Gantry bouwt de build:-services, maakt het projectnetwerk en de benoemde volumes aan en start de services in de volgorde van depends_on. Services bereiken elkaar op servicenaam via netwerk-DNS-aliassen.",
           "url": "https://getgantry.github.io/nl/docker-desktop-to-apple-container/#compose"
         },
         {
           "@type": "HowToStep",
-          "position": 6,
+          "position": 7,
           "name": "Netwerken en poorten",
           "text": "-p 8080:80 publiceert een poort op localhost, zoals in Docker. Elke container heeft ook een eigen IP-adres. Maak een lokaal DNS-domein met sudo container system dns create test en draai containers met --dns-domain test: ze krijgen namen zoals web.test. container network create maakt gebruikersnetwerken; containers op hetzelfde netwerk bereiken elkaar. Er is geen modus --network host, none of container:.",
           "url": "https://getgantry.github.io/nl/docker-desktop-to-apple-container/#networks"
         },
         {
           "@type": "HowToStep",
-          "position": 7,
+          "position": 8,
           "name": "Wat er ontbreekt",
-          "text": "Geen Docker Engine-API. Tools die met /var/run/docker.sock praten, zoals Testcontainers, de Docker-SDK's of Dev Containers, zien apple/container niet. Geen herstartbeleid. --restart is niet beschikbaar; een container start niet vanzelf opnieuw. Geen Compose in de CLI. Gantry voert Compose-bestanden uit: zie Compose-bestanden. Geen extensies van Docker Desktop. Alleen hele CPU's: --cpus 0.5 werkt niet. Kubernetes werkt anders: gebruik container cluster, zie Kubernetes draaien op een Mac.",
+          "text": "Geen Docker Engine-API. Programma's die met /var/run/docker.sock praten, zoals Testcontainers of de Docker-SDK's, zien apple/container niet. De VS Code-extensie Dev Containers ook niet, maar Gantry voert devcontainer.json uit: zie Ontwikkelcontainers met apple/container. Geen herstartbeleid. --restart is niet beschikbaar; een container start niet vanzelf opnieuw. Geen Compose in de CLI. Gantry voert Compose-bestanden uit: zie Compose-bestanden. Geen extensies van Docker Desktop. Alleen hele CPU's: --cpus 0.5 werkt niet. Kubernetes werkt anders: gebruik container cluster, zie Kubernetes draaien op een Mac.",
           "url": "https://getgantry.github.io/nl/docker-desktop-to-apple-container/#missing"
         },
         {
           "@type": "HowToStep",
-          "position": 8,
+          "position": 9,
           "name": "Houd beide tijdens de overstap",
           "text": "Gantry beheert apple/container en elke Docker-engine (Docker Desktop, OrbStack, Colima of Docker via SSH) in één navigatiekolom. Verhuis één project tegelijk en houd Docker voor de tools die de API ervan nodig hebben. Heb je het niet meer nodig, dan kun je Docker Desktop verwijderen.",
           "url": "https://getgantry.github.io/nl/docker-desktop-to-apple-container/#both"
@@ -281,7 +296,7 @@
 <p class="page-lead">Apples <code>container</code>-tool draait dezelfde OCI-images als Docker, dus het meeste werk verhuist mee met een paar gewijzigde commando's. Deze gids zet Docker naast <code>container</code>, verhuist images en volumes, en noemt de ontbrekende functies die je moet kennen voordat je overstapt.</p>
 
 <div class="tldr">
-<p><strong>Kort gezegd.</strong> Installeer het ondertekende <code>container</code>-pakket, vervang <code>docker</code> door <code>container</code> voor run, build, logs, exec en images, kopieer benoemde volumes via een tar-bestand en open je <code>docker-compose.yml</code> in Gantry, want de CLI heeft geen <code>compose</code>. Docker Desktop kan geïnstalleerd blijven terwijl je het uitprobeert.</p>
+<p><strong>Kort gezegd.</strong> Installeer het ondertekende <code>container</code>-pakket, vervang <code>docker</code> door <code>container</code> voor run, build, logs, exec en images, kopieer benoemde volumes via een tar-bestand en open je <code>docker-compose.yml</code> in Gantry, want de CLI heeft geen <code>compose</code>. Docker Desktop kan geïnstalleerd blijven terwijl je het uitprobeert. Gantry 0.31 kan de hosts, images en volumes voor u regelen: <strong>Archief ▸ Overstappen van Docker Desktop of OrbStack…</strong>.</p>
 </div>
 
 <h2 id="why">Wat er verandert</h2>
@@ -316,6 +331,17 @@
 </tbody>
 </table></div>
 <p>De meeste flags van <code>run</code> zijn hetzelfde: <code>-d</code>, <code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--name</code>, <code>--rm</code>, <code>-it</code>, <code>-w</code>, <code>--entrypoint</code>, <code>--cpus</code> en <code>-m</code>. Plak een lang commando in Gantry om het om te zetten: zie <a href="../docker-run-to-container/">Een container maken van een docker run-commando</a>.</p>
+
+<h2 id="assistant">Laat Gantry de overstap doen</h2>
+<p>Gantry 0.31 heeft een assistent voor de overstap. Hij leest de oude engine en kopieert naar apple/container. Bij de bron stopt, wijzigt of verwijdert hij niets.</p>
+<ol>
+  <li>Kies <strong>Archief ▸ Overstappen van Docker Desktop of OrbStack…</strong>, of klik op de welkomstkaart in het dashboard.</li>
+  <li><strong>Hosts.</strong> Gantry toont Docker Desktop, OrbStack, Colima en Rancher Desktop met wat het vond: de app, de socket en de Docker-context. Klik op <strong>Voeg hosts toe</strong>. Een context die al een host is, staat als al toegevoegd.</li>
+  <li><strong>Images en volumes.</strong> Kies de Docker-host als bron en de apple/container-host als doel, en dan de getagde images en de volumes. Elke kopie loopt in Activiteit met de voortgang. Een image die al op het doel staat, is niet geselecteerd.</li>
+  <li><strong>Compose-projecten.</strong> Gantry toont de projecten met hun services en mappen. Open elke <code>docker-compose.yml</code> op de apple/container-host, zie <a href="#compose">Compose-bestanden</a>.</li>
+</ol>
+<figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="Gantry-assistent Overstappen van Docker Desktop of OrbStack, stap Hosts, met Docker Desktop en OrbStack gevonden via app, socket en Docker-context" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><b>Overstappen van Docker Desktop of OrbStack.</b> Stap 1 voegt de gevonden engines toe als hosts.</figcaption></figure>
+<div class="callout callout-note"><span class="callout-tag">Opmerking</span><div>Voor de kopie moet de oude engine draaien. Een <code>amd64</code>-image toont zijn architectuur, want die draait op Apple silicon in emulatie. De opdrachten hieronder doen dezelfde stappen met de hand.</div></div>
 
 <h2 id="images">Je images meenemen</h2>
 <p>Images uit een registry: pull ze opnieuw met <code>container image pull</code>. Lokale images die alleen in Docker bestaan: sla ze op in een archief en laad dat. <code>container image load</code> leest OCI-archieven, en recente Docker-versies schrijven met <code>docker save</code> een OCI-layout. Mislukt het laden, push de image dan naar een registry en pull hem.</p>
@@ -354,7 +380,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 
 <h2 id="missing">Wat er ontbreekt</h2>
 <ul>
-  <li><strong>Geen Docker Engine-API.</strong> Tools die met <code>/var/run/docker.sock</code> praten, zoals Testcontainers, de Docker-SDK's of Dev Containers, zien apple/container niet.</li>
+  <li><strong>Geen Docker Engine-API.</strong> Programma's die met <code>/var/run/docker.sock</code> praten, zoals Testcontainers of de Docker-SDK's, zien apple/container niet. De VS Code-extensie Dev Containers ook niet, maar Gantry voert <code>devcontainer.json</code> uit: zie <a href="../dev-containers-apple-container/">Ontwikkelcontainers met apple/container</a>.</li>
   <li><strong>Geen herstartbeleid.</strong> <code>--restart</code> is niet beschikbaar; een container start niet vanzelf opnieuw.</li>
   <li><strong>Geen Compose in de CLI.</strong> Gantry voert Compose-bestanden uit: zie <a href="#compose">Compose-bestanden</a>.</li>
   <li><strong>Geen extensies van Docker Desktop.</strong></li>
@@ -370,6 +396,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
   <li><a href="../containers-on-external-drive/">Containers en volumes op een externe schijf bewaren op een Mac</a></li>
   <li><a href="../docker-run-to-container/">Een container maken van een docker run-commando op de Mac (docker run naar container run)</a></li>
   <li><a href="../scan-container-images-mac/">Container-images scannen op kwetsbaarheden op een Mac met Trivy en Grype</a></li>
+  <li><a href="../dev-containers-apple-container/">Ontwikkelcontainers met Apple container op de Mac: devcontainer.json zonder Docker</a></li>
   <li><a href="../apple-container/">Apple container GUI voor Mac: de complete apple/container-gids</a></li>
   <li><a href="../apple-container-kubernetes/">Kubernetes op Apple container: een GUI voor container cluster en een Kubernetes-browser</a></li>
   <li><a href="../compare/">Gantry vs Docker Desktop vs OrbStack vs Podman Desktop op de Mac (2026)</a></li>
@@ -382,9 +409,10 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 <details class="faq-item"><summary>Werkt docker compose met Apple container?</summary><p>Niet vanuit de CLI: er is geen <code>container compose</code>. Gantry leest de <code>docker-compose.yml</code> en draait de services voor je op apple/container.</p></details>
 <details class="faq-item"><summary>Kan ik Docker Desktop en Apple container tegelijk gebruiken?</summary><p>Ja. Ze delen geen images of volumes, maar ze kunnen naast elkaar draaien. Gantry toont beide in één venster.</p></details>
 <details class="faq-item"><summary>Is Apple container gratis voor commercieel gebruik?</summary><p>Ja. apple/container is open source onder de Apache 2.0-licentie, en Gantry valt onder de MIT-licentie. Beide zijn gratis voor bedrijven van elke grootte.</p></details>
+<details class="faq-item"><summary>Kan Gantry mijn images en volumes uit Docker Desktop naar Apple container kopiëren?</summary><p>Ja. <strong>Archief ▸ Overstappen van Docker Desktop of OrbStack…</strong> kopieert de getagde images en de gekozen volumes van de Docker-engine naar een apple/container-host, één bewerking per stuk, met de voortgang in Activiteit. De bron blijft zoals hij is.</p></details>
 </div>
 
-<p class="updated">Laatst bijgewerkt op 2026-11-23.</p>
+<p class="updated">Laatst bijgewerkt op 2026-12-03.</p>
     </article>
     <footer class="docs-foot">
       <a href="../">Home</a>

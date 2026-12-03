@@ -47,7 +47,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Gantry juhtpaneel Dockeri ja apple/containeri hostidega">
-  <meta property="article:modified_time" content="2026-11-23">
+  <meta property="article:modified_time" content="2026-12-03">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Docker Desktopilt Apple containerile: käsud, Compose, köited ja puudujäägid">
   <meta name="twitter:description" content="Üleminek Docker Desktopilt Apple&#x27;i container-tööriistale Macis: docker käskude vasted, tõmmiste, köidete ja Compose&#x27;i failide üleviimine ning see, mis veel puudub.">
@@ -68,7 +68,7 @@
       "description": "Üleminek Docker Desktopilt Apple'i container-tööriistale Macis: docker käskude vasted, tõmmiste, köidete ja Compose'i failide üleviimine ning see, mis veel puudub.",
       "url": "https://getgantry.github.io/et/docker-desktop-to-apple-container/",
       "inLanguage": "et",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-03",
       "image": "https://getgantry.github.io/assets/dashboard.png",
       "author": {
         "@type": "Organization",
@@ -157,6 +157,14 @@
             "@type": "Answer",
             "text": "Jah. apple/container on avatud lähtekoodiga Apache 2.0 litsentsi all ja Gantry on MIT-litsentsiga. Mõlemad on tasuta igas suuruses ettevõtetele."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Kas Gantry saab mu tõmmised ja köited Docker Desktopist Apple containerisse kopeerida?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jah. Fail ▸ Koli üle Docker Desktopist või OrbStackist… kopeerib sildistatud tõmmised ja valitud köited Dockeri mootorist apple/containeri hostile, iga üksuse eraldi toiminguna, edenemisega vaates Tegevused. Allikas jääb muutmata."
+          }
         }
       ]
     },
@@ -182,41 +190,48 @@
         {
           "@type": "HowToStep",
           "position": 3,
+          "name": "Laske üleminek teha Gantryl",
+          "text": "Gantry 0.31-l on üleminekuabiline. See loeb vana mootorit ja kopeerib apple/containerisse. Allikas ei peata, muuda ega eemalda see midagi.",
+          "url": "https://getgantry.github.io/et/docker-desktop-to-apple-container/#assistant"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
           "name": "Tõmmiste üleviimine",
           "text": "Registris olevad tõmmised: tõmmake need uuesti käsuga container image pull. Kohalikud tõmmised, mis on olemas ainult Dockeris: salvestage need arhiivi ja laadige see. container image load loeb OCI-arhiive ja Dockeri uued versioonid kirjutavad käsuga docker save OCI-paigutuse. Kui laadimine nurjub, lükake tõmmis registrisse ja tõmmake see sealt.",
           "url": "https://getgantry.github.io/et/docker-desktop-to-apple-container/#images"
         },
         {
           "@type": "HowToStep",
-          "position": 4,
+          "position": 5,
           "name": "Nimega köidete teisaldamine",
           "text": "Docker hoiab köidete andmeid oma virtuaalmasinas. Kopeerige iga köide lühiajalise konteineriga tar-faili ja pakkige see seejärel lahti uude apple/containeri köitesse:",
           "url": "https://getgantry.github.io/et/docker-desktop-to-apple-container/#volumes"
         },
         {
           "@type": "HowToStep",
-          "position": 5,
+          "position": 6,
           "name": "Compose'i failid",
           "text": "container CLI-l pole käsku compose. Avage docker-compose.yml selle asemel Gantrys (Finderist, menüüst Fail ▸ Ava Compose'i fail… või lohistades). Gantry koostab build:-teenused, loob projekti võrgu ja nimega köited ning käivitab teenused depends_on järjekorras. Teenused leiavad üksteist teenuse nime järgi võrgu DNS-aliaste kaudu.",
           "url": "https://getgantry.github.io/et/docker-desktop-to-apple-container/#compose"
         },
         {
           "@type": "HowToStep",
-          "position": 6,
+          "position": 7,
           "name": "Võrgud ja pordid",
           "text": "-p 8080:80 avaldab pordi aadressil localhost, nagu Dockeris. Igal konteineril on ka oma IP-aadress. Looge kohalik DNS-domeen käsuga sudo container system dns create test ja käivitage konteinerid lipuga --dns-domain test: need saavad nimed, nagu web.test. container network create loob kasutaja võrke; samas võrgus olevad konteinerid jõuavad üksteiseni. Režiime --network host, none ja container: pole.",
           "url": "https://getgantry.github.io/et/docker-desktop-to-apple-container/#networks"
         },
         {
           "@type": "HowToStep",
-          "position": 7,
+          "position": 8,
           "name": "Mis puudub",
-          "text": "Docker Engine API-t pole. Tööriistad, mis suhtlevad sokliga /var/run/docker.sock, nagu Testcontainers, Dockeri SDK-d või Dev Containers, apple/containerit ei näe. Taaskäivituspoliitikaid pole. --restart pole saadaval; konteiner ei käivitu ise uuesti. CLI-s pole Compose'i. Gantry käitab Compose'i faile: vaadake jaotist Compose'i failid. Docker Desktopi laiendusi pole. Ainult täisarv CPU-sid: --cpus 0.5 ei tööta. Kubernetes on teistsugune: kasutage käsku container cluster, vaadake juhendit Kubernetes Macis.",
+          "text": "Docker Engine API puudub. Tööriistad, mis suhtlevad sokliga /var/run/docker.sock, näiteks Testcontainers või Dockeri SDK-d, apple/containerit ei näe. Ka VS Code'i laiendus Dev Containers mitte, kuid Gantry käivitab faili devcontainer.json: vaadake Arenduskonteinerid apple/containeriga. Taaskäivituspoliitikaid pole. --restart pole saadaval; konteiner ei käivitu ise uuesti. CLI-s pole Compose'i. Gantry käitab Compose'i faile: vaadake jaotist Compose'i failid. Docker Desktopi laiendusi pole. Ainult täisarv CPU-sid: --cpus 0.5 ei tööta. Kubernetes on teistsugune: kasutage käsku container cluster, vaadake juhendit Kubernetes Macis.",
           "url": "https://getgantry.github.io/et/docker-desktop-to-apple-container/#missing"
         },
         {
           "@type": "HowToStep",
-          "position": 8,
+          "position": 9,
           "name": "Hoidke ülemineku ajal mõlemad alles",
           "text": "Gantry haldab apple/containerit ja mis tahes Dockeri mootorit (Docker Desktop, OrbStack, Colima või Docker SSH kaudu) ühes külgribas. Viige üle üks projekt korraga ja jätke Docker nende tööriistade jaoks, mis vajavad selle API-t. Kui te seda enam ei vaja, võite Docker Desktopi eemaldada.",
           "url": "https://getgantry.github.io/et/docker-desktop-to-apple-container/#both"
@@ -281,7 +296,7 @@
 <p class="page-lead">Apple'i <code>container</code>-tööriist käitab samu OCI-tõmmiseid nagu Docker, seega liigub suurem osa teie tööst üle vaid mõne käsumuudatusega. See juhend seob Dockeri käsud <code>container</code>-i käskudega, viib üle tõmmised ja köited ning loetleb puudujäägid, millest peaksite enne üleminekut teadma.</p>
 
 <div class="tldr">
-<p><strong>Lühidalt.</strong> Installige allkirjastatud <code>container</code> pakett, asendage käivitamisel, koostamisel, logides, exec'is ja tõmmistes <code>docker</code> sõnaga <code>container</code>, kopeerige nimega köited tar-faili abil ja avage oma <code>docker-compose.yml</code> Gantrys, sest CLI-l pole käsku <code>compose</code>. Proovimise ajal võite Docker Desktopi installituks jätta.</p>
+<p><strong>Lühidalt.</strong> Installige allkirjastatud <code>container</code> pakett, asendage käivitamisel, koostamisel, logides, exec'is ja tõmmistes <code>docker</code> sõnaga <code>container</code>, kopeerige nimega köited tar-faili abil ja avage oma <code>docker-compose.yml</code> Gantrys, sest CLI-l pole käsku <code>compose</code>. Proovimise ajal võite Docker Desktopi installituks jätta. Gantry 0.31 saab hostid, tõmmised ja köited teie eest üle tuua: <strong>Fail ▸ Koli üle Docker Desktopist või OrbStackist…</strong>.</p>
 </div>
 
 <h2 id="why">Mis muutub</h2>
@@ -316,6 +331,17 @@
 </tbody>
 </table></div>
 <p>Enamik käsu <code>run</code> lippe on samad: <code>-d</code>, <code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--name</code>, <code>--rm</code>, <code>-it</code>, <code>-w</code>, <code>--entrypoint</code>, <code>--cpus</code> ja <code>-m</code>. Pika käsu teisendamiseks kleepige see Gantrysse: vaadake juhendit <a href="../docker-run-to-container/">Konteineri loomine docker run käsust</a>.</p>
+
+<h2 id="assistant">Laske üleminek teha Gantryl</h2>
+<p>Gantry 0.31-l on üleminekuabiline. See loeb vana mootorit ja kopeerib apple/containerisse. Allikas ei peata, muuda ega eemalda see midagi.</p>
+<ol>
+  <li>Valige <strong>Fail ▸ Koli üle Docker Desktopist või OrbStackist…</strong> või klõpsake töölaual tervituskaarti.</li>
+  <li><strong>Hostid.</strong> Gantry näitab Docker Desktopi, OrbStacki, Colima ja Rancher Desktopi koos sellega, mis leiti: rakenduse, sokli ja Dockeri kontekstiga. Klõpsake <strong>Lisa hostid</strong>. Kontekst, mis on juba host, kuvatakse juba lisatuna.</li>
+  <li><strong>Tõmmised ja köited.</strong> Valige allikaks Dockeri host ja sihtkohaks apple/containeri host, seejärel sildistatud tõmmised ja köited. Iga koopia töötab vaates Tegevused koos edenemisega. Tõmmis, mis on sihtkohas juba olemas, pole valitud.</li>
+  <li><strong>Compose'i projektid.</strong> Gantry näitab projekte koos teenuste ja kaustadega. Avage iga <code>docker-compose.yml</code> apple/containeri hostis, vaadake <a href="#compose">Compose'i failid</a>.</li>
+</ol>
+<figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="Gantry abiline Koli üle Docker Desktopist või OrbStackist, samm Hostid, kus Docker Desktop ja OrbStack on leitud rakenduse, sokli ja Dockeri konteksti järgi" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><b>Koli üle Docker Desktopist või OrbStackist.</b> 1. samm lisab Gantry leitud mootorid hostidena.</figcaption></figure>
+<div class="callout callout-note"><span class="callout-tag">Märkus</span><div>Kopeerimiseks peab vana mootor töötama. <code>amd64</code> tõmmis näitab oma arhitektuuri, sest Apple siliconil töötab see emuleerituna. Allpool olevad käsud teevad samad sammud käsitsi.</div></div>
 
 <h2 id="images">Tõmmiste üleviimine</h2>
 <p>Registris olevad tõmmised: tõmmake need uuesti käsuga <code>container image pull</code>. Kohalikud tõmmised, mis on olemas ainult Dockeris: salvestage need arhiivi ja laadige see. <code>container image load</code> loeb OCI-arhiive ja Dockeri uued versioonid kirjutavad käsuga <code>docker save</code> OCI-paigutuse. Kui laadimine nurjub, lükake tõmmis registrisse ja tõmmake see sealt.</p>
@@ -354,7 +380,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 
 <h2 id="missing">Mis puudub</h2>
 <ul>
-  <li><strong>Docker Engine API-t pole.</strong> Tööriistad, mis suhtlevad sokliga <code>/var/run/docker.sock</code>, nagu Testcontainers, Dockeri SDK-d või Dev Containers, apple/containerit ei näe.</li>
+  <li><strong>Docker Engine API puudub.</strong> Tööriistad, mis suhtlevad sokliga <code>/var/run/docker.sock</code>, näiteks Testcontainers või Dockeri SDK-d, apple/containerit ei näe. Ka VS Code'i laiendus Dev Containers mitte, kuid Gantry käivitab faili <code>devcontainer.json</code>: vaadake <a href="../dev-containers-apple-container/">Arenduskonteinerid apple/containeriga</a>.</li>
   <li><strong>Taaskäivituspoliitikaid pole.</strong> <code>--restart</code> pole saadaval; konteiner ei käivitu ise uuesti.</li>
   <li><strong>CLI-s pole Compose'i.</strong> Gantry käitab Compose'i faile: vaadake jaotist <a href="#compose">Compose'i failid</a>.</li>
   <li><strong>Docker Desktopi laiendusi pole.</strong></li>
@@ -370,6 +396,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
   <li><a href="../containers-on-external-drive/">Konteinerid ja köited Maci välisel kettal</a></li>
   <li><a href="../docker-run-to-container/">Konteineri loomine docker run käsust Macis (docker run → container run)</a></li>
   <li><a href="../scan-container-images-mac/">Konteineritõmmiste turvaaukude skannimine Macis Trivy ja Grype'iga</a></li>
+  <li><a href="../dev-containers-apple-container/">Arenduskonteinerid Apple containeriga Macis: devcontainer.json ilma Dockerita</a></li>
   <li><a href="../apple-container/">Apple containeri GUI Macile: täielik apple/containeri juhend</a></li>
   <li><a href="../apple-container-kubernetes/">Kubernetes Apple containeris: GUI container clusterile ja Kubernetese brauser</a></li>
   <li><a href="../compare/">Gantry vs Docker Desktop vs OrbStack vs Podman Desktop Macis (2026)</a></li>
@@ -382,9 +409,10 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 <details class="faq-item"><summary>Kas docker compose töötab Apple containeriga?</summary><p>CLI-st mitte: käsku <code>container compose</code> pole. Gantry loeb faili <code>docker-compose.yml</code> ja käitab teenused teie eest apple/containeris.</p></details>
 <details class="faq-item"><summary>Kas Docker Desktopi ja Apple containerit saab kasutada samal ajal?</summary><p>Jah. Neil pole ühiseid tõmmiseid ega köiteid, kuid need saavad töötada kõrvuti. Gantry näitab mõlemat ühes aknas.</p></details>
 <details class="faq-item"><summary>Kas Apple container on äriliseks kasutuseks tasuta?</summary><p>Jah. apple/container on avatud lähtekoodiga Apache 2.0 litsentsi all ja Gantry on MIT-litsentsiga. Mõlemad on tasuta igas suuruses ettevõtetele.</p></details>
+<details class="faq-item"><summary>Kas Gantry saab mu tõmmised ja köited Docker Desktopist Apple containerisse kopeerida?</summary><p>Jah. <strong>Fail ▸ Koli üle Docker Desktopist või OrbStackist…</strong> kopeerib sildistatud tõmmised ja valitud köited Dockeri mootorist apple/containeri hostile, iga üksuse eraldi toiminguna, edenemisega vaates Tegevused. Allikas jääb muutmata.</p></details>
 </div>
 
-<p class="updated">Viimati uuendatud 2026-11-23.</p>
+<p class="updated">Viimati uuendatud 2026-12-03.</p>
     </article>
     <footer class="docs-foot">
       <a href="../">Avaleht</a>

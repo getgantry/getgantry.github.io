@@ -147,7 +147,7 @@
         "applicationSubCategory": "Upravljanje kontejnerima",
         "operatingSystem": "macOS 26",
         "processorRequirements": "Apple silicon ili Intel (apple/container hostovi zahtijevaju Apple silicon)",
-        "softwareVersion": "0.29.0",
+        "softwareVersion": "0.31.0",
         "inLanguage": [
           "en",
           "zh-Hans",
@@ -225,7 +225,18 @@
           "Oznake strane arhitekture na slikama i kontejnerima",
           "Dijeljenje porta kontejnera putem Cloudflare Tunnela",
           "MCP poslužitelj i App Intents (Prečaci, Siri) za AI agente",
-          "Sučelje na 28 jezika"
+          "Sučelje na 28 jezika",
+          "Sigurnosne kopije volumena po rasporedu, s brojem kopija koje se čuvaju",
+          "Kloniranje, izvoz, uvoz i kopiranje volumena između hostova",
+          "Prijelaz s Docker Desktopa, OrbStacka, Colime ili Rancher Desktopa: hostovi, slike, volumeni i Compose projekti",
+          "Poništavanje uklanjanja kontejnera, slike, volumena ili mreže",
+          "Kontejneri na name.gantry.localhost preko lokalnog proxyja, s HTTPS-om po izboru",
+          "Razvojni kontejneri iz devcontainer.json na apple/containeru ili Dockeru",
+          "Pitaj Gantry: zahtjevi običnim jezikom s modelom na uređaju; planovi se pokreću tek nakon klika na Pokreni",
+          "Modeli Docker Model Runnera, eksperimentalne kontrolne točke i brojači mrežnih paketa",
+          "Promjena CPU-a, memorije i pravila ponovnog pokretanja kontejnera",
+          "Ažuriranja slika, promjene datoteka kontejnera i pretraživanje slika",
+          "Dijagnostičko izvješće za prijavu grešaka"
         ],
         "offers": {
           "@type": "Offer",
@@ -333,7 +344,7 @@
             "name": "Je li Gantry alternativa za Docker Desktop, OrbStack ili Podman Desktop?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Kao GUI, da. Gantry je besplatna nativna macOS aplikacija za upravljanje kontejnerima, slikama, volumenima, mrežama, zapisnicima i statistikom. To je klijent, a ne engine: koristi Docker daemon koji već imate (Docker Desktop, OrbStack, Colima) ili Appleov alat container te dodaje prikaz više hostova, SSH hostove i MCP poslužitelj. Pogledajte usporedbu."
+              "text": "Kao GUI, da. Gantry je besplatna nativna macOS aplikacija za upravljanje kontejnerima, slikama, volumenima, mrežama, zapisnicima i statistikom. To je klijent, a ne engine: koristi Docker daemon koji već imate (Docker Desktop, OrbStack, Colima) ili Appleov alat container te dodaje prikaz više hostova, SSH hostove i MCP poslužitelj. Pogledajte usporedbu. Za prijelaz Datoteka ▸ Prijeđi s Docker Desktopa ili OrbStacka… dodaje stari pogon kao host i kopira njegove slike i volumene."
             }
           },
           {
@@ -448,7 +459,7 @@
           </g>
         </svg>
         </div>
-        <p class="plate">Gantry 0.29.0 · <b>macOS 26+</b> · Apple silicon i Intel · <b>MIT</b> licenca · 28 jezika · uključen MCP poslužitelj</p>
+        <p class="plate">Gantry 0.31.0 · <b>macOS 26+</b> · Apple silicon i Intel · <b>MIT</b> licenca · 28 jezika · uključen MCP poslužitelj</p>
             <figure class="guide-shot"><picture><source type="image/webp" srcset="../assets/shots/0.27.0/dashboard-800.webp 800w, ../assets/shots/0.27.0/dashboard-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../assets/shots/0.27.0/dashboard.png" alt="Novi dizajn nadzorne ploče Gantry s grafikonima CPU-a, memorije, mreže i diska uživo" width="3104" height="1986" fetchpriority="high" decoding="async"></picture><figcaption><span class="fig-n">Sl. 1</span><b>Nadzorna ploča.</b> Svaki host s grafikonima procesora, memorije, mreže i diska uživo, njegovim najzahtjevnijim kontejnerima i nedavnom aktivnošću.</figcaption></figure>
       </div>
     </section>
@@ -486,6 +497,7 @@
             <ul class="areas">
               <li><a href="features/#containers"><b>Kontejneri</b></a><span>Stvarajte, pokrećite, otvarajte i mijenjajte kontejnere na svakom hostu.</span><code>container run · docker exec -it</code></li>
               <li><a href="features/#images"><b>Slike i izgradnje</b></a><span>Povlačite, izgrađujte, skenirajte i uklanjajte slike.</span><code>docker build · trivy image</code></li>
+              <li><a href="features/#volumes"><b>Volumeni</b></a><span>Sigurnosno kopiranje, kloniranje i kopiranje podataka volumena, i na drugi host.</span><code>docker volume · container volume</code></li>
               <li><a href="features/#compose"><b>Compose</b></a><span>Pokrenite <code>docker-compose.yml</code> na Dockeru ili na apple/containeru. Napravite ga iz pokrenutih kontejnera.</span><code>docker compose up -d</code></li>
               <li><a href="features/#kubernetes"><b>Kubernetes</b></a><span>Pregledajte svaki kontekst iz kubeconfiga ili napravite klaster s apple/containerom.</span><code>kubectl logs -f</code></li>
               <li><a href="features/#fleet"><b>Hostovi i flota</b></a><span>Ovaj Mac, Docker hostovi putem SSH-a i apple/container na jednoj nadzornoj ploči.</span><code>docker -H ssh://user@host</code></li>
@@ -515,6 +527,7 @@
               <li><a href="apple-container-kubernetes/">Kubernetes na apple/containeru</a></li>
               <li><a href="compare/">Gantry u usporedbi s Docker Desktopom, OrbStackom i Podman Desktopom</a></li>
               <li><a href="docker-desktop-to-apple-container/">S Docker Desktopa</a></li>
+              <li><a href="dev-containers-apple-container/">Razvojni kontejneri</a></li>
             </ul>
           </div>
         </div>
@@ -527,6 +540,7 @@
           <div></div>
           <div class="sec-main">
             <ul class="releases">
+              <li><span class="ver">0.31.0 · 0.30.0</span><div><b>Prijeđite s Docker Desktopa i zaštitite volumene</b><span class="p">Gantry 0.30.0 i 0.31.0 donose sigurnosne kopije volumena po rasporedu, kopiranje volumena između hostova, pomoćnika za prijelaz s Docker Desktopa ili OrbStacka, poništavanje nakon uklanjanja, lokalna imena poput <code>web.gantry.localhost</code>, razvojne kontejnere i Pitaj Gantry s modelom na uređaju. Možete i mijenjati CPU i memoriju kontejnera, vidjeti novije slike, vidjeti promjene datoteka kontejnera i pretraživati registre.</span></div></li>
               <li><span class="ver">0.29.0 · 0.28.0</span><div><b>Cijela flota u jednoj tablici i sigurnije slike</b><span class="p">Gantry 0.28.0 i 0.29.0 donose jednu tablicu aktivnosti za sve hostove, povijest izgradnji, skeniranje slika uz Trivy ili Grype, tajne iz Privjeska ključeva za okruženje kontejnera i izvoz u Compose. Možete izvesti zapisnike sa svojim filtrom, funkciji Objasni neuspjeh dati snimku zaslona i pratiti povlačenja, izgradnje i Compose pokretanja na traci s izbornicima.</span></div></li>
               <li><span class="ver">0.27.0</span><div><b>Kubernetes, Apple Intelligence i ostatak macOS-a</b><span class="p">Gantry 0.27.0 donosi Kubernetes preglednik, objašnjava neuspjele kontejnere uz Apple Intelligence i radi sa Spotlightom, Siri, widgetima i Kontrolnim centrom. Podržava apple/container 1.7.1 i ima novi dizajn koji slijedi Appleove smjernice Human Interface Guidelines.</span></div></li>
             </ul>
@@ -581,7 +595,7 @@
             </details>
             <details class="faq-item">
               <summary>Je li Gantry alternativa za Docker Desktop, OrbStack ili Podman Desktop?</summary>
-              <p>Kao GUI, da. Gantry je besplatna nativna macOS aplikacija za upravljanje kontejnerima, slikama, volumenima, mrežama, zapisnicima i statistikom. To je klijent, a ne engine: koristi Docker daemon koji već imate (Docker Desktop, OrbStack, Colima) ili Appleov alat <a href="#apple">container</a> te dodaje prikaz više hostova, SSH hostove i MCP poslužitelj. Pogledajte <a href="compare/">usporedbu</a>.</p>
+              <p>Kao GUI, da. Gantry je besplatna nativna macOS aplikacija za upravljanje kontejnerima, slikama, volumenima, mrežama, zapisnicima i statistikom. To je klijent, a ne engine: koristi Docker daemon koji već imate (Docker Desktop, OrbStack, Colima) ili Appleov alat <a href="#apple">container</a> te dodaje prikaz više hostova, SSH hostove i MCP poslužitelj. Pogledajte <a href="compare/">usporedbu</a>. Za prijelaz <b>Datoteka ▸ Prijeđi s Docker Desktopa ili OrbStacka…</b> dodaje stari pogon kao host i kopira njegove slike i volumene.</p>
             </details>
             <details class="faq-item">
               <summary>Kako instalirati Gantry?</summary>
@@ -615,6 +629,7 @@
         <a href="docker-desktop-to-apple-container/">S Docker Desktopa</a>
         <a href="containers-on-external-drive/">Vanjski disk</a>
         <a href="docker-run-to-container/">Iz docker run</a>
+        <a href="dev-containers-apple-container/">Razvojni kontejneri</a>
         <a href="../llms.txt">llms.txt</a>
         <a href="#install">Instalacija</a>
       </nav>

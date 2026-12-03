@@ -47,7 +47,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Таблото на Gantry с хостове на Docker и apple/container">
-  <meta property="article:modified_time" content="2026-11-23">
+  <meta property="article:modified_time" content="2026-12-03">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Преминаване от Docker Desktop към Apple container: команди, Compose, томове и пропуски">
   <meta name="twitter:description" content="Преминете от Docker Desktop към инструмента container на Apple на Mac: коя команда docker на коя команда container съответства, как да пренесете образи, томове и файлове Compose и какво още липсва.">
@@ -68,7 +68,7 @@
       "description": "Преминете от Docker Desktop към инструмента container на Apple на Mac: коя команда docker на коя команда container съответства, как да пренесете образи, томове и файлове Compose и какво още липсва.",
       "url": "https://getgantry.github.io/bg/docker-desktop-to-apple-container/",
       "inLanguage": "bg",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-03",
       "image": "https://getgantry.github.io/assets/dashboard.png",
       "author": {
         "@type": "Organization",
@@ -157,6 +157,14 @@
             "@type": "Answer",
             "text": "Да. apple/container е с отворен код под лиценз Apache 2.0, а Gantry е с лиценз MIT. И двата са безплатни за компании от всякакъв размер."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Може ли Gantry да копира образите и томовете ми от Docker Desktop в Apple container?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Файл ▸ Премести от Docker Desktop или OrbStack… копира образите с таг и избраните томове от Docker двигателя на хост с apple/container, по една операция за всеки, с напредъка в Активност. Източникът остава непроменен."
+          }
         }
       ]
     },
@@ -182,41 +190,48 @@
         {
           "@type": "HowToStep",
           "position": 3,
+          "name": "Оставете Gantry да направи преместването",
+          "text": "Gantry 0.31 има помощник за преместването. Той чете стария двигател и копира в apple/container. В източника не спира, не променя и не премахва нищо.",
+          "url": "https://getgantry.github.io/bg/docker-desktop-to-apple-container/#assistant"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
           "name": "Пренасяне на образите",
           "text": "Образи от регистър: изтеглете ги отново с container image pull. Локални образи, които съществуват само в Docker: запишете ги в архив и го заредете. container image load чете OCI архиви, а новите версии на Docker записват OCI структура с docker save. Ако зареждането не успее, качете образа в регистър и го изтеглете.",
           "url": "https://getgantry.github.io/bg/docker-desktop-to-apple-container/#images"
         },
         {
           "@type": "HowToStep",
-          "position": 4,
+          "position": 5,
           "name": "Пренасяне на именувани томове",
           "text": "Docker държи данните на томовете във своята виртуална машина. Копирайте всеки том в tar файл с краткотраен контейнер, след това го разархивирайте в нов том на apple/container:",
           "url": "https://getgantry.github.io/bg/docker-desktop-to-apple-container/#volumes"
         },
         {
           "@type": "HowToStep",
-          "position": 5,
+          "position": 6,
           "name": "Файлове Compose",
           "text": "CLI container няма команда compose. Вместо това отворете docker-compose.yml в Gantry (от Finder, с Файл ▸ Отвори файл Compose… или с плъзгане и пускане). Gantry изгражда услугите с build:, създава мрежата и именуваните томове на проекта и стартира услугите в реда от depends_on. Услугите се достигат една друга по име чрез DNS псевдоними в мрежата.",
           "url": "https://getgantry.github.io/bg/docker-desktop-to-apple-container/#compose"
         },
         {
           "@type": "HowToStep",
-          "position": 6,
+          "position": 7,
           "name": "Мрежи и портове",
           "text": "-p 8080:80 публикува порт на localhost, както в Docker. Всеки контейнер има и собствен IP адрес. Създайте локален DNS домейн с sudo container system dns create test и стартирайте контейнерите с --dns-domain test: те получават имена като web.test. container network create създава потребителски мрежи; контейнерите в една и съща мрежа се достигат един друг. Няма режими --network host, none или container:.",
           "url": "https://getgantry.github.io/bg/docker-desktop-to-apple-container/#networks"
         },
         {
           "@type": "HowToStep",
-          "position": 7,
+          "position": 8,
           "name": "Какво липсва",
-          "text": "Няма Docker Engine API. Инструментите, които говорят с /var/run/docker.sock, като Testcontainers, Docker SDK или Dev Containers, не виждат apple/container. Няма политики за рестартиране. --restart не е наличен; контейнерът не се стартира отново сам. Няма Compose в CLI. Gantry изпълнява файлове Compose: вижте Файлове Compose. Няма разширения на Docker Desktop. Само цели CPU: --cpus 0.5 не работи. Kubernetes е различен: използвайте container cluster, вижте Kubernetes на Mac.",
+          "text": "Няма Docker Engine API. Инструментите, които говорят с /var/run/docker.sock, например Testcontainers или Docker SDK, не виждат apple/container. Разширението Dev Containers на VS Code също, но Gantry изпълнява devcontainer.json: вижте Контейнери за разработка с apple/container. Няма политики за рестартиране. --restart не е наличен; контейнерът не се стартира отново сам. Няма Compose в CLI. Gantry изпълнява файлове Compose: вижте Файлове Compose. Няма разширения на Docker Desktop. Само цели CPU: --cpus 0.5 не работи. Kubernetes е различен: използвайте container cluster, вижте Kubernetes на Mac.",
           "url": "https://getgantry.github.io/bg/docker-desktop-to-apple-container/#missing"
         },
         {
           "@type": "HowToStep",
-          "position": 8,
+          "position": 9,
           "name": "Дръжте и двете, докато преминавате",
           "text": "Gantry управлява apple/container и всяка среда на Docker (Docker Desktop, OrbStack, Colima или Docker през SSH) в една странична лента. Пренасяйте проектите един по един и запазете Docker за инструментите, които се нуждаят от неговия API. Когато вече не ви трябва, можете да премахнете Docker Desktop.",
           "url": "https://getgantry.github.io/bg/docker-desktop-to-apple-container/#both"
@@ -281,7 +296,7 @@
 <p class="page-lead">Инструментът <code>container</code> на Apple стартира същите OCI образи като Docker, така че по-голямата част от работата ви се пренася с няколко промени в командите. Това ръководство съпоставя Docker с <code>container</code>, пренася образи и томове и изброява пропуските, които трябва да знаете преди преминаването.</p>
 
 <div class="tldr">
-<p><strong>Накратко.</strong> Инсталирайте подписания пакет <code>container</code>, заменете <code>docker</code> с <code>container</code> за run, build, logs, exec и images, копирайте именуваните томове чрез tar файл и отворете своя <code>docker-compose.yml</code> в Gantry, защото CLI няма <code>compose</code>. Докато пробвате, можете да оставите Docker Desktop инсталиран.</p>
+<p><strong>Накратко.</strong> Инсталирайте подписания пакет <code>container</code>, заменете <code>docker</code> с <code>container</code> за run, build, logs, exec и images, копирайте именуваните томове чрез tar файл и отворете своя <code>docker-compose.yml</code> в Gantry, защото CLI няма <code>compose</code>. Докато пробвате, можете да оставите Docker Desktop инсталиран. Gantry 0.31 може да свърши вместо вас хостовете, образите и томовете: <strong>Файл ▸ Премести от Docker Desktop или OrbStack…</strong>.</p>
 </div>
 
 <h2 id="why">Какво се променя</h2>
@@ -316,6 +331,17 @@
 </tbody>
 </table></div>
 <p>Повечето флагове на <code>run</code> са същите: <code>-d</code>, <code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--name</code>, <code>--rm</code>, <code>-it</code>, <code>-w</code>, <code>--entrypoint</code>, <code>--cpus</code> и <code>-m</code>. За да преобразувате дълга команда, поставете я в Gantry: вижте <a href="../docker-run-to-container/">Създаване на контейнер от команда docker run</a>.</p>
+
+<h2 id="assistant">Оставете Gantry да направи преместването</h2>
+<p>Gantry 0.31 има помощник за преместването. Той чете стария двигател и копира в apple/container. В източника не спира, не променя и не премахва нищо.</p>
+<ol>
+  <li>Изберете <strong>Файл ▸ Премести от Docker Desktop или OrbStack…</strong> или щракнете върху картата за добре дошли в таблото.</li>
+  <li><strong>Хостове.</strong> Gantry показва Docker Desktop, OrbStack, Colima и Rancher Desktop с това, което е намерил: приложението, сокета и Docker контекста. Щракнете върху <strong>Добави хостове</strong>. Контекст, който вече е хост, е показан като вече добавен.</li>
+  <li><strong>Образи и томове.</strong> Изберете Docker хоста като източник и хоста с apple/container като цел, после образите с таг и томовете. Всяко копие върви в Активност с напредъка си. Образ, който вече е в целта, не е избран.</li>
+  <li><strong>Проекти на Compose.</strong> Gantry показва проектите с техните услуги и папки. Отворете всеки <code>docker-compose.yml</code> на хоста с apple/container, вижте <a href="#compose">Файлове на Compose</a>.</li>
+</ol>
+<figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="Помощникът на Gantry Премести от Docker Desktop или OrbStack, стъпка Хостове, с Docker Desktop и OrbStack, намерени по приложение, сокет и Docker контекст" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><b>Премести от Docker Desktop или OrbStack.</b> Стъпка 1 добавя като хостове двигателите, които Gantry намери.</figcaption></figure>
+<div class="callout callout-note"><span class="callout-tag">Бележка</span><div>За копирането старият двигател трябва да работи. Образ за <code>amd64</code> показва архитектурата си, защото на Apple silicon работи в емулация. Командите по-долу правят същите стъпки ръчно.</div></div>
 
 <h2 id="images">Пренасяне на образите</h2>
 <p>Образи от регистър: изтеглете ги отново с <code>container image pull</code>. Локални образи, които съществуват само в Docker: запишете ги в архив и го заредете. <code>container image load</code> чете OCI архиви, а новите версии на Docker записват OCI структура с <code>docker save</code>. Ако зареждането не успее, качете образа в регистър и го изтеглете.</p>
@@ -354,7 +380,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 
 <h2 id="missing">Какво липсва</h2>
 <ul>
-  <li><strong>Няма Docker Engine API.</strong> Инструментите, които говорят с <code>/var/run/docker.sock</code>, като Testcontainers, Docker SDK или Dev Containers, не виждат apple/container.</li>
+  <li><strong>Няма Docker Engine API.</strong> Инструментите, които говорят с <code>/var/run/docker.sock</code>, например Testcontainers или Docker SDK, не виждат apple/container. Разширението Dev Containers на VS Code също, но Gantry изпълнява <code>devcontainer.json</code>: вижте <a href="../dev-containers-apple-container/">Контейнери за разработка с apple/container</a>.</li>
   <li><strong>Няма политики за рестартиране.</strong> <code>--restart</code> не е наличен; контейнерът не се стартира отново сам.</li>
   <li><strong>Няма Compose в CLI.</strong> Gantry изпълнява файлове Compose: вижте <a href="#compose">Файлове Compose</a>.</li>
   <li><strong>Няма разширения на Docker Desktop.</strong></li>
@@ -370,6 +396,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
   <li><a href="../containers-on-external-drive/">Контейнери и томове на външен диск на Mac</a></li>
   <li><a href="../docker-run-to-container/">Създаване на контейнер от команда docker run на Mac (docker run към container run)</a></li>
   <li><a href="../scan-container-images-mac/">Сканиране на образи на контейнери за уязвимости на Mac с Trivy и Grype</a></li>
+  <li><a href="../dev-containers-apple-container/">Контейнери за разработка с Apple container на Mac: devcontainer.json без Docker</a></li>
   <li><a href="../apple-container/">GUI за Apple container на Mac: пълно ръководство за apple/container</a></li>
   <li><a href="../apple-container-kubernetes/">Kubernetes в Apple container: GUI за container cluster и браузър за Kubernetes</a></li>
   <li><a href="../compare/">Gantry срещу Docker Desktop, OrbStack и Podman Desktop на Mac (2026)</a></li>
@@ -382,9 +409,10 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 <details class="faq-item"><summary>Работи ли docker compose с Apple container?</summary><p>Не от CLI: няма <code>container compose</code>. Gantry чете <code>docker-compose.yml</code> и стартира услугите в apple/container вместо вас.</p></details>
 <details class="faq-item"><summary>Мога ли да използвам Docker Desktop и Apple container едновременно?</summary><p>Да. Те не споделят образи и томове, но могат да работят едновременно. Gantry показва и двете в един прозорец.</p></details>
 <details class="faq-item"><summary>Безплатен ли е Apple container за търговска употреба?</summary><p>Да. apple/container е с отворен код под лиценз Apache 2.0, а Gantry е с лиценз MIT. И двата са безплатни за компании от всякакъв размер.</p></details>
+<details class="faq-item"><summary>Може ли Gantry да копира образите и томовете ми от Docker Desktop в Apple container?</summary><p>Да. <strong>Файл ▸ Премести от Docker Desktop или OrbStack…</strong> копира образите с таг и избраните томове от Docker двигателя на хост с apple/container, по една операция за всеки, с напредъка в Активност. Източникът остава непроменен.</p></details>
 </div>
 
-<p class="updated">Последна актуализация: 2026-11-23.</p>
+<p class="updated">Последна актуализация: 2026-12-03.</p>
     </article>
     <footer class="docs-foot">
       <a href="../">Начало</a>

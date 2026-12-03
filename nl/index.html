@@ -147,7 +147,7 @@
         "applicationSubCategory": "Containerbeheer",
         "operatingSystem": "macOS 26",
         "processorRequirements": "Apple silicon of Intel (apple/container-hosts vereisen Apple silicon)",
-        "softwareVersion": "0.29.0",
+        "softwareVersion": "0.31.0",
         "inLanguage": [
           "en",
           "zh-Hans",
@@ -225,7 +225,18 @@
           "Badges voor afwijkende architecturen op images en containers",
           "Een containerpoort delen via een Cloudflare Tunnel",
           "MCP-server en App Intents (Opdrachten, Siri) voor AI-agents",
-          "Gebruikersinterface in 28 talen"
+          "Gebruikersinterface in 28 talen",
+          "Geplande back-ups van volumes, met het aantal kopieën dat blijft",
+          "Volumes klonen, exporteren, importeren en kopiëren tussen hosts",
+          "Overstappen van Docker Desktop, OrbStack, Colima of Rancher Desktop: hosts, images, volumes en Compose-projecten",
+          "Herstellen na het verwijderen van een container, image, volume of netwerk",
+          "Containers op name.gantry.localhost via een lokale proxy, optioneel met HTTPS",
+          "Ontwikkelcontainers uit devcontainer.json op apple/container of Docker",
+          "Vraag het Gantry: verzoeken in gewone taal met het model op het apparaat; plannen lopen pas na een klik op Voer uit",
+          "Docker Model Runner-modellen, experimentele checkpoints en tellers voor netwerkpakketten",
+          "CPU, geheugen en herstartbeleid van een container wijzigen",
+          "Image-updates, bestandswijzigingen van een container en images zoeken",
+          "Diagnoserapport voor bugmeldingen"
         ],
         "offers": {
           "@type": "Offer",
@@ -333,7 +344,7 @@
             "name": "Is Gantry een alternatief voor Docker Desktop, OrbStack of Podman Desktop?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Als GUI: ja. Gantry is een gratis, native macOS-app om containers, images, volumes, netwerken, logs en statistieken te beheren. Het is een client, geen engine: het gebruikt de Docker-daemon die je al draait (Docker Desktop, OrbStack, Colima) of Apples container-tool, en voegt een overzicht van meerdere hosts, SSH-hosts en een MCP-server toe. Zie de vergelijking."
+              "text": "Als GUI: ja. Gantry is een gratis, native macOS-app om containers, images, volumes, netwerken, logs en statistieken te beheren. Het is een client, geen engine: het gebruikt de Docker-daemon die je al draait (Docker Desktop, OrbStack, Colima) of Apples container-tool, en voegt een overzicht van meerdere hosts, SSH-hosts en een MCP-server toe. Zie de vergelijking. Om over te stappen voegt Archief ▸ Overstappen van Docker Desktop of OrbStack… de oude engine toe als host en kopieert de images en volumes."
             }
           },
           {
@@ -448,7 +459,7 @@
           </g>
         </svg>
         </div>
-        <p class="plate">Gantry 0.29.0 · <b>macOS 26+</b> · Apple silicon &amp; Intel · <b>MIT</b>-licentie · 28 talen · inclusief MCP-server</p>
+        <p class="plate">Gantry 0.31.0 · <b>macOS 26+</b> · Apple silicon &amp; Intel · <b>MIT</b>-licentie · 28 talen · inclusief MCP-server</p>
             <figure class="guide-shot"><picture><source type="image/webp" srcset="../assets/shots/0.27.0/dashboard-800.webp 800w, ../assets/shots/0.27.0/dashboard-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../assets/shots/0.27.0/dashboard.png" alt="Het vernieuwde dashboard van Gantry met live grafieken voor CPU, geheugen, netwerk en schijf" width="3104" height="1986" fetchpriority="high" decoding="async"></picture><figcaption><span class="fig-n">Fig. 1</span><b>Dashboard.</b> Elke host met live grafieken voor CPU, geheugen, netwerk en schijf, de drukste containers en recente activiteit.</figcaption></figure>
       </div>
     </section>
@@ -486,6 +497,7 @@
             <ul class="areas">
               <li><a href="features/#containers"><b>Containers</b></a><span>Maak, start, open en wijzig containers op elke host.</span><code>container run · docker exec -it</code></li>
               <li><a href="features/#images"><b>Images en builds</b></a><span>Pull, bouw, scan en verwijder images.</span><code>docker build · trivy image</code></li>
+              <li><a href="features/#volumes"><b>Volumes</b></a><span>Back-up, kloon en kopie van volumegegevens, ook naar een andere host.</span><code>docker volume · container volume</code></li>
               <li><a href="features/#compose"><b>Compose</b></a><span>Draai een <code>docker-compose.yml</code> op Docker of op apple/container, en maak er een van actieve containers.</span><code>docker compose up -d</code></li>
               <li><a href="features/#kubernetes"><b>Kubernetes</b></a><span>Blader door elke kubeconfig-context, of maak een cluster met apple/container.</span><code>kubectl logs -f</code></li>
               <li><a href="features/#fleet"><b>Hosts en vloot</b></a><span>Deze Mac, Docker-hosts via SSH en apple/container op één dashboard.</span><code>docker -H ssh://user@host</code></li>
@@ -515,6 +527,7 @@
               <li><a href="apple-container-kubernetes/">Kubernetes op apple/container</a></li>
               <li><a href="compare/">Gantry vs. Docker Desktop, OrbStack en Podman Desktop</a></li>
               <li><a href="docker-desktop-to-apple-container/">Van Docker Desktop</a></li>
+              <li><a href="dev-containers-apple-container/">Ontwikkelcontainers</a></li>
             </ul>
           </div>
         </div>
@@ -527,6 +540,7 @@
           <div></div>
           <div class="sec-main">
             <ul class="releases">
+              <li><span class="ver">0.31.0 · 0.30.0</span><div><b>Stap over van Docker Desktop en bescherm uw volumes</b><span class="p">Gantry 0.30.0 en 0.31.0 brengen geplande back-ups van volumes, kopieën van volumes tussen hosts, een assistent om van Docker Desktop of OrbStack over te stappen, herstellen na verwijderen, lokale namen zoals <code>web.gantry.localhost</code>, ontwikkelcontainers en Vraag het Gantry met het model op het apparaat. U kunt ook CPU en geheugen van een container wijzigen, nieuwere images zien, de bestandswijzigingen van een container zien en registries doorzoeken.</span></div></li>
               <li><span class="ver">0.29.0 · 0.28.0</span><div><b>De hele vloot in één tabel, en veiligere images</b><span class="p">Gantry 0.28.0 en 0.29.0 voegen één activiteitstabel voor alle hosts toe, een buildgeschiedenis, imagescans met Trivy of Grype, geheimen uit de sleutelhanger voor de containeromgeving en een export naar Compose. Je kunt logs exporteren met je filter, “Leg fout uit” een schermafbeelding geven en pulls, builds en Compose-runs volgen in de menubalk.</span></div></li>
               <li><span class="ver">0.27.0</span><div><b>Kubernetes, Apple Intelligence en de rest van macOS</b><span class="p">Gantry 0.27.0 voegt een Kubernetes-browser toe, legt mislukte containers uit met Apple Intelligence en werkt samen met Spotlight, Siri, widgets en het bedieningspaneel. Het ondersteunt apple/container 1.7.1 en heeft een nieuw ontwerp volgens Apples Human Interface Guidelines.</span></div></li>
             </ul>
@@ -581,7 +595,7 @@
             </details>
             <details class="faq-item">
               <summary>Is Gantry een alternatief voor Docker Desktop, OrbStack of Podman Desktop?</summary>
-              <p>Als GUI: ja. Gantry is een gratis, native macOS-app om containers, images, volumes, netwerken, logs en statistieken te beheren. Het is een client, geen engine: het gebruikt de Docker-daemon die je al draait (Docker Desktop, OrbStack, Colima) of Apples <a href="#apple">container</a>-tool, en voegt een overzicht van meerdere hosts, SSH-hosts en een MCP-server toe. Zie de <a href="compare/">vergelijking</a>.</p>
+              <p>Als GUI: ja. Gantry is een gratis, native macOS-app om containers, images, volumes, netwerken, logs en statistieken te beheren. Het is een client, geen engine: het gebruikt de Docker-daemon die je al draait (Docker Desktop, OrbStack, Colima) of Apples <a href="#apple">container</a>-tool, en voegt een overzicht van meerdere hosts, SSH-hosts en een MCP-server toe. Zie de <a href="compare/">vergelijking</a>. Om over te stappen voegt <b>Archief ▸ Overstappen van Docker Desktop of OrbStack…</b> de oude engine toe als host en kopieert de images en volumes.</p>
             </details>
             <details class="faq-item">
               <summary>Hoe installeer ik Gantry?</summary>
@@ -615,6 +629,7 @@
         <a href="docker-desktop-to-apple-container/">Van Docker Desktop</a>
         <a href="containers-on-external-drive/">Externe schijf</a>
         <a href="docker-run-to-container/">Van docker run</a>
+        <a href="dev-containers-apple-container/">Ontwikkelcontainers</a>
         <a href="../llms.txt">llms.txt</a>
         <a href="#install">Installeren</a>
       </nav>

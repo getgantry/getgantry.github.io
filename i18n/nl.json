@@ -69,7 +69,18 @@
         "Badges voor afwijkende architecturen op images en containers",
         "Een containerpoort delen via een Cloudflare Tunnel",
         "MCP-server en App Intents (Opdrachten, Siri) voor AI-agents",
-        "Gebruikersinterface in 28 talen"
+        "Gebruikersinterface in 28 talen",
+        "Geplande back-ups van volumes, met het aantal kopieën dat blijft",
+        "Volumes klonen, exporteren, importeren en kopiëren tussen hosts",
+        "Overstappen van Docker Desktop, OrbStack, Colima of Rancher Desktop: hosts, images, volumes en Compose-projecten",
+        "Herstellen na het verwijderen van een container, image, volume of netwerk",
+        "Containers op name.gantry.localhost via een lokale proxy, optioneel met HTTPS",
+        "Ontwikkelcontainers uit devcontainer.json op apple/container of Docker",
+        "Vraag het Gantry: verzoeken in gewone taal met het model op het apparaat; plannen lopen pas na een klik op Voer uit",
+        "Docker Model Runner-modellen, experimentele checkpoints en tellers voor netwerkpakketten",
+        "CPU, geheugen en herstartbeleid van een container wijzigen",
+        "Image-updates, bestandswijzigingen van een container en images zoeken",
+        "Diagnoserapport voor bugmeldingen"
       ],
       "howto_name": "Gantry installeren op macOS",
       "howto_desc": "Installeer Gantry met Homebrew en verbind het met Docker of Apple container.",
@@ -138,7 +149,7 @@
         },
         {
           "q": "Is Gantry een alternatief voor Docker Desktop, OrbStack of Podman Desktop?",
-          "a": "Als GUI: ja. Gantry is een gratis, native macOS-app om containers, images, volumes, netwerken, logs en statistieken te beheren. Het is een client, geen engine: het gebruikt de Docker-daemon die je al draait (Docker Desktop, OrbStack, Colima) of Apples <a href=\"#apple\">container</a>-tool, en voegt een overzicht van meerdere hosts, SSH-hosts en een MCP-server toe. Zie de <a href=\"compare/\">vergelijking</a>."
+          "a": "Als GUI: ja. Gantry is een gratis, native macOS-app om containers, images, volumes, netwerken, logs en statistieken te beheren. Het is een client, geen engine: het gebruikt de Docker-daemon die je al draait (Docker Desktop, OrbStack, Colima) of Apples <a href=\"#apple\">container</a>-tool, en voegt een overzicht van meerdere hosts, SSH-hosts en een MCP-server toe. Zie de <a href=\"compare/\">vergelijking</a>. Om over te stappen voegt <b>Archief ▸ Overstappen van Docker Desktop of OrbStack…</b> de oude engine toe als host en kopieert de images en volumes."
         },
         {
           "q": "Is Gantry gratis?",
@@ -179,6 +190,22 @@
         {
           "q": "Kunnen AI-agents Gantry aansturen?",
           "a": "Ja. Gantry heeft een ingebouwde <a href=\"#agents\">MCP-server</a> en macOS App Intents, zodat Claude, Opdrachten, Siri en scripts op elke host, ook SSH-hosts, hetzelfde kunnen als de GUI: containers, images, volumes, netwerken, Compose, apple/container-machines, Kubernetes-clusters, <code>apple_*</code>-systeemtools (services, builder, registry's, eigenschappen, logs, kernel) en poorten delen. Op macOS 26 en nieuwer vraagt <b>Leg fout uit…</b> bovendien aan Apple Intelligence waarom een container is mislukt. Voeg de MCP-server toe met <code>claude mcp add gantry -- /Applications/Gantry.app/Contents/Resources/gantry-mcp</code>."
+        },
+        {
+          "q": "Hoe stap ik over van Docker Desktop of OrbStack naar Gantry?",
+          "a": "Kies <b>Archief ▸ Overstappen van Docker Desktop of OrbStack…</b>. Gantry vindt Docker Desktop, OrbStack, Colima en Rancher Desktop, voegt elke engine toe als host, kopieert de gekozen images en volumes naar een apple/container-host en toont uw Compose-projecten. Bij de bron verandert niets, dus u kunt het oude programma houden tijdens de overstap. Zie <a href=\"docker-desktop-to-apple-container/\">Van Docker Desktop naar Apple container</a>."
+        },
+        {
+          "q": "Ondersteunt Gantry ontwikkelcontainers (devcontainer.json)?",
+          "a": "Ja. Kies <b>Archief ▸ Open ontwikkelcontainer…</b> of sleep de projectmap naar het venster. Gantry leest <code>devcontainer.json</code>, haalt of bouwt de image, koppelt de map, publiceert de poorten en voert de levenscyclusopdrachten uit op apple/container of de lokale Docker. Instellingen die Gantry niet gebruikt, zoals <code>features</code>, toont het. Zie <a href=\"dev-containers-apple-container/\">Ontwikkelcontainers met apple/container</a>."
+        },
+        {
+          "q": "Wat verstuurt Vraag het Gantry, en kan het mijn containers wijzigen?",
+          "a": "Vraag het Gantry gebruikt alleen het model van Apple Intelligence op het apparaat, dus uw vraag en de hostgegevens blijven op uw Mac. Voor het antwoord leest het lijsten, logs en instellingen. Een wijziging, zoals een herstart of een verwijdering, komt als plan dat pas loopt na een klik op <b>Voer uit</b>; een verwijdering vraagt ook om bevestiging. Staat Apple Intelligence uit, dan zegt Gantry dat en doet het niets."
+        },
+        {
+          "q": "Kan ik een container op naam openen in de browser?",
+          "a": "Ja. Zet <b>Instellingen ▸ Domeinen</b> aan. Elke draaiende container met een HTTP-poort opent op <code>http://&lt;name&gt;.gantry.localhost</code>, en een Compose-service op <code>http://&lt;service&gt;-&lt;project&gt;.gantry.localhost</code>. Kies de poort met het label <code>gantry.http-port</code>. HTTPS is optioneel en gebruikt een lokaal certificaat dat u goedkeurt in het macOS-venster."
         }
       ]
     },
@@ -377,6 +404,104 @@
       "s3_text": "Lokale Docker verschijnt vanzelf. Voor Apple container voeg je een <em>Apple Container</em>-host toe; Gantry biedt aan de <code>container</code>-CLI in te stellen. Agents: <code>claude mcp add gantry</code>."
     },
     "footer_meta": "MIT-licentie · Gebouwd met SwiftUI · © 2026",
+    "r031": {
+      "h2": "Stap over van Docker Desktop en bescherm uw volumes",
+      "p": "Gantry 0.30.0 en 0.31.0 brengen geplande back-ups van volumes, kopieën van volumes tussen hosts, een assistent om van Docker Desktop of OrbStack over te stappen, herstellen na verwijderen, lokale namen zoals <code>web.gantry.localhost</code>, ontwikkelcontainers en Vraag het Gantry met het model op het apparaat. U kunt ook CPU en geheugen van een container wijzigen, nieuwere images zien, de bestandswijzigingen van een container zien en registries doorzoeken.",
+      "backups": {
+        "h3": "Geplande back-ups van volumes",
+        "p": "Kies <b>Volgens schema back-uppen…</b> bij een volume. Kies een map (ook op een externe schijf), dagelijks of wekelijks, een tijd en het aantal kopieën dat blijft. Zolang Gantry draait, schrijft het op die tijd een tar-archief, verwijdert het de oudste kopieën en maakt het een gemiste back-up bij de volgende start. Dit werkt op apple/container en op Docker-hosts, lokaal en via SSH."
+      },
+      "volumes": {
+        "h3": "Volumes klonen, exporteren, importeren en kopiëren",
+        "p": "<b>Klonen…</b> maakt een kopie op dezelfde host. <b>Exporteer als .tar.gz…</b> en <b>Importeer uit archief…</b> schrijven en lezen archieven. <b>Kopieer naar andere host…</b> streamt een volume van de ene host naar de andere, bijvoorbeeld van Docker via SSH naar apple/container, zonder bestand op uw Mac. Elke kopie toont de voortgang in Activiteit en in de menubalk, met Annuleer. Een mislukte kopie verwijdert het halve volume."
+      },
+      "migrate": {
+        "h3": "Overstappen van Docker Desktop of OrbStack",
+        "p": "<b>Archief ▸ Overstappen van Docker Desktop of OrbStack…</b> vindt Docker Desktop, OrbStack, Colima en Rancher Desktop aan hun apps, sockets en Docker-contexten, ook als ze niet draaien. De assistent voegt elke engine toe als host, kopieert de gekozen images en volumes naar een apple/container-host en toont uw Compose-projecten. Bij de bron stopt of verwijdert hij niets."
+      },
+      "undo": {
+        "h3": "Een verwijdering herstellen",
+        "p": "Als u een gestopte container, een ongebruikte image, een volume of een netwerk verwijdert, wacht Gantry 6 seconden en toont het <b>Herstel</b>. Klik erop of druk op <span class=\"kbd\">⌘Z</span> om het onderdeel te houden. Een verwijdering die gegevens kan kosten, zoals van een draaiende container of een gekoppeld volume, vraagt nog steeds eerst om bevestiging. Zet het uit met <b>Herstellen na verwijderen toestaan</b> in Instellingen."
+      },
+      "diag": {
+        "h3": "Diagnoserapport",
+        "p": "<b>Help ▸ Diagnoserapport maken…</b> verzamelt de versies van de app en de hosts, de verbindingscontroles en de recente log in een zip-bestand. Bekijk elk bestand vóór het bewaren. Hostnamen blijven erbuiten tenzij u ze toevoegt, en u kunt IP-adressen maskeren. <b>Meld een probleem…</b> opent een GitHub-issue met de samenvatting."
+      },
+      "domains": {
+        "h3": "Containers op name.gantry.localhost",
+        "p": "Zet <b>Instellingen ▸ Domeinen</b> aan en elke draaiende container met een HTTP-poort opent op <code>http://web.gantry.localhost</code>, een Compose-service op <code>http://web-shop.gantry.localhost</code>. Een proxy in Gantry stuurt de verzoeken door, ook WebSockets. Optionele HTTPS gebruikt een lokaal certificaat dat u vertrouwt in het macOS-venster. Dit werkt voor apple/container, de lokale Docker en SSH-poortdoorsturingen."
+      },
+      "devc": {
+        "h3": "Ontwikkelcontainers",
+        "p": "<b>Archief ▸ Open ontwikkelcontainer…</b> (<span class=\"kbd\">⇧⌘O</span>) of een gesleepte map leest <code>devcontainer.json</code>. Gantry haalt of bouwt de image, koppelt de map op <code>/workspaces/&lt;name&gt;</code>, publiceert de poorten en voert de levenscyclusopdrachten uit, op apple/container of de lokale Docker. Open daarna een terminal, of VS Code bij Docker. Zie <a href=\"dev-containers-apple-container/\">Ontwikkelcontainers met apple/container</a>."
+      },
+      "netstats": {
+        "h3": "Netwerkpakketten en verlies",
+        "p": "Het tabblad Statistieken toont pakketsnelheden, weggevallen pakketten en fouten per richting, en Gebruik van bronnen kan sorteren op pakketten en verlies. Gantry toont ze als de host ze meldt: Docker doet dat, apple/container 1.7.1 meldt alleen bytes."
+      },
+      "ask": {
+        "h3": "Vraag het Gantry",
+        "p": "Typ een verzoek in het palet <span class=\"kbd\">⌘K</span>, zoals ‘herstart web en api’ of ‘waarom herstart db’. Apple Intelligence op uw Mac leest de hostgegevens en antwoordt met de gebruikte bronnen. Een wijziging komt als plan dat pas loopt na een klik op <b>Voer uit</b>, en een verwijdering vraagt om bevestiging. Niets gaat naar een server."
+      },
+      "models": {
+        "h3": "Docker Model Runner-modellen",
+        "p": "Op een Docker-host met Docker Model Runner toont het onderdeel <b>Modellen</b> de lokale AI-modellen. Haal een model op met voortgang, zie grootte, formaat en eindpunt, stuur een testprompt en verwijder het."
+      },
+      "checkpoints": {
+        "h3": "Checkpoints (experimenteel)",
+        "p": "Op een Docker-host met experimentele functies en CRIU maakt, herstelt en verwijdert het tabblad <b>Checkpoints</b> van een container checkpoints, zoals <code>docker checkpoint</code>. Andere hosts tonen het tabblad niet."
+      },
+      "glass": {
+        "h3": "Liquid Glass op macOS 27",
+        "p": "Gantry is gebouwd met de SDK van macOS 27. Zwevende panelen en balken gebruiken Liquid Glass, de knoppenbalken houden de belangrijkste knoppen in een smal venster, en de app volgt Verminder transparantie en Verhoog contrast."
+      },
+      "limits": {
+        "h3": "CPU en geheugen van een container wijzigen",
+        "p": "<b>Wijzig bronnen…</b> wijzigt CPU, geheugen en herstartbeleid van een container. Bij Docker krijgt de draaiende container de nieuwe waarden. Bij apple/container maakt Gantry de container na uw bevestiging opnieuw aan met de nieuwe waarden."
+      },
+      "updates": {
+        "h3": "Image-updates",
+        "p": "Gantry controleert de registry en markeert images en containers waarvan de tag een nieuwere image heeft."
+      },
+      "diff": {
+        "h3": "Bestandswijzigingen van een container",
+        "p": "Het tabblad <b>Wijzigingen</b> toont de bestanden die een container heeft toegevoegd, gewijzigd of verwijderd, als lijst of boom. <b>Commit naar image…</b> heeft repository, tag, bericht, auteur en een pauzeoptie."
+      },
+      "search": {
+        "h3": "Images zoeken",
+        "p": "Doorzoek Docker Hub en andere registries, zie de tags van een image en haal er een op."
+      },
+      "shots": {
+        "migrate": {
+          "alt": "Gantry-assistent Overstappen van Docker Desktop of OrbStack, stap Hosts, met Docker Desktop en OrbStack gevonden via app, socket en Docker-context",
+          "caption": "<b>Overstappen van Docker Desktop of OrbStack.</b> Stap 1 voegt de gevonden engines toe als hosts."
+        },
+        "devc-run": {
+          "alt": "Gantry-venster Open ontwikkelcontainer na de start, met de uitvoer van pip install en Ontwikkelcontainer draait",
+          "caption": "<b>Ontwikkelcontainer.</b> De levenscyclusopdrachten liepen op apple/container. Open terminal opent een shell in de werkmap."
+        },
+        "ask": {
+          "alt": "Venster Vraag het Gantry met het verzoek restart web and api, het antwoord, een plan Herstart web, api met Verwerp en Voer uit, en de bronnen",
+          "caption": "<b>Vraag het Gantry.</b> Het model op het apparaat stelt een plan voor. Niets loopt voordat u op Voer uit klikt."
+        },
+        "domains": {
+          "alt": "Gantry-containerdetail van web met de link Lokaal domein http://web.gantry.localhost",
+          "caption": "<b>Lokaal domein.</b> De container web opent op http://web.gantry.localhost."
+        },
+        "undo": {
+          "alt": "Gantry-containerlijst met de melding Removed worker en een knop Herstel",
+          "caption": "<b>Herstel.</b> De verwijdering gebeurt na 6 seconden. Tot dan houden Herstel of ⌘Z de container."
+        },
+        "volume-menu": {
+          "alt": "Gantry-volumemenu met Klonen, Exporteer als .tar.gz, Kopieer naar andere host en Volgens schema back-uppen",
+          "caption": "<b>Volumemenu.</b> Klonen, exporteren, importeren, naar een andere host kopiëren en volgens schema back-uppen."
+        },
+        "backup-sheet": {
+          "alt": "Gantry-venster voor de geplande back-up van db-data met map, dagelijks herhalen, tijd 03:00 en 7 kopieën houden",
+          "caption": "<b>Back-upschema.</b> Een map, dagelijks of wekelijks, een tijd en het aantal kopieën dat blijft."
+        }
+      }
+    },
     "latest": {
       "h2": "De hele vloot in één tabel, en veiligere images",
       "p": "Gantry 0.28.0 en 0.29.0 voegen één activiteitstabel voor alle hosts toe, een buildgeschiedenis, imagescans met Trivy of Grype, geheimen uit de sleutelhanger voor de containeromgeving en een export naar Compose. Je kunt logs exporteren met je filter, “Leg fout uit” een schermafbeelding geven en pulls, builds en Compose-runs volgen in de menubalk.",
@@ -465,6 +590,8 @@
       "containers_p": "Maak, start, open en wijzig containers op elke host.",
       "images_h2": "Images en builds",
       "images_p": "Pull, bouw, scan en verwijder images.",
+      "volumes_h2": "Volumes",
+      "volumes_p": "Back-up, kloon en kopie van volumegegevens, ook naar een andere host.",
       "compose_h2": "Compose",
       "compose_p": "Draai een <code>docker-compose.yml</code> op Docker of op apple/container, en maak er een van actieve containers.",
       "kube_h2": "Kubernetes",
@@ -1182,7 +1309,7 @@
       ],
       [
         "AI en MCP",
-        "Ingebouwde MCP-server (<code>gantry-mcp</code>) en “Leg fout uit” met Apple Intelligence",
+        "Meegeleverde MCP-server (<code>gantry-mcp</code>), Leg fout uit en Vraag het Gantry met Apple Intelligence op het apparaat",
         "MCP Toolkit (een MCP-gateway) en de assistent Gordon (aanmelden vereist)",
         "Geen officiële MCP-server gevonden",
         "Extensie AI Lab, met MCP in de playground",
@@ -1190,7 +1317,7 @@
       ],
       [
         "Nieuwste versie (gecontroleerd op 2026-11-07)",
-        "0.29.0 (2026-11-15)",
+        "0.31.0 (2026-12-03)",
         "4.98.0 (2026-11-03)",
         "2.2.5 (2026-10-23)",
         "1.30.5 (2026-10-13)",
@@ -1200,7 +1327,7 @@
     "faq": [
       {
         "q": "Is Gantry een alternatief voor Docker Desktop?",
-        "a": "Als GUI: ja. Gantry beheert containers, images, volumes, netwerken, logs, statistieken en Compose. Er zit geen Docker-engine in: gebruik daarvoor op een Mac OrbStack, Colima of Docker Desktop, of Apples <code>container</code>-tool, die Gantry ook beheert. Gantry heeft een MIT-licentie en is gratis voor commercieel gebruik."
+        "a": "Als GUI: ja. Gantry beheert containers, images, volumes, netwerken, logs, statistieken en Compose. Er zit geen Docker-engine in: gebruik daarvoor op een Mac OrbStack, Colima of Docker Desktop, of Apples <code>container</code>-tool, die Gantry ook beheert. Gantry heeft een MIT-licentie en is gratis voor commercieel gebruik. Om over te stappen voegt <b>Archief ▸ Overstappen van Docker Desktop of OrbStack…</b> de oude engine toe als host en kopieert de images en volumes naar apple/container."
       },
       {
         "q": "Is Gantry een alternatief voor OrbStack?",
@@ -1231,7 +1358,7 @@
         "h": "Wanneer kies je wat",
         "choose1": {
           "h": "Kies Gantry",
-          "p1": "Je gebruikt Apples <code>container</code>-tool en wilt een GUI voor alles, ook voor Kubernetes-clusters, machines en de image-builder. Of je beheert meerdere Docker-hosts, lokaal en remote via SSH, en wilt één native venster en foutmeldingen voor allemaal. Of je wilt een MCP-server en Apple Intelligence die je helpen uitzoeken waarom een container is mislukt. Stap je over van Docker Desktop? Lees <a href=\"../docker-desktop-to-apple-container/\">Overstappen van Docker Desktop naar Apple container</a>."
+          "p1": "Je gebruikt Apples <code>container</code>-tool en wilt een GUI voor alles, ook voor Kubernetes-clusters, machines en de image-builder. Of je beheert meerdere Docker-hosts, lokaal en remote via SSH, en wilt één native venster en foutmeldingen voor allemaal. Of je wilt een MCP-server en Apple Intelligence die je helpen uitzoeken waarom een container is mislukt. Stap je over van Docker Desktop? Lees <a href=\"../docker-desktop-to-apple-container/\">Overstappen van Docker Desktop naar Apple container</a>. De assistent <b>Archief ▸ Overstappen van Docker Desktop of OrbStack…</b> voegt uw oude engine toe als host en kopieert de images en volumes."
         },
         "choose2": {
           "h": "Kies Docker Desktop",
@@ -1307,7 +1434,7 @@
       "desc": "Stap op een Mac over van Docker Desktop naar Apples container-tool: welk docker-commando bij welk container-commando hoort, images, volumes en Compose-bestanden meenemen, en wat nog ontbreekt.",
       "h1": "Overstappen van Docker Desktop naar Apple container",
       "lead": "Apples <code>container</code>-tool draait dezelfde OCI-images als Docker, dus het meeste werk verhuist mee met een paar gewijzigde commando's. Deze gids zet Docker naast <code>container</code>, verhuist images en volumes, en noemt de ontbrekende functies die je moet kennen voordat je overstapt.",
-      "tldr": "<strong>Kort gezegd.</strong> Installeer het ondertekende <code>container</code>-pakket, vervang <code>docker</code> door <code>container</code> voor run, build, logs, exec en images, kopieer benoemde volumes via een tar-bestand en open je <code>docker-compose.yml</code> in Gantry, want de CLI heeft geen <code>compose</code>. Docker Desktop kan geïnstalleerd blijven terwijl je het uitprobeert.",
+      "tldr": "<strong>Kort gezegd.</strong> Installeer het ondertekende <code>container</code>-pakket, vervang <code>docker</code> door <code>container</code> voor run, build, logs, exec en images, kopieer benoemde volumes via een tar-bestand en open je <code>docker-compose.yml</code> in Gantry, want de CLI heeft geen <code>compose</code>. Docker Desktop kan geïnstalleerd blijven terwijl je het uitprobeert. Gantry 0.31 kan de hosts, images en volumes voor u regelen: <strong>Archief ▸ Overstappen van Docker Desktop of OrbStack…</strong>.",
       "sections": [
         {
           "id": "why",
@@ -1332,6 +1459,31 @@
             },
             {
               "p": "De meeste flags van <code>run</code> zijn hetzelfde: <code>-d</code>, <code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--name</code>, <code>--rm</code>, <code>-it</code>, <code>-w</code>, <code>--entrypoint</code>, <code>--cpus</code> en <code>-m</code>. Plak een lang commando in Gantry om het om te zetten: zie <a href=\"../docker-run-to-container/\">Een container maken van een docker run-commando</a>."
+            }
+          ]
+        },
+        {
+          "id": "assistant",
+          "h": "Laat Gantry de overstap doen",
+          "blocks": [
+            {
+              "p": "Gantry 0.31 heeft een assistent voor de overstap. Hij leest de oude engine en kopieert naar apple/container. Bij de bron stopt, wijzigt of verwijdert hij niets."
+            },
+            {
+              "ol": [
+                "Kies <strong>Archief ▸ Overstappen van Docker Desktop of OrbStack…</strong>, of klik op de welkomstkaart in het dashboard.",
+                "<strong>Hosts.</strong> Gantry toont Docker Desktop, OrbStack, Colima en Rancher Desktop met wat het vond: de app, de socket en de Docker-context. Klik op <strong>Voeg hosts toe</strong>. Een context die al een host is, staat als al toegevoegd.",
+                "<strong>Images en volumes.</strong> Kies de Docker-host als bron en de apple/container-host als doel, en dan de getagde images en de volumes. Elke kopie loopt in Activiteit met de voortgang. Een image die al op het doel staat, is niet geselecteerd.",
+                "<strong>Compose-projecten.</strong> Gantry toont de projecten met hun services en mappen. Open elke <code>docker-compose.yml</code> op de apple/container-host, zie <a href=\"#compose\">Compose-bestanden</a>."
+              ]
+            },
+            {
+              "shot": "migrate",
+              "alt": "Gantry-assistent Overstappen van Docker Desktop of OrbStack, stap Hosts, met Docker Desktop en OrbStack gevonden via app, socket en Docker-context",
+              "caption": "<b>Overstappen van Docker Desktop of OrbStack.</b> Stap 1 voegt de gevonden engines toe als hosts."
+            },
+            {
+              "note": "Voor de kopie moet de oude engine draaien. Een <code>amd64</code>-image toont zijn architectuur, want die draait op Apple silicon in emulatie. De opdrachten hieronder doen dezelfde stappen met de hand."
             }
           ]
         },
@@ -1394,7 +1546,7 @@
           "blocks": [
             {
               "ul": [
-                "<strong>Geen Docker Engine-API.</strong> Tools die met <code>/var/run/docker.sock</code> praten, zoals Testcontainers, de Docker-SDK's of Dev Containers, zien apple/container niet.",
+                "<strong>Geen Docker Engine-API.</strong> Programma's die met <code>/var/run/docker.sock</code> praten, zoals Testcontainers of de Docker-SDK's, zien apple/container niet. De VS Code-extensie Dev Containers ook niet, maar Gantry voert <code>devcontainer.json</code> uit: zie <a href=\"../dev-containers-apple-container/\">Ontwikkelcontainers met apple/container</a>.",
                 "<strong>Geen herstartbeleid.</strong> <code>--restart</code> is niet beschikbaar; een container start niet vanzelf opnieuw.",
                 "<strong>Geen Compose in de CLI.</strong> Gantry voert Compose-bestanden uit: zie <a href=\"#compose\">Compose-bestanden</a>.",
                 "<strong>Geen extensies van Docker Desktop.</strong>",
@@ -1434,6 +1586,10 @@
         {
           "q": "Is Apple container gratis voor commercieel gebruik?",
           "a": "Ja. apple/container is open source onder de Apache 2.0-licentie, en Gantry valt onder de MIT-licentie. Beide zijn gratis voor bedrijven van elke grootte."
+        },
+        {
+          "q": "Kan Gantry mijn images en volumes uit Docker Desktop naar Apple container kopiëren?",
+          "a": "Ja. <strong>Archief ▸ Overstappen van Docker Desktop of OrbStack…</strong> kopieert de getagde images en de gekozen volumes van de Docker-engine naar een apple/container-host, één bewerking per stuk, met de voortgang in Activiteit. De bron blijft zoals hij is."
         }
       ],
       "tables": {
@@ -2066,6 +2222,192 @@
           "a": "Nee. Trivy en Grype werken zonder account, op Docker-images en op Apple container-images."
         }
       ]
+    },
+    "dev-containers-apple-container": {
+      "title": "Ontwikkelcontainers met Apple container op de Mac: devcontainer.json zonder Docker",
+      "crumb": "Ontwikkelcontainers",
+      "desc": "Start een ontwikkelcontainer uit devcontainer.json met Apples container-programma: open de map in Gantry, of doe dezelfde stappen met de container-CLI. Wat werkt, wat wordt overgeslagen en waarom VS Code niet koppelt.",
+      "h1": "Ontwikkelcontainers met apple/container op de Mac",
+      "lead": "Een ontwikkelcontainer houdt de gereedschappen van een project in een container en de code op uw Mac. VS Code en de devcontainers-CLI hebben de Docker Engine-API nodig, die apple/container niet heeft. Gantry leest <code>devcontainer.json</code> en start de container zelf met apple/container.",
+      "tldr": "<strong>Kort gezegd.</strong> Zet een <code>.devcontainer/devcontainer.json</code> in het project, kies <strong>Archief ▸ Open ontwikkelcontainer…</strong> in Gantry 0.31 of nieuwer, kies de apple/container-host en klik op <strong>Start</strong>. Gantry haalt de image op, koppelt de map op <code>/workspaces/&lt;folder&gt;</code>, publiceert de poorten en voert de levenscyclusopdrachten uit. Klik daarna op <strong>Open terminal</strong>.",
+      "sections": [
+        {
+          "id": "why",
+          "h": "Waarom de gewone programma's niet werken",
+          "blocks": [
+            {
+              "p": "De VS Code-extensie Dev Containers en de CLI <code>devcontainer</code> sturen hun verzoeken naar de Docker Engine-API (<code>/var/run/docker.sock</code>). apple/container heeft een eigen CLI en geen Docker-API, dus deze programma's zien het niet. Image, koppelingen en opdrachten van een ontwikkelcontainer zijn gewone containerinstellingen, dus <code>container run</code> kan hetzelfde werk doen. Gantry vertaalt het bestand voor u."
+            }
+          ]
+        },
+        {
+          "id": "file",
+          "h": "devcontainer.json schrijven",
+          "blocks": [
+            {
+              "p": "Dit voorbeeld is een klein Flask-project. Maak de map, de afhankelijkheden en de configuratie:"
+            },
+            {
+              "code": "file"
+            },
+            {
+              "p": "Voeg daarna de app toe:"
+            },
+            {
+              "code": "app"
+            },
+            {
+              "p": "Commentaar en komma's aan het eind mogen (JSONC). Gantry zoekt <code>.devcontainer/devcontainer.json</code>, dan <code>.devcontainer.json</code>, dan <code>.devcontainer/&lt;name&gt;/devcontainer.json</code>."
+            }
+          ]
+        },
+        {
+          "id": "open",
+          "h": "De map openen in Gantry",
+          "blocks": [
+            {
+              "ol": [
+                "Kies <strong>Archief ▸ Open ontwikkelcontainer…</strong> (<code>⇧⌘O</code>) en de map <code>api</code>, of sleep de map naar het Gantry-venster.",
+                "Controleer het venster: de image, de containernaam <code>api-devcontainer</code>, de werkmap <code>/workspaces/api</code>, poort 8000, de koppeling van de map en de opdrachten. Instellingen die Gantry niet gebruikt, staan hier, vóór de start.",
+                "Kies de host: een apple/container-host of de lokale Docker-host. Docker-hosts via SSH staan er niet bij, want de map staat op uw Mac.",
+                "Klik op <strong>Start</strong>."
+              ]
+            },
+            {
+              "shot": "devc-plan",
+              "alt": "Gantry-venster Open ontwikkelcontainer voor de map api met host Apple Container, image python:3.12-alpine, werkmap /workspaces/api, poort 8000 en de opdrachten",
+              "caption": "Het venster toont vóór de start wat Gantry gaat maken."
+            }
+          ]
+        },
+        {
+          "id": "run",
+          "h": "In de container werken",
+          "blocks": [
+            {
+              "p": "Gantry haalt de image op, maakt de container met de gekoppelde map, publiceert poort 8000 en voert <code>postCreateCommand</code> en <code>postStartCommand</code> uit in de werkmap. De uitvoer verschijnt in het venster en in Activiteit. Mislukt een opdracht, dan mislukt de bewerking met de afsluitcode, en de container blijft staan zodat u hem kunt onderzoeken."
+            },
+            {
+              "shot": "devc-run",
+              "alt": "Gantry-venster Open ontwikkelcontainer na de start, met de uitvoer van pip install en Ontwikkelcontainer draait",
+              "caption": "pip install liep in de container. De Python-pakketten staan in de container, niet op uw Mac."
+            },
+            {
+              "p": "Klik op <strong>Open terminal</strong>. De container opent in zijn tabblad Terminal in <code>/workspaces/api</code>. Start de app en open dan <code>http://localhost:8000</code> op uw Mac:"
+            },
+            {
+              "code": "flask"
+            },
+            {
+              "p": "Bewerk de bestanden op uw Mac met elke editor. De container ziet elke wijziging meteen, want de projectmap is gekoppeld, niet gekopieerd."
+            },
+            {
+              "note": "Op een Docker-host koppelt <strong>Open in VS Code</strong> VS Code aan de container. VS Code kan niet koppelen aan apple/container-containers, dus gebruik daar de terminal en bewerk op de Mac."
+            }
+          ]
+        },
+        {
+          "id": "again",
+          "h": "Opnieuw starten",
+          "blocks": [
+            {
+              "p": "Gantry geeft de container labels voor de map en het configuratiebestand (<code>devcontainer.local_folder</code> en <code>devcontainer.config_file</code>). Opent u dezelfde map opnieuw, dan start Gantry de bestaande container en voert het alleen <code>postStartCommand</code> uit. Het maakt de container niet opnieuw. Voor een schone container verwijdert u hem eerst."
+            }
+          ]
+        },
+        {
+          "id": "settings",
+          "h": "Wat Gantry gebruikt en wat het overslaat",
+          "blocks": [
+            {
+              "table": "settings"
+            }
+          ]
+        },
+        {
+          "id": "cli",
+          "h": "Dezelfde stappen met de container-CLI",
+          "blocks": [
+            {
+              "p": "Zonder Gantry doet u dezelfde stappen met de hand. Deze opdrachten liepen op apple/container 1.7.1:"
+            },
+            {
+              "code": "cli"
+            },
+            {
+              "p": "<code>sleep infinity</code> houdt de container draaiend, zoals <code>overrideCommand</code>. Een herstart van de container voert de levenscyclusopdrachten niet opnieuw uit: start ze met <code>container exec</code>. Verwijder de container met <code>container delete --force api-dev</code>; de projectbestanden blijven op uw Mac."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Werkt de VS Code-extensie Dev Containers met Apple container?",
+          "a": "Nee. De extensie en de CLI <code>devcontainer</code> hebben de Docker Engine-API nodig, en apple/container heeft die niet. Gantry leest <code>devcontainer.json</code> en start de container op apple/container. U werkt in de terminal ervan en bewerkt de bestanden op uw Mac. Op een Docker-host kan Gantry VS Code gekoppeld aan de container openen."
+        },
+        {
+          "q": "Installeert Gantry features van ontwikkelcontainers?",
+          "a": "Nee. Gantry toont de <code>features</code> uit het bestand en zegt dat het ze niet installeert. Zet de gereedschappen in de image of in een Dockerfile (<code>build.dockerfile</code>), of installeer ze in <code>postCreateCommand</code>."
+        },
+        {
+          "q": "Kan ik een ontwikkelcontainer met docker-compose gebruiken?",
+          "a": "Nee. Heeft het bestand <code>dockerComposeFile</code>, dan zegt Gantry dat Compose-ontwikkelcontainers niet ondersteund worden en start het niets. Het Compose-bestand zelf kunt u in Gantry openen."
+        },
+        {
+          "q": "Waar staan mijn bestanden, en wat gebeurt er als ik de container verwijder?",
+          "a": "De bestanden blijven op uw Mac. Gantry koppelt de projectmap op <code>/workspaces/&lt;folder name&gt;</code>, of waar <code>workspaceMount</code> en <code>workspaceFolder</code> het zeggen. Het verwijderen van de container wist alleen wat u in de container hebt geïnstalleerd."
+        }
+      ],
+      "tables": {
+        "settings": {
+          "head": [
+            "Instelling",
+            "In Gantry"
+          ],
+          "rows": [
+            [
+              "<code>image</code>, <code>build</code> (<code>dockerfile</code>, <code>context</code>, <code>args</code>, <code>target</code>)",
+              "Haalt de image op, of bouwt het Dockerfile zoals Bouw image"
+            ],
+            [
+              "<code>forwardPorts</code>, <code>appPort</code>",
+              "Publiceert elke poort op dezelfde poort van de Mac. Een item <code>\"service:port\"</code> staat als niet gebruikt"
+            ],
+            [
+              "<code>containerEnv</code>, <code>remoteEnv</code>, <code>containerUser</code>",
+              "Gebruikt. <code>${localEnv:NAME}</code> en de werkmapvariabelen worden vervangen"
+            ],
+            [
+              "<code>mounts</code>, <code>workspaceMount</code>, <code>workspaceFolder</code>",
+              "Gebruikt. Zonder deze wordt de map gekoppeld op <code>/workspaces/&lt;folder&gt;</code>"
+            ],
+            [
+              "<code>runArgs</code>",
+              "De opties van het formulier Nieuwe container (<code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--cpus</code>, <code>--memory</code> en andere); andere opties staan als niet gebruikt"
+            ],
+            [
+              "<code>onCreateCommand</code>, <code>updateContentCommand</code>, <code>postCreateCommand</code>, <code>postStartCommand</code>",
+              "Lopen in deze volgorde in de werkmap, met de uitvoer in Activiteit"
+            ],
+            [
+              "<code>overrideCommand</code>",
+              "Als het niet <code>false</code> is, voert de container een opdracht uit die hem draaiend houdt"
+            ],
+            [
+              "<code>features</code>",
+              "Getoond, niet geïnstalleerd"
+            ],
+            [
+              "<code>dockerComposeFile</code>",
+              "Niet ondersteund: Gantry start niet"
+            ],
+            [
+              "<code>initializeCommand</code>, <code>postAttachCommand</code>, <code>customizations</code>, <code>hostRequirements</code>",
+              "Getoond als niet gebruikt. Gantry voert geen opdracht uit op uw Mac"
+            ]
+          ]
+        }
+      }
     }
   }
 }

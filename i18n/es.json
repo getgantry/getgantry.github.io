@@ -69,7 +69,18 @@
         "Insignias de arquitectura distinta en imágenes y contenedores",
         "Compartir el puerto de un contenedor mediante un Cloudflare Tunnel",
         "Servidor MCP y App Intents (Atajos, Siri) para agentes de IA",
-        "Interfaz en 28 idiomas"
+        "Interfaz en 28 idiomas",
+        "Copias de seguridad programadas de volúmenes, con el número de copias que se conservan",
+        "Clonar, exportar, importar y copiar volúmenes entre hosts",
+        "Migrar desde Docker Desktop, OrbStack, Colima o Rancher Desktop: hosts, imágenes, volúmenes y proyectos de Compose",
+        "Deshacer la eliminación de un contenedor, una imagen, un volumen o una red",
+        "Contenedores en name.gantry.localhost mediante un proxy local, con HTTPS opcional",
+        "Contenedores de desarrollo desde devcontainer.json en apple/container o Docker",
+        "Preguntar a Gantry: peticiones en lenguaje natural con el modelo del dispositivo; los planes se ejecutan solo al hacer clic en Ejecutar",
+        "Modelos de Docker Model Runner, puntos de control experimentales y contadores de paquetes de red",
+        "Cambiar la CPU, la memoria y la política de reinicio de un contenedor",
+        "Actualizaciones de imágenes, cambios de archivos de un contenedor y búsqueda de imágenes",
+        "Informe de diagnóstico para notificar errores"
       ],
       "howto_name": "Cómo instalar Gantry en macOS",
       "howto_desc": "Instala Gantry con Homebrew y conéctalo a Docker o a Apple container.",
@@ -138,7 +149,7 @@
         },
         {
           "q": "¿Es Gantry una alternativa a Docker Desktop, OrbStack o Podman Desktop?",
-          "a": "Como GUI, sí. Gantry es una app nativa de macOS y gratuita para gestionar contenedores, imágenes, volúmenes, redes, logs y estadísticas. Es un cliente, no un motor: usa el daemon de Docker que ya tienes en marcha (Docker Desktop, OrbStack, Colima) o la herramienta <a href=\"#apple\">container</a> de Apple, y añade una vista multihost, hosts SSH y un servidor MCP. Consulta la <a href=\"compare/\">comparativa</a>."
+          "a": "Como GUI, sí. Gantry es una app nativa de macOS y gratuita para gestionar contenedores, imágenes, volúmenes, redes, logs y estadísticas. Es un cliente, no un motor: usa el daemon de Docker que ya tienes en marcha (Docker Desktop, OrbStack, Colima) o la herramienta <a href=\"#apple\">container</a> de Apple, y añade una vista multihost, hosts SSH y un servidor MCP. Consulta la <a href=\"compare/\">comparativa</a>. Para cambiar, <b>Archivo ▸ Migrar desde Docker Desktop u OrbStack…</b> añade su motor anterior como host y copia sus imágenes y volúmenes."
         },
         {
           "q": "¿Gantry es gratis?",
@@ -179,6 +190,22 @@
         {
           "q": "¿Pueden los agentes de IA controlar Gantry?",
           "a": "Sí. Gantry incluye un <a href=\"#agents\">servidor MCP</a> y App Intents de macOS, así que Claude, Atajos, Siri y los scripts llegan a lo mismo que la GUI en cada host, también en los hosts SSH: contenedores, imágenes, volúmenes, redes, Compose, máquinas de apple/container, clústeres de Kubernetes, herramientas de sistema <code>apple_*</code> (servicios, builder, registros, propiedades, logs, kernel) y compartición de puertos. En macOS 26 y posterior, <b>Explicar fallo…</b> también pregunta a Apple Intelligence por qué ha fallado un contenedor. Añade el servidor MCP con <code>claude mcp add gantry -- /Applications/Gantry.app/Contents/Resources/gantry-mcp</code>."
+        },
+        {
+          "q": "¿Cómo paso de Docker Desktop u OrbStack a Gantry?",
+          "a": "Elija <b>Archivo ▸ Migrar desde Docker Desktop u OrbStack…</b>. Gantry encuentra Docker Desktop, OrbStack, Colima y Rancher Desktop, añade cada motor como host, copia las imágenes y los volúmenes que elija a un host de apple/container y muestra sus proyectos de Compose. No cambia nada en el origen, así que puede conservar la herramienta anterior durante el cambio. Consulte <a href=\"docker-desktop-to-apple-container/\">Pasar de Docker Desktop a Apple container</a>."
+        },
+        {
+          "q": "¿Admite Gantry contenedores de desarrollo (devcontainer.json)?",
+          "a": "Sí. Elija <b>Archivo ▸ Abrir contenedor de desarrollo…</b> o suelte la carpeta del proyecto en la ventana. Gantry lee <code>devcontainer.json</code>, descarga o compila la imagen, monta la carpeta, publica los puertos y ejecuta los comandos del ciclo de vida en apple/container o en Docker local. Muestra los ajustes que no usa, como <code>features</code>. Consulte <a href=\"dev-containers-apple-container/\">Contenedores de desarrollo con apple/container</a>."
+        },
+        {
+          "q": "¿Qué envía Preguntar a Gantry y puede cambiar mis contenedores?",
+          "a": "Preguntar a Gantry usa solo el modelo de Apple Intelligence del dispositivo, así que su pregunta y los datos del host se quedan en su Mac. Lee listas, registros y ajustes para responder. Un cambio, como un reinicio o una eliminación, llega como un plan que solo se ejecuta al hacer clic en <b>Ejecutar</b>; una eliminación además pide confirmación. Si Apple Intelligence está desactivado, Gantry lo indica y no hace nada."
+        },
+        {
+          "q": "¿Puedo abrir un contenedor por su nombre en el navegador?",
+          "a": "Sí. Active <b>Ajustes ▸ Dominios</b>. Cada contenedor en ejecución con un puerto HTTP se abre en <code>http://&lt;name&gt;.gantry.localhost</code>, y un servicio de Compose en <code>http://&lt;service&gt;-&lt;project&gt;.gantry.localhost</code>. Elija el puerto con la etiqueta <code>gantry.http-port</code>. HTTPS es opcional y usa un certificado local que usted aprueba en el diálogo de macOS."
         }
       ]
     },
@@ -377,6 +404,104 @@
       "s3_text": "Docker local aparece solo. Para Apple container, añade un host <em>Apple Container</em>; Gantry te ofrece configurar la CLI <code>container</code>. Agentes: <code>claude mcp add gantry</code>."
     },
     "footer_meta": "Licencia MIT · Hecho con SwiftUI · © 2026",
+    "r031": {
+      "h2": "Deje Docker Desktop y proteja sus volúmenes",
+      "p": "Gantry 0.30.0 y 0.31.0 añaden copias de seguridad programadas de volúmenes, copias de volúmenes entre hosts, un asistente para dejar Docker Desktop u OrbStack, deshacer tras eliminar, nombres locales como <code>web.gantry.localhost</code>, contenedores de desarrollo y Preguntar a Gantry con el modelo del dispositivo. También puede cambiar la CPU y la memoria de un contenedor, ver imágenes más nuevas, ver los cambios de archivos de un contenedor y buscar en registros.",
+      "backups": {
+        "h3": "Copias de seguridad programadas de volúmenes",
+        "p": "Elija <b>Copia de seguridad programada…</b> en un volumen. Elija una carpeta (también en un disco externo), diaria o semanal, una hora y el número de copias que se conservan. Mientras Gantry está abierto, escribe un archivo tar a esa hora, borra las copias más antiguas y hace en el siguiente inicio una copia que no se hizo. Funciona en apple/container y en hosts Docker, locales y por SSH."
+      },
+      "volumes": {
+        "h3": "Clonar, exportar, importar y copiar volúmenes",
+        "p": "<b>Clonar…</b> crea una copia en el mismo host. <b>Exportar como .tar.gz…</b> e <b>Importar desde archivo comprimido…</b> escriben y leen archivos. <b>Copiar a otro host…</b> transmite un volumen de un host a otro, por ejemplo de Docker por SSH a apple/container, sin ningún archivo en su Mac. Cada copia muestra su progreso en Actividad y en la barra de menús, con Cancelar. Una copia que falla elimina el volumen parcial."
+      },
+      "migrate": {
+        "h3": "Migrar desde Docker Desktop u OrbStack",
+        "p": "<b>Archivo ▸ Migrar desde Docker Desktop u OrbStack…</b> encuentra Docker Desktop, OrbStack, Colima y Rancher Desktop por sus apps, sockets y contextos de Docker, aunque no estén en ejecución. Añade cada motor como host, copia las imágenes y los volúmenes que elija a un host de apple/container y muestra sus proyectos de Compose. No detiene ni elimina nada en el origen."
+      },
+      "undo": {
+        "h3": "Deshacer una eliminación",
+        "p": "Cuando elimina un contenedor detenido, una imagen sin usar, un volumen o una red, Gantry espera 6 segundos y muestra <b>Deshacer</b>. Haga clic o pulse <span class=\"kbd\">⌘Z</span> para conservar el elemento. Una eliminación que puede perder datos, como la de un contenedor en ejecución o un volumen montado, sigue pidiendo confirmación. Desactívelo con <b>Permitir deshacer tras eliminar</b> en Ajustes."
+      },
+      "diag": {
+        "h3": "Informe de diagnóstico",
+        "p": "<b>Ayuda ▸ Crear informe de diagnóstico…</b> reúne las versiones de la app y de los hosts, las pruebas de conexión y el registro reciente en un archivo zip. Revise cada archivo antes de guardar. Los nombres de host quedan fuera salvo que los incluya, y puede ocultar las direcciones IP. <b>Informar de un problema…</b> abre una incidencia en GitHub con el resumen."
+      },
+      "domains": {
+        "h3": "Contenedores en name.gantry.localhost",
+        "p": "Active <b>Ajustes ▸ Dominios</b> y cada contenedor en ejecución con un puerto HTTP se abre en <code>http://web.gantry.localhost</code>, un servicio de Compose en <code>http://web-shop.gantry.localhost</code>. Un proxy en Gantry reenvía las peticiones, también WebSockets. El HTTPS opcional usa un certificado local en el que usted confía en el diálogo de macOS. Funciona con apple/container, Docker local y reenvíos de puertos SSH."
+      },
+      "devc": {
+        "h3": "Contenedores de desarrollo",
+        "p": "<b>Archivo ▸ Abrir contenedor de desarrollo…</b> (<span class=\"kbd\">⇧⌘O</span>) o una carpeta soltada lee <code>devcontainer.json</code>. Gantry descarga o compila la imagen, monta la carpeta en <code>/workspaces/&lt;name&gt;</code>, publica los puertos y ejecuta los comandos del ciclo de vida, en apple/container o Docker local. Después abra un terminal, o VS Code con Docker. Consulte <a href=\"dev-containers-apple-container/\">Contenedores de desarrollo con apple/container</a>."
+      },
+      "netstats": {
+        "h3": "Paquetes de red y pérdidas",
+        "p": "La pestaña Estadísticas muestra la tasa de paquetes, los paquetes descartados y los errores en cada sentido, y Uso de recursos puede ordenar por paquetes y pérdidas. Gantry los muestra cuando el host los da: Docker lo hace, apple/container 1.7.1 solo da bytes."
+      },
+      "ask": {
+        "h3": "Preguntar a Gantry",
+        "p": "Escriba una petición en la paleta <span class=\"kbd\">⌘K</span>, como «reinicia web y api» o «por qué se reinicia db». Apple Intelligence en su Mac lee los datos del host y responde con las fuentes que usó. Un cambio llega como un plan que solo se ejecuta al hacer clic en <b>Ejecutar</b>, y una eliminación pide confirmación. Nada va a un servidor."
+      },
+      "models": {
+        "h3": "Modelos de Docker Model Runner",
+        "p": "En un host Docker con Docker Model Runner, la sección <b>Modelos</b> muestra los modelos de IA locales. Descargue un modelo con su progreso, vea su tamaño, formato y punto de acceso, envíe una instrucción de prueba y elimínelo."
+      },
+      "checkpoints": {
+        "h3": "Puntos de control (experimental)",
+        "p": "En un host Docker con funciones experimentales y CRIU, la pestaña <b>Puntos de control</b> de un contenedor crea, restaura y elimina puntos de control, como <code>docker checkpoint</code>. Los demás hosts no muestran la pestaña."
+      },
+      "glass": {
+        "h3": "Liquid Glass en macOS 27",
+        "p": "Gantry se compila con el SDK de macOS 27. Los paneles y barras flotantes usan Liquid Glass, las barras de herramientas mantienen los botones principales en una ventana estrecha y la app respeta Reducir transparencia y Aumentar contraste."
+      },
+      "limits": {
+        "h3": "Cambiar la CPU y la memoria de un contenedor",
+        "p": "<b>Editar recursos…</b> cambia la CPU, la memoria y la política de reinicio de un contenedor. En Docker, el contenedor en ejecución recibe los nuevos valores. En apple/container, Gantry vuelve a crear el contenedor con los nuevos valores tras su confirmación."
+      },
+      "updates": {
+        "h3": "Actualizaciones de imágenes",
+        "p": "Gantry consulta el registro y marca las imágenes y contenedores cuya etiqueta tiene una imagen más nueva."
+      },
+      "diff": {
+        "h3": "Cambios de archivos de un contenedor",
+        "p": "La pestaña <b>Cambios</b> muestra los archivos que un contenedor añadió, cambió o borró, como lista o como árbol. <b>Guardar como imagen…</b> tiene el repositorio, la etiqueta, un mensaje, el autor y una opción de pausa."
+      },
+      "search": {
+        "h3": "Buscar imágenes",
+        "p": "Busque en Docker Hub y otros registros, vea las etiquetas de una imagen y descargue una."
+      },
+      "shots": {
+        "migrate": {
+          "alt": "Asistente de Gantry Migrar desde Docker Desktop u OrbStack, paso Hosts, con Docker Desktop y OrbStack encontrados por app, socket y contexto de Docker",
+          "caption": "<b>Migrar desde Docker Desktop u OrbStack.</b> El paso 1 añade como hosts los motores que Gantry encontró."
+        },
+        "devc-run": {
+          "alt": "Hoja de Gantry Abrir contenedor de desarrollo tras el inicio, con la salida de pip install y el contenedor en ejecución",
+          "caption": "<b>Contenedor de desarrollo.</b> Los comandos del ciclo de vida se ejecutaron en apple/container. Abrir terminal abre un shell en la carpeta de trabajo."
+        },
+        "ask": {
+          "alt": "Ventana Preguntar a Gantry con la petición restart web and api, la respuesta, un plan Reiniciar web, api con Descartar y Ejecutar, y las fuentes",
+          "caption": "<b>Preguntar a Gantry.</b> El modelo del dispositivo propone un plan. Nada se ejecuta antes de hacer clic en Ejecutar."
+        },
+        "domains": {
+          "alt": "Detalle del contenedor web en Gantry con el enlace Dominio local http://web.gantry.localhost",
+          "caption": "<b>Dominio local.</b> El contenedor web se abre en http://web.gantry.localhost."
+        },
+        "undo": {
+          "alt": "Lista de contenedores de Gantry con el mensaje Removed worker y un botón Deshacer",
+          "caption": "<b>Deshacer.</b> La eliminación se hace a los 6 segundos. Hasta entonces, Deshacer o ⌘Z conservan el contenedor."
+        },
+        "volume-menu": {
+          "alt": "Menú de un volumen en Gantry con Clonar, Exportar como .tar.gz, Copiar a otro host y Copia de seguridad programada",
+          "caption": "<b>Menú del volumen.</b> Clonar, exportar, importar, copiar a otro host y hacer copias de seguridad programadas."
+        },
+        "backup-sheet": {
+          "alt": "Hoja de Gantry de copia de seguridad programada de db-data con carpeta, repetición diaria, hora 03:00 y 7 copias",
+          "caption": "<b>Programación de copias.</b> Una carpeta, diaria o semanal, una hora y el número de copias que se conservan."
+        }
+      }
+    },
     "latest": {
       "h2": "Toda la flota en una tabla, e imágenes más seguras",
       "p": "Gantry 0.28.0 y 0.29.0 añaden una sola tabla de actividad para todos los hosts, un historial de compilaciones, análisis de imágenes con Trivy o Grype, secretos del llavero para el entorno de los contenedores y una exportación a Compose. Puedes exportar los logs con tu filtro, dar una captura de pantalla a “Explicar fallo” y seguir las descargas, las compilaciones y las ejecuciones de Compose en la barra de menús.",
@@ -465,6 +590,8 @@
       "containers_p": "Crea, ejecuta, abre y modifica contenedores en cada host.",
       "images_h2": "Imágenes y compilaciones",
       "images_p": "Descarga, compila, analiza y elimina imágenes.",
+      "volumes_h2": "Volúmenes",
+      "volumes_p": "Copiar, clonar y hacer copias de seguridad de los datos de volúmenes, también a otro host.",
       "compose_h2": "Compose",
       "compose_p": "Ejecuta un <code>docker-compose.yml</code> en Docker o en apple/container, y crea uno a partir de contenedores en ejecución.",
       "kube_h2": "Kubernetes",
@@ -1182,7 +1309,7 @@
       ],
       [
         "IA y MCP",
-        "Servidor MCP incluido (<code>gantry-mcp</code>) y Explicar fallo con Apple Intelligence",
+        "Servidor MCP incluido (<code>gantry-mcp</code>), Explicar fallo y Preguntar a Gantry con Apple Intelligence en el dispositivo",
         "MCP Toolkit (una pasarela MCP) y el asistente Gordon (requiere iniciar sesión)",
         "No hemos encontrado un servidor MCP oficial",
         "Extensión AI Lab, con MCP en su playground",
@@ -1190,7 +1317,7 @@
       ],
       [
         "Última versión (revisado el 2026-11-07)",
-        "0.29.0 (2026-11-15)",
+        "0.31.0 (2026-12-03)",
         "4.98.0 (2026-11-03)",
         "2.2.5 (2026-10-23)",
         "1.30.5 (2026-10-13)",
@@ -1200,7 +1327,7 @@
     "faq": [
       {
         "q": "¿Gantry es una alternativa a Docker Desktop?",
-        "a": "Como GUI, sí. Gantry gestiona contenedores, imágenes, volúmenes, redes, logs, estadísticas y Compose. No incluye un motor Docker: en un Mac, usa para eso OrbStack, Colima o Docker Desktop, o la herramienta <code>container</code> de Apple, que Gantry también gestiona. Gantry tiene licencia MIT y es gratis para uso comercial."
+        "a": "Como GUI, sí. Gantry gestiona contenedores, imágenes, volúmenes, redes, logs, estadísticas y Compose. No incluye un motor Docker: en un Mac, usa para eso OrbStack, Colima o Docker Desktop, o la herramienta <code>container</code> de Apple, que Gantry también gestiona. Gantry tiene licencia MIT y es gratis para uso comercial. Para cambiar, <b>Archivo ▸ Migrar desde Docker Desktop u OrbStack…</b> añade el motor anterior como host y copia sus imágenes y volúmenes a apple/container."
       },
       {
         "q": "¿Gantry es una alternativa a OrbStack?",
@@ -1231,7 +1358,7 @@
         "h": "Cuándo elegir cada uno",
         "choose1": {
           "h": "Elige Gantry",
-          "p1": "Usas la herramienta <code>container</code> de Apple y quieres una GUI para todo, incluidos los clústeres de Kubernetes, las máquinas y el builder de imágenes. O gestionas varios hosts Docker, locales y remotos por SSH, y quieres una sola ventana nativa y avisos de fallos para todos. O quieres un servidor MCP y Apple Intelligence para averiguar por qué ha fallado un contenedor. ¿Vienes de Docker Desktop? Lee <a href=\"../docker-desktop-to-apple-container/\">Pasar de Docker Desktop a Apple container</a>."
+          "p1": "Usas la herramienta <code>container</code> de Apple y quieres una GUI para todo, incluidos los clústeres de Kubernetes, las máquinas y el builder de imágenes. O gestionas varios hosts Docker, locales y remotos por SSH, y quieres una sola ventana nativa y avisos de fallos para todos. O quieres un servidor MCP y Apple Intelligence para averiguar por qué ha fallado un contenedor. ¿Vienes de Docker Desktop? Lee <a href=\"../docker-desktop-to-apple-container/\">Pasar de Docker Desktop a Apple container</a>. El asistente <b>Archivo ▸ Migrar desde Docker Desktop u OrbStack…</b> añade su motor anterior como host y copia las imágenes y los volúmenes."
         },
         "choose2": {
           "h": "Elige Docker Desktop",
@@ -1307,7 +1434,7 @@
       "desc": "Cambia de Docker Desktop a la herramienta container de Apple en Mac: equivalencias de comandos docker, cómo traer imágenes, volúmenes y archivos Compose, y qué falta aún.",
       "h1": "Pasar de Docker Desktop a Apple container",
       "lead": "La herramienta <code>container</code> de Apple ejecuta las mismas imágenes OCI que Docker, así que la mayor parte de tu trabajo se traslada con unos pocos cambios de comandos. Esta guía relaciona Docker con <code>container</code>, traslada imágenes y volúmenes, y enumera las carencias que conviene conocer antes del cambio.",
-      "tldr": "<strong>En resumen.</strong> Instala el paquete firmado de <code>container</code>, cambia <code>docker</code> por <code>container</code> para run, build, logs, exec e imágenes, copia los volúmenes con nombre mediante un archivo tar y abre tu <code>docker-compose.yml</code> en Gantry, porque la CLI no tiene <code>compose</code>. Puedes mantener Docker Desktop instalado mientras lo pruebas.",
+      "tldr": "<strong>En resumen.</strong> Instala el paquete firmado de <code>container</code>, cambia <code>docker</code> por <code>container</code> para run, build, logs, exec e imágenes, copia los volúmenes con nombre mediante un archivo tar y abre tu <code>docker-compose.yml</code> en Gantry, porque la CLI no tiene <code>compose</code>. Puedes mantener Docker Desktop instalado mientras lo pruebas. Gantry 0.31 puede encargarse de los hosts, las imágenes y los volúmenes: <strong>Archivo ▸ Migrar desde Docker Desktop u OrbStack…</strong>.",
       "sections": [
         {
           "id": "why",
@@ -1332,6 +1459,31 @@
             },
             {
               "p": "La mayoría de los parámetros de <code>run</code> son iguales: <code>-d</code>, <code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--name</code>, <code>--rm</code>, <code>-it</code>, <code>-w</code>, <code>--entrypoint</code>, <code>--cpus</code> y <code>-m</code>. Para convertir un comando largo, pégalo en Gantry: consulta <a href=\"../docker-run-to-container/\">Crear un contenedor a partir de un comando docker run</a>."
+            }
+          ]
+        },
+        {
+          "id": "assistant",
+          "h": "Deje que Gantry haga la migración",
+          "blocks": [
+            {
+              "p": "Gantry 0.31 tiene un asistente para la migración. Lee el motor anterior y copia a apple/container. No detiene, cambia ni elimina nada en el origen."
+            },
+            {
+              "ol": [
+                "Elija <strong>Archivo ▸ Migrar desde Docker Desktop u OrbStack…</strong>, o haga clic en la tarjeta de bienvenida del panel.",
+                "<strong>Hosts.</strong> Gantry muestra Docker Desktop, OrbStack, Colima y Rancher Desktop con lo que encontró: la app, el socket y el contexto de Docker. Haga clic en <strong>Añadir hosts</strong>. Un contexto que ya es un host aparece como ya añadido.",
+                "<strong>Imágenes y volúmenes.</strong> Elija el host Docker como origen y el host de apple/container como destino, y después las imágenes con etiqueta y los volúmenes. Cada copia se ejecuta en Actividad con su progreso. Una imagen que ya está en el destino no se selecciona.",
+                "<strong>Proyectos de Compose.</strong> Gantry muestra los proyectos con sus servicios y carpetas. Abra cada <code>docker-compose.yml</code> en el host de apple/container; consulte <a href=\"#compose\">Archivos de Compose</a>."
+              ]
+            },
+            {
+              "shot": "migrate",
+              "alt": "Asistente de Gantry Migrar desde Docker Desktop u OrbStack, paso Hosts, con Docker Desktop y OrbStack encontrados por app, socket y contexto de Docker",
+              "caption": "<b>Migrar desde Docker Desktop u OrbStack.</b> El paso 1 añade como hosts los motores que Gantry encontró."
+            },
+            {
+              "note": "Para copiar, el motor anterior debe estar en ejecución. Una imagen <code>amd64</code> muestra su arquitectura, porque se ejecuta con emulación en Apple silicon. Los comandos de abajo hacen los mismos pasos a mano."
             }
           ]
         },
@@ -1394,7 +1546,7 @@
           "blocks": [
             {
               "ul": [
-                "<strong>Sin API de Docker Engine.</strong> Las herramientas que se comunican con <code>/var/run/docker.sock</code>, como Testcontainers, los SDK de Docker o Dev Containers, no ven apple/container.",
+                "<strong>Sin API de Docker Engine.</strong> Las herramientas que hablan con <code>/var/run/docker.sock</code>, como Testcontainers o los SDK de Docker, no ven apple/container. La extensión Dev Containers de VS Code tampoco, pero Gantry ejecuta <code>devcontainer.json</code>: consulte <a href=\"../dev-containers-apple-container/\">Contenedores de desarrollo con apple/container</a>.",
                 "<strong>Sin políticas de reinicio.</strong> <code>--restart</code> no está disponible; un contenedor no vuelve a arrancar por sí solo.",
                 "<strong>Sin Compose en la CLI.</strong> Gantry ejecuta archivos Compose: consulta <a href=\"#compose\">Archivos Compose</a>.",
                 "<strong>Sin extensiones de Docker Desktop.</strong>",
@@ -1434,6 +1586,10 @@
         {
           "q": "¿Apple container es gratuito para uso comercial?",
           "a": "Sí. apple/container es de código abierto con licencia Apache 2.0, y Gantry tiene licencia MIT. Los dos son gratuitos para empresas de cualquier tamaño."
+        },
+        {
+          "q": "¿Puede Gantry copiar mis imágenes y volúmenes de Docker Desktop a Apple container?",
+          "a": "Sí. <strong>Archivo ▸ Migrar desde Docker Desktop u OrbStack…</strong> copia las imágenes con etiqueta y los volúmenes que elija del motor Docker a un host de apple/container, una operación por cada uno, con el progreso en Actividad. El origen queda igual."
         }
       ],
       "tables": {
@@ -2066,6 +2222,192 @@
           "a": "No. Trivy y Grype funcionan sin cuenta, con imágenes de Docker y con imágenes de Apple container."
         }
       ]
+    },
+    "dev-containers-apple-container": {
+      "title": "Contenedores de desarrollo con Apple container en Mac: devcontainer.json sin Docker",
+      "crumb": "Contenedores de desarrollo",
+      "desc": "Ejecute un contenedor de desarrollo desde devcontainer.json con la herramienta container de Apple: abra la carpeta en Gantry o haga los mismos pasos con la CLI container. Qué funciona, qué se omite y por qué VS Code no se conecta.",
+      "h1": "Contenedores de desarrollo con apple/container en Mac",
+      "lead": "Un contenedor de desarrollo guarda las herramientas de un proyecto en un contenedor y el código en su Mac. VS Code y la CLI de devcontainers necesitan la API de Docker Engine, que apple/container no tiene. Gantry lee <code>devcontainer.json</code> y ejecuta el contenedor con apple/container por sí mismo.",
+      "tldr": "<strong>En resumen.</strong> Ponga un <code>.devcontainer/devcontainer.json</code> en el proyecto, elija <strong>Archivo ▸ Abrir contenedor de desarrollo…</strong> en Gantry 0.31 o posterior, elija el host de apple/container y haga clic en <strong>Iniciar</strong>. Gantry descarga la imagen, monta la carpeta en <code>/workspaces/&lt;folder&gt;</code>, publica los puertos y ejecuta los comandos del ciclo de vida. Después haga clic en <strong>Abrir terminal</strong>.",
+      "sections": [
+        {
+          "id": "why",
+          "h": "Por qué no funcionan las herramientas habituales",
+          "blocks": [
+            {
+              "p": "La extensión Dev Containers de VS Code y la CLI <code>devcontainer</code> envían sus peticiones a la API de Docker Engine (<code>/var/run/docker.sock</code>). apple/container tiene su propia CLI y ninguna API de Docker, así que estas herramientas no lo ven. La imagen, los montajes y los comandos de un contenedor de desarrollo son ajustes normales de un contenedor, así que <code>container run</code> puede hacer el mismo trabajo. Gantry traduce el archivo por usted."
+            }
+          ]
+        },
+        {
+          "id": "file",
+          "h": "Escribir devcontainer.json",
+          "blocks": [
+            {
+              "p": "Este ejemplo es un pequeño proyecto de Flask. Cree la carpeta, las dependencias y la configuración:"
+            },
+            {
+              "code": "file"
+            },
+            {
+              "p": "Después añada la app:"
+            },
+            {
+              "code": "app"
+            },
+            {
+              "p": "Se permiten comentarios y comas finales (JSONC). Gantry busca <code>.devcontainer/devcontainer.json</code>, después <code>.devcontainer.json</code> y después <code>.devcontainer/&lt;name&gt;/devcontainer.json</code>."
+            }
+          ]
+        },
+        {
+          "id": "open",
+          "h": "Abrir la carpeta en Gantry",
+          "blocks": [
+            {
+              "ol": [
+                "Elija <strong>Archivo ▸ Abrir contenedor de desarrollo…</strong> (<code>⇧⌘O</code>) y la carpeta <code>api</code>, o suelte la carpeta en la ventana de Gantry.",
+                "Revise la hoja: la imagen, el nombre del contenedor <code>api-devcontainer</code>, la carpeta de trabajo <code>/workspaces/api</code>, el puerto 8000, el montaje de la carpeta y los comandos. Los ajustes que Gantry no usa aparecen aquí, antes del inicio.",
+                "Elija el host: un host de apple/container o el host Docker local. Los hosts Docker por SSH no aparecen, porque la carpeta está en su Mac.",
+                "Haga clic en <strong>Iniciar</strong>."
+              ]
+            },
+            {
+              "shot": "devc-plan",
+              "alt": "Hoja de Gantry Abrir contenedor de desarrollo para la carpeta api con el host Apple Container, la imagen python:3.12-alpine, la carpeta de trabajo /workspaces/api, el puerto 8000 y los comandos",
+              "caption": "La hoja muestra lo que Gantry creará, antes del inicio."
+            }
+          ]
+        },
+        {
+          "id": "run",
+          "h": "Trabajar en el contenedor",
+          "blocks": [
+            {
+              "p": "Gantry descarga la imagen, crea el contenedor con la carpeta montada, publica el puerto 8000 y ejecuta <code>postCreateCommand</code> y <code>postStartCommand</code> en la carpeta de trabajo. La salida aparece en la hoja y en Actividad. Si un comando falla, la operación falla con su código de salida y el contenedor se queda para que pueda examinarlo."
+            },
+            {
+              "shot": "devc-run",
+              "alt": "Hoja de Gantry Abrir contenedor de desarrollo tras el inicio, con la salida de pip install y el contenedor en ejecución",
+              "caption": "pip install se ejecutó en el contenedor. Los paquetes de Python están en el contenedor, no en su Mac."
+            },
+            {
+              "p": "Haga clic en <strong>Abrir terminal</strong>. El contenedor se abre en su pestaña Terminal en <code>/workspaces/api</code>. Inicie la app y abra <code>http://localhost:8000</code> en su Mac:"
+            },
+            {
+              "code": "flask"
+            },
+            {
+              "p": "Edite los archivos en su Mac con cualquier editor. El contenedor ve cada cambio al momento, porque la carpeta del proyecto está montada, no copiada."
+            },
+            {
+              "note": "En un host Docker, <strong>Abrir en VS Code</strong> conecta VS Code al contenedor. VS Code no puede conectarse a contenedores de apple/container, así que en apple/container use el terminal y edite en el Mac."
+            }
+          ]
+        },
+        {
+          "id": "again",
+          "h": "Volver a iniciarlo",
+          "blocks": [
+            {
+              "p": "Gantry etiqueta el contenedor con la carpeta y el archivo de configuración (<code>devcontainer.local_folder</code> y <code>devcontainer.config_file</code>). Cuando abre la misma carpeta otra vez, Gantry inicia el contenedor existente y solo ejecuta <code>postStartCommand</code>. No vuelve a crear el contenedor. Para empezar con un contenedor limpio, elimínelo primero."
+            }
+          ]
+        },
+        {
+          "id": "settings",
+          "h": "Qué usa Gantry y qué omite",
+          "blocks": [
+            {
+              "table": "settings"
+            }
+          ]
+        },
+        {
+          "id": "cli",
+          "h": "Los mismos pasos con la CLI container",
+          "blocks": [
+            {
+              "p": "Sin Gantry, haga los mismos pasos a mano. Estos comandos se ejecutaron en apple/container 1.7.1:"
+            },
+            {
+              "code": "cli"
+            },
+            {
+              "p": "<code>sleep infinity</code> mantiene el contenedor en ejecución, como <code>overrideCommand</code>. Reiniciar el contenedor no vuelve a ejecutar los comandos del ciclo de vida: ejecútelos con <code>container exec</code>. Elimine el contenedor con <code>container delete --force api-dev</code>; los archivos del proyecto se quedan en su Mac."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Funciona la extensión Dev Containers de VS Code con Apple container?",
+          "a": "No. La extensión y la CLI <code>devcontainer</code> necesitan la API de Docker Engine, y apple/container no la tiene. Gantry lee <code>devcontainer.json</code> y ejecuta el contenedor en apple/container. Usted trabaja en su terminal y edita los archivos en su Mac. En un host Docker, Gantry puede abrir VS Code conectado al contenedor."
+        },
+        {
+          "q": "¿Instala Gantry las features de contenedores de desarrollo?",
+          "a": "No. Gantry muestra las <code>features</code> del archivo e indica que no las instala. Ponga las herramientas en la imagen o en un Dockerfile (<code>build.dockerfile</code>), o instálelas en <code>postCreateCommand</code>."
+        },
+        {
+          "q": "¿Puedo usar un contenedor de desarrollo con docker-compose?",
+          "a": "No. Si el archivo tiene <code>dockerComposeFile</code>, Gantry indica que los contenedores de desarrollo con Compose no se admiten y no inicia nada. Puede abrir el propio archivo de Compose en Gantry."
+        },
+        {
+          "q": "¿Dónde están mis archivos y qué pasa si elimino el contenedor?",
+          "a": "Los archivos se quedan en su Mac. Gantry monta la carpeta del proyecto en <code>/workspaces/&lt;folder name&gt;</code>, o donde indiquen <code>workspaceMount</code> y <code>workspaceFolder</code>. Eliminar el contenedor solo borra lo que instaló dentro del contenedor."
+        }
+      ],
+      "tables": {
+        "settings": {
+          "head": [
+            "Ajuste",
+            "En Gantry"
+          ],
+          "rows": [
+            [
+              "<code>image</code>, <code>build</code> (<code>dockerfile</code>, <code>context</code>, <code>args</code>, <code>target</code>)",
+              "Descarga la imagen o compila el Dockerfile como Compilar imagen"
+            ],
+            [
+              "<code>forwardPorts</code>, <code>appPort</code>",
+              "Publica cada puerto en el mismo puerto del Mac. Una entrada <code>\"service:port\"</code> aparece como no usada"
+            ],
+            [
+              "<code>containerEnv</code>, <code>remoteEnv</code>, <code>containerUser</code>",
+              "Se usan. <code>${localEnv:NAME}</code> y las variables de la carpeta de trabajo se sustituyen"
+            ],
+            [
+              "<code>mounts</code>, <code>workspaceMount</code>, <code>workspaceFolder</code>",
+              "Se usan. Sin ellos, la carpeta se monta en <code>/workspaces/&lt;folder&gt;</code>"
+            ],
+            [
+              "<code>runArgs</code>",
+              "Las opciones del formulario Nuevo contenedor (<code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--cpus</code>, <code>--memory</code> y otras); las demás opciones aparecen como no usadas"
+            ],
+            [
+              "<code>onCreateCommand</code>, <code>updateContentCommand</code>, <code>postCreateCommand</code>, <code>postStartCommand</code>",
+              "Se ejecutan en este orden en la carpeta de trabajo, con la salida en Actividad"
+            ],
+            [
+              "<code>overrideCommand</code>",
+              "Si no es <code>false</code>, el contenedor ejecuta un comando que lo mantiene en ejecución"
+            ],
+            [
+              "<code>features</code>",
+              "Se muestran, no se instalan"
+            ],
+            [
+              "<code>dockerComposeFile</code>",
+              "No se admite: Gantry no inicia"
+            ],
+            [
+              "<code>initializeCommand</code>, <code>postAttachCommand</code>, <code>customizations</code>, <code>hostRequirements</code>",
+              "Se muestran como no usados. Gantry no ejecuta ningún comando en su Mac"
+            ]
+          ]
+        }
+      }
     }
   }
 }

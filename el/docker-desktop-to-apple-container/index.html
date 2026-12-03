@@ -47,7 +47,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Ο πίνακας ελέγχου στόλου του Gantry με host Docker και apple/container">
-  <meta property="article:modified_time" content="2026-11-23">
+  <meta property="article:modified_time" content="2026-12-03">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Από το Docker Desktop στο Apple container: εντολές, Compose, τόμοι και κενά">
   <meta name="twitter:description" content="Μετάβαση από το Docker Desktop στο container της Apple σε Mac: αντιστοιχία εντολών docker και container, μεταφορά εικόνων, τόμων και αρχείων Compose, και τι λείπει ακόμη.">
@@ -68,7 +68,7 @@
       "description": "Μετάβαση από το Docker Desktop στο container της Apple σε Mac: αντιστοιχία εντολών docker και container, μεταφορά εικόνων, τόμων και αρχείων Compose, και τι λείπει ακόμη.",
       "url": "https://getgantry.github.io/el/docker-desktop-to-apple-container/",
       "inLanguage": "el",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-03",
       "image": "https://getgantry.github.io/assets/dashboard.png",
       "author": {
         "@type": "Organization",
@@ -157,6 +157,14 @@
             "@type": "Answer",
             "text": "Ναι. Το apple/container είναι ανοιχτού κώδικα με άδεια Apache 2.0 και το Gantry έχει άδεια MIT. Και τα δύο είναι δωρεάν για εταιρείες κάθε μεγέθους."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Μπορεί το Gantry να αντιγράψει τις εικόνες και τους τόμους μου από το Docker Desktop στο Apple container;",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ναι. Το Αρχείο ▸ Μετάβαση από Docker Desktop ή OrbStack… αντιγράφει τις εικόνες με ετικέτα και τους επιλεγμένους τόμους από τη μηχανή Docker σε host apple/container, μία λειτουργία για τον καθένα, με την πρόοδο στη Δραστηριότητα. Η πηγή μένει όπως είναι."
+          }
         }
       ]
     },
@@ -182,41 +190,48 @@
         {
           "@type": "HowToStep",
           "position": 3,
+          "name": "Αφήστε το Gantry να κάνει τη μετάβαση",
+          "text": "Το Gantry 0.31 έχει βοηθό για τη μετάβαση. Διαβάζει την παλιά μηχανή και αντιγράφει στο apple/container. Στην πηγή δεν σταματά, δεν αλλάζει και δεν αφαιρεί τίποτα.",
+          "url": "https://getgantry.github.io/el/docker-desktop-to-apple-container/#assistant"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
           "name": "Μεταφορά των εικόνων σας",
           "text": "Εικόνες από μητρώο: κάντε ξανά λήψη με container image pull. Τοπικές εικόνες που υπάρχουν μόνο στο Docker: αποθηκεύστε τες σε αρχείο αρχειοθέτησης και φορτώστε το. Το container image load διαβάζει αρχεία OCI, και οι πρόσφατες εκδόσεις του Docker γράφουν διάταξη OCI με docker save. Αν η φόρτωση αποτύχει, στείλτε την εικόνα σε ένα μητρώο και κάντε λήψη από εκεί.",
           "url": "https://getgantry.github.io/el/docker-desktop-to-apple-container/#images"
         },
         {
           "@type": "HowToStep",
-          "position": 4,
+          "position": 5,
           "name": "Μεταφορά ονομασμένων τόμων",
           "text": "Το Docker κρατά τα δεδομένα των τόμων μέσα στη VM του. Αντιγράψτε κάθε τόμο σε ένα αρχείο tar με ένα βραχύβιο κοντέινερ και, στη συνέχεια, αποσυμπιέστε το σε νέο τόμο του apple/container:",
           "url": "https://getgantry.github.io/el/docker-desktop-to-apple-container/#volumes"
         },
         {
           "@type": "HowToStep",
-          "position": 5,
+          "position": 6,
           "name": "Αρχεία Compose",
           "text": "Το CLI container δεν έχει εντολή compose. Ανοίξτε αντί γι' αυτό το docker-compose.yml στο Gantry (Finder, Αρχείο ▸ Άνοιγμα αρχείου Compose… ή μεταφορά και απόθεση). Το Gantry δομεί τις υπηρεσίες build:, δημιουργεί το δίκτυο του έργου και τους ονομασμένους τόμους και ξεκινά τις υπηρεσίες με τη σειρά του depends_on. Οι υπηρεσίες επικοινωνούν μεταξύ τους με το όνομα υπηρεσίας μέσω ψευδωνύμων DNS του δικτύου.",
           "url": "https://getgantry.github.io/el/docker-desktop-to-apple-container/#compose"
         },
         {
           "@type": "HowToStep",
-          "position": 6,
+          "position": 7,
           "name": "Δίκτυα και θύρες",
           "text": "Το -p 8080:80 δημοσιεύει μια θύρα στο localhost, όπως στο Docker. Κάθε κοντέινερ έχει επίσης δική του διεύθυνση IP. Δημιουργήστε έναν τοπικό τομέα DNS με sudo container system dns create test και εκτελέστε κοντέινερ με --dns-domain test: παίρνουν ονόματα όπως web.test. Το container network create δημιουργεί δίκτυα χρήστη· τα κοντέινερ στο ίδιο δίκτυο επικοινωνούν μεταξύ τους. Δεν υπάρχει λειτουργία --network host, none ή container:.",
           "url": "https://getgantry.github.io/el/docker-desktop-to-apple-container/#networks"
         },
         {
           "@type": "HowToStep",
-          "position": 7,
+          "position": 8,
           "name": "Τι λείπει",
-          "text": "Δεν υπάρχει API του Docker Engine. Τα εργαλεία που μιλούν με το /var/run/docker.sock, όπως τα Testcontainers, τα SDK του Docker ή τα Dev Containers, δεν βλέπουν το apple/container. Δεν υπάρχουν πολιτικές επανεκκίνησης. Το --restart δεν είναι διαθέσιμο· ένα κοντέινερ δεν ξεκινά ξανά μόνο του. Δεν υπάρχει Compose στο CLI. Το Gantry εκτελεί αρχεία Compose: δείτε Αρχεία Compose. Δεν υπάρχουν επεκτάσεις του Docker Desktop. Μόνο ακέραιες CPU: το --cpus 0.5 δεν λειτουργεί. Το Kubernetes διαφέρει: χρησιμοποιήστε container cluster, δείτε Kubernetes σε Mac.",
+          "text": "Χωρίς Docker Engine API. Τα εργαλεία που μιλούν με το /var/run/docker.sock, όπως το Testcontainers ή τα SDK του Docker, δεν βλέπουν το apple/container. Ούτε η επέκταση Dev Containers του VS Code, αλλά το Gantry εκτελεί το devcontainer.json: δείτε Κοντέινερ ανάπτυξης με apple/container. Δεν υπάρχουν πολιτικές επανεκκίνησης. Το --restart δεν είναι διαθέσιμο· ένα κοντέινερ δεν ξεκινά ξανά μόνο του. Δεν υπάρχει Compose στο CLI. Το Gantry εκτελεί αρχεία Compose: δείτε Αρχεία Compose. Δεν υπάρχουν επεκτάσεις του Docker Desktop. Μόνο ακέραιες CPU: το --cpus 0.5 δεν λειτουργεί. Το Kubernetes διαφέρει: χρησιμοποιήστε container cluster, δείτε Kubernetes σε Mac.",
           "url": "https://getgantry.github.io/el/docker-desktop-to-apple-container/#missing"
         },
         {
           "@type": "HowToStep",
-          "position": 8,
+          "position": 9,
           "name": "Κρατήστε και τα δύο κατά τη μετάβαση",
           "text": "Το Gantry διαχειρίζεται το apple/container και οποιαδήποτε μηχανή Docker (Docker Desktop, OrbStack, Colima ή Docker μέσω SSH) σε μία πλαϊνή στήλη. Μεταφέρετε ένα έργο τη φορά και κρατήστε το Docker για τα εργαλεία που χρειάζονται το API του. Όταν δεν το χρειάζεστε πια, μπορείτε να αφαιρέσετε το Docker Desktop.",
           "url": "https://getgantry.github.io/el/docker-desktop-to-apple-container/#both"
@@ -281,7 +296,7 @@
 <p class="page-lead">Το εργαλείο <code>container</code> της Apple εκτελεί τις ίδιες εικόνες OCI με το Docker, οπότε το μεγαλύτερο μέρος της δουλειάς σας μεταφέρεται με λίγες αλλαγές στις εντολές. Αυτός ο οδηγός αντιστοιχίζει το Docker στο <code>container</code>, μεταφέρει εικόνες και τόμους και παραθέτει τα κενά που πρέπει να γνωρίζετε πριν αλλάξετε.</p>
 
 <div class="tldr">
-<p><strong>Με λίγα λόγια.</strong> Εγκαταστήστε το υπογεγραμμένο πακέτο <code>container</code>, αντικαταστήστε το <code>docker</code> με <code>container</code> για run, build, logs, exec και εικόνες, αντιγράψτε τους ονομασμένους τόμους με ένα αρχείο tar και ανοίξτε το <code>docker-compose.yml</code> στο Gantry, γιατί το CLI δεν έχει <code>compose</code>. Μπορείτε να κρατήσετε το Docker Desktop εγκατεστημένο όσο δοκιμάζετε.</p>
+<p><strong>Με λίγα λόγια.</strong> Εγκαταστήστε το υπογεγραμμένο πακέτο <code>container</code>, αντικαταστήστε το <code>docker</code> με <code>container</code> για run, build, logs, exec και εικόνες, αντιγράψτε τους ονομασμένους τόμους με ένα αρχείο tar και ανοίξτε το <code>docker-compose.yml</code> στο Gantry, γιατί το CLI δεν έχει <code>compose</code>. Μπορείτε να κρατήσετε το Docker Desktop εγκατεστημένο όσο δοκιμάζετε. Το Gantry 0.31 μπορεί να αναλάβει για εσάς τους host, τις εικόνες και τους τόμους: <strong>Αρχείο ▸ Μετάβαση από Docker Desktop ή OrbStack…</strong>.</p>
 </div>
 
 <h2 id="why">Τι αλλάζει</h2>
@@ -316,6 +331,17 @@
 </tbody>
 </table></div>
 <p>Οι περισσότερες σημαίες του <code>run</code> είναι ίδιες: <code>-d</code>, <code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--name</code>, <code>--rm</code>, <code>-it</code>, <code>-w</code>, <code>--entrypoint</code>, <code>--cpus</code> και <code>-m</code>. Για να μετατρέψετε μια μεγάλη εντολή, επικολλήστε την στο Gantry: δείτε <a href="../docker-run-to-container/">Δημιουργία κοντέινερ από εντολή docker run</a>.</p>
+
+<h2 id="assistant">Αφήστε το Gantry να κάνει τη μετάβαση</h2>
+<p>Το Gantry 0.31 έχει βοηθό για τη μετάβαση. Διαβάζει την παλιά μηχανή και αντιγράφει στο apple/container. Στην πηγή δεν σταματά, δεν αλλάζει και δεν αφαιρεί τίποτα.</p>
+<ol>
+  <li>Επιλέξτε <strong>Αρχείο ▸ Μετάβαση από Docker Desktop ή OrbStack…</strong> ή κάντε κλικ στην κάρτα καλωσορίσματος του πίνακα.</li>
+  <li><strong>Host.</strong> Το Gantry δείχνει το Docker Desktop, το OrbStack, το Colima και το Rancher Desktop με ό,τι βρήκε: την εφαρμογή, το socket και το περιβάλλον Docker. Κάντε κλικ στην <strong>Προσθήκη host</strong>. Ένα περιβάλλον που είναι ήδη host εμφανίζεται ως ήδη προστεθειμένο.</li>
+  <li><strong>Εικόνες και τόμοι.</strong> Επιλέξτε τον host Docker ως πηγή και τον host apple/container ως προορισμό, μετά τις εικόνες με ετικέτα και τους τόμους. Κάθε αντιγραφή εκτελείται στη Δραστηριότητα με την πρόοδό της. Μια εικόνα που υπάρχει ήδη στον προορισμό δεν είναι επιλεγμένη.</li>
+  <li><strong>Έργα Compose.</strong> Το Gantry δείχνει τα έργα με τις υπηρεσίες και τους φακέλους τους. Ανοίξτε κάθε <code>docker-compose.yml</code> στον host apple/container, δείτε <a href="#compose">Αρχεία Compose</a>.</li>
+</ol>
+<figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="Ο βοηθός του Gantry Μετάβαση από Docker Desktop ή OrbStack, βήμα Host, με Docker Desktop και OrbStack που βρέθηκαν από εφαρμογή, socket και περιβάλλον Docker" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><b>Μετάβαση από Docker Desktop ή OrbStack.</b> Το βήμα 1 προσθέτει ως host τις μηχανές που βρήκε το Gantry.</figcaption></figure>
+<div class="callout callout-note"><span class="callout-tag">Σημείωση</span><div>Για την αντιγραφή, η παλιά μηχανή πρέπει να εκτελείται. Μια εικόνα <code>amd64</code> δείχνει την αρχιτεκτονική της, γιατί εκτελείται με εξομοίωση σε Apple silicon. Οι εντολές παρακάτω κάνουν τα ίδια βήματα με το χέρι.</div></div>
 
 <h2 id="images">Μεταφορά των εικόνων σας</h2>
 <p>Εικόνες από μητρώο: κάντε ξανά λήψη με <code>container image pull</code>. Τοπικές εικόνες που υπάρχουν μόνο στο Docker: αποθηκεύστε τες σε αρχείο αρχειοθέτησης και φορτώστε το. Το <code>container image load</code> διαβάζει αρχεία OCI, και οι πρόσφατες εκδόσεις του Docker γράφουν διάταξη OCI με <code>docker save</code>. Αν η φόρτωση αποτύχει, στείλτε την εικόνα σε ένα μητρώο και κάντε λήψη από εκεί.</p>
@@ -354,7 +380,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 
 <h2 id="missing">Τι λείπει</h2>
 <ul>
-  <li><strong>Δεν υπάρχει API του Docker Engine.</strong> Τα εργαλεία που μιλούν με το <code>/var/run/docker.sock</code>, όπως τα Testcontainers, τα SDK του Docker ή τα Dev Containers, δεν βλέπουν το apple/container.</li>
+  <li><strong>Χωρίς Docker Engine API.</strong> Τα εργαλεία που μιλούν με το <code>/var/run/docker.sock</code>, όπως το Testcontainers ή τα SDK του Docker, δεν βλέπουν το apple/container. Ούτε η επέκταση Dev Containers του VS Code, αλλά το Gantry εκτελεί το <code>devcontainer.json</code>: δείτε <a href="../dev-containers-apple-container/">Κοντέινερ ανάπτυξης με apple/container</a>.</li>
   <li><strong>Δεν υπάρχουν πολιτικές επανεκκίνησης.</strong> Το <code>--restart</code> δεν είναι διαθέσιμο· ένα κοντέινερ δεν ξεκινά ξανά μόνο του.</li>
   <li><strong>Δεν υπάρχει Compose στο CLI.</strong> Το Gantry εκτελεί αρχεία Compose: δείτε <a href="#compose">Αρχεία Compose</a>.</li>
   <li><strong>Δεν υπάρχουν επεκτάσεις του Docker Desktop.</strong></li>
@@ -370,6 +396,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
   <li><a href="../containers-on-external-drive/">Κοντέινερ και τόμοι σε εξωτερικό δίσκο στο Mac</a></li>
   <li><a href="../docker-run-to-container/">Κοντέινερ από εντολή docker run σε Mac (docker run σε container run)</a></li>
   <li><a href="../scan-container-images-mac/">Σάρωση εικόνων κοντέινερ για ευπάθειες σε Mac με Trivy και Grype</a></li>
+  <li><a href="../dev-containers-apple-container/">Κοντέινερ ανάπτυξης με Apple container σε Mac: devcontainer.json χωρίς Docker</a></li>
   <li><a href="../apple-container/">GUI για Apple container σε Mac: ο πλήρης οδηγός apple/container</a></li>
   <li><a href="../apple-container-kubernetes/">Kubernetes στο Apple container: GUI για container cluster και περιηγητής Kubernetes</a></li>
   <li><a href="../compare/">Gantry, Docker Desktop, OrbStack ή Podman Desktop σε Mac: σύγκριση (2026)</a></li>
@@ -382,9 +409,10 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 <details class="faq-item"><summary>Λειτουργεί το docker compose με το Apple container;</summary><p>Όχι από το CLI: δεν υπάρχει <code>container compose</code>. Το Gantry διαβάζει το <code>docker-compose.yml</code> και εκτελεί τις υπηρεσίες στο apple/container για εσάς.</p></details>
 <details class="faq-item"><summary>Μπορώ να χρησιμοποιώ το Docker Desktop και το Apple container ταυτόχρονα;</summary><p>Ναι. Δεν μοιράζονται εικόνες ή τόμους, αλλά μπορούν να εκτελούνται παράλληλα. Το Gantry εμφανίζει και τα δύο σε ένα παράθυρο.</p></details>
 <details class="faq-item"><summary>Είναι το Apple container δωρεάν για εμπορική χρήση;</summary><p>Ναι. Το apple/container είναι ανοιχτού κώδικα με άδεια Apache 2.0 και το Gantry έχει άδεια MIT. Και τα δύο είναι δωρεάν για εταιρείες κάθε μεγέθους.</p></details>
+<details class="faq-item"><summary>Μπορεί το Gantry να αντιγράψει τις εικόνες και τους τόμους μου από το Docker Desktop στο Apple container;</summary><p>Ναι. Το <strong>Αρχείο ▸ Μετάβαση από Docker Desktop ή OrbStack…</strong> αντιγράφει τις εικόνες με ετικέτα και τους επιλεγμένους τόμους από τη μηχανή Docker σε host apple/container, μία λειτουργία για τον καθένα, με την πρόοδο στη Δραστηριότητα. Η πηγή μένει όπως είναι.</p></details>
 </div>
 
-<p class="updated">Τελευταία ενημέρωση: 2026-11-23.</p>
+<p class="updated">Τελευταία ενημέρωση: 2026-12-03.</p>
     </article>
     <footer class="docs-foot">
       <a href="../">Αρχική</a>

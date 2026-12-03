@@ -195,7 +195,7 @@
             "name": "Vai Gantry ir Docker Desktop, OrbStack vai Podman Desktop alternatīva?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Kā grafiskā saskarne – jā. Gantry ir bezmaksas natīvā macOS lietotne konteineru, attēlu, sējumu, tīklu, žurnālu un statistikas pārvaldībai. Tā ir klients, nevis dzinējs: tā izmanto jau darbojošos Docker dēmonu (Docker Desktop, OrbStack, Colima) vai Apple rīku container un pievieno vairāku resursdatoru skatu, SSH resursdatorus un MCP serveri. Skatiet salīdzinājumu."
+              "text": "Kā grafiskā saskarne – jā. Gantry ir bezmaksas natīvā macOS lietotne konteineru, attēlu, sējumu, tīklu, žurnālu un statistikas pārvaldībai. Tā ir klients, nevis dzinējs: tā izmanto jau darbojošos Docker dēmonu (Docker Desktop, OrbStack, Colima) vai Apple rīku container un pievieno vairāku resursdatoru skatu, SSH resursdatorus un MCP serveri. Skatiet salīdzinājumu. Pārejai Fails ▸ Pāriet no Docker Desktop vai OrbStack… pievieno veco dzinēju kā resursdatoru un nokopē tā attēlus un sējumus."
             }
           },
           {
@@ -276,6 +276,38 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Jā. Gantry komplektā ir MCP serveris un macOS App Intents, tāpēc Claude, Īsceļi, Siri un skripti katrā resursdatorā, arī SSH resursdatoros, var paveikt to pašu, ko grafiskā saskarne: konteineri, attēli, sējumi, tīkli, Compose, apple/container mašīnas, Kubernetes klasteri, apple_* sistēmas rīki (pakalpojumi, būvētājs, reģistri, rekvizīti, žurnāli, kodols) un portu kopīgošana. macOS 26 un jaunākā versijā Izskaidrot kļūmi… arī jautā Apple Intelligence, kāpēc konteiners cieta kļūmi. Pievienojiet MCP serveri ar claude mcp add gantry -- /Applications/Gantry.app/Contents/Resources/gantry-mcp."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kā pāriet no Docker Desktop vai OrbStack uz Gantry?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Izvēlieties Fails ▸ Pāriet no Docker Desktop vai OrbStack…. Gantry atrod Docker Desktop, OrbStack, Colima un Rancher Desktop, katru dzinēju pievieno kā resursdatoru, izvēlētos attēlus un sējumus nokopē uz apple/container resursdatoru un parāda jūsu Compose projektus. Avotā nekas nemainās, tāpēc veco rīku pārejas laikā varat paturēt. Skatiet Pāreja no Docker Desktop uz Apple container."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Vai Gantry atbalsta izstrādes konteinerus (devcontainer.json)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Jā. Izvēlieties Fails ▸ Atvērt izstrādes konteineru… vai nometiet projekta mapi uz loga. Gantry nolasa devcontainer.json, lejupielādē vai būvē attēlu, piemontē mapi, publicē portus un izpilda dzīves cikla komandas uz apple/container vai lokālā Docker. Iestatījumus, ko tas neizmanto, piemēram, features, tas parāda. Skatiet Izstrādes konteineri ar apple/container."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ko sūta Jautāt Gantry, un vai tas var mainīt manus konteinerus?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Jautāt Gantry izmanto tikai Apple Intelligence modeli ierīcē, tāpēc jūsu jautājums un resursdatora dati paliek jūsu Mac datorā. Atbildei tas lasa sarakstus, žurnālus un iestatījumus. Izmaiņa, piemēram, restartēšana vai noņemšana, pienāk kā plāns, kas izpildās tikai pēc klikšķa uz Palaist; noņemšana papildus prasa apstiprinājumu. Ja Apple Intelligence ir izslēgts, Gantry to pasaka un neko nedara."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Vai varu atvērt konteineru pārlūkā pēc nosaukuma?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Jā. Ieslēdziet Iestatījumi ▸ Domēni. Katrs strādājošs konteiners ar HTTP portu atveras adresē http://<name>.gantry.localhost, bet Compose pakalpojums adresē http://<service>-<project>.gantry.localhost. Portu nosaka etiķete gantry.http-port. HTTPS ir pēc izvēles un izmanto lokālu sertifikātu, ko apstiprināt macOS dialogā."
             }
           }
         ]
@@ -362,6 +394,11 @@
           <div class="sec-main">
             <dl class="items">
               <div><dt>Ielīmējiet <code>docker run</code></dt><dd>Ielīmējiet <code>docker run</code>, <code>podman run</code> vai <code>container run</code> komandu, un Gantry aizpilda jauna konteinera veidlapu un uzskaita karodziņus, ko tā nevar izmantot. Jebkuru konteineru var nokopēt atpakaļ kā komandu vai saglabāt kā recepti. <a href="../docker-run-to-container/">Kā tas darbojas</a></dd></div>
+              <div><dt>Izstrādes konteineri</dt><dd><b>Fails ▸ Atvērt izstrādes konteineru…</b> (<span class="kbd">⇧⌘O</span>) vai nomesta mape nolasa <code>devcontainer.json</code>. Gantry lejupielādē vai būvē attēlu, piemontē mapi pie <code>/workspaces/&lt;name&gt;</code>, publicē portus un izpilda dzīves cikla komandas uz apple/container vai lokālā Docker. Pēc tam atveriet termināli, vai VS Code ar Docker. Skatiet <a href="../dev-containers-apple-container/">Izstrādes konteineri ar apple/container</a>.</dd></div>
+              <div><dt>Konteineri adresē name.gantry.localhost</dt><dd>Ieslēdziet <b>Iestatījumi ▸ Domēni</b>, un katrs strādājošs konteiners ar HTTP portu atveras adresē <code>http://web.gantry.localhost</code>, Compose pakalpojums adresē <code>http://web-shop.gantry.localhost</code>. Gantry starpniekserveris pārsūta pieprasījumus, arī WebSockets. HTTPS pēc izvēles izmanto lokālu sertifikātu, kam uzticaties macOS dialogā. Tas darbojas ar apple/container, lokālo Docker un SSH portu pāradresācijām.</dd></div>
+              <div><dt>Noņemšanas atsaukšana</dt><dd>Kad noņemat apturētu konteineru, neizmantotu attēlu, sējumu vai tīklu, Gantry gaida 6 sekundes un parāda <b>Atsaukt</b>. Noklikšķiniet vai nospiediet <span class="kbd">⌘Z</span>, lai vienums paliktu. Noņemšana, kas var zaudēt datus, piemēram, strādājoša konteinera vai piemontēta sējuma, joprojām vispirms jautā. Izslēdziet to ar <b>Atļaut atsaukšanu pēc noņemšanas</b> sadaļā Iestatījumi.</dd></div>
+              <div><dt>Konteinera CPU un atmiņas maiņa</dt><dd><b>Rediģēt resursus…</b> maina konteinera CPU, atmiņu un restartēšanas politiku. Ar Docker strādājošais konteiners saņem jaunās vērtības. Ar apple/container Gantry pēc jūsu apstiprinājuma izveido konteineru no jauna ar jaunajām vērtībām.</dd></div>
+              <div><dt>Konteinera failu izmaiņas</dt><dd>Cilne <b>Izmaiņas</b> rāda failus, ko konteiners pievienoja, mainīja vai izdzēsa, kā sarakstu vai koku. <b>Saglabāt kā attēlu…</b> piedāvā repozitoriju, tagu, ziņojumu, autoru un pauzes opciju.</dd></div>
               <div><dt>Iebūvēts exec terminālis</dt><dd>Pilnvērtīga termināļa emulācija jebkurā darbojošā konteinerā, lokālā vai attālā, ar krāsu motīviem (System, Solarized, Dracula, Nord).</dd></div>
               <div><dt>Failu pārlūks ar vilkšanu un nomešanu</dt><dd>Pārlūkojiet konteinera failu sistēmu, pārvietojiet failus iekšā un ārā un nometiet veselas mapes tieši no Finder – gan Docker, gan apple/container resursdatoros.</dd></div>
               <div><dt>Atvēršana pārlūkā un portu pāradresācija</dt><dd>Viens klikšķis atver publicēto portu. SSH resursdatoru porti tiek automātiski tunelēti uz <code>localhost</code>, un, ja ports ir aizņemts, Gantry izvēlas brīvu, ko varat mainīt.</dd></div>
@@ -369,9 +406,17 @@
               <div><dt>Atslēgu piekariņa noslēpumi vidē</dt><dd>Glabājiet paroles un marķierus macOS atslēgu piekariņā (<b>Iestatījumi → Noslēpumi</b>) un izmantojiet tos kā vides mainīgos logos „Jauns konteiners” un „Ātrā palaišana”. Veidlapā redzams <code>keychain:NAME</code>, nevis vērtība, un Gantry nolasa vērtību tikai tad, kad izveido konteineru. Compose eksports, receptes un „Kopēt kā komandu” ieraksta nosaukumu, nevis vērtību.</dd></div>
               <div><dt>Darbības ar daudziem vienlaikus</dt><dd>Atlasiet vairākus konteinerus, attēlus, sējumus vai tīklus un startējiet, apturiet, restartējiet vai noņemiet tos vienā solī, redzot norisi un rezultātu katram vienumam.</dd></div>
               <div><dt>Statistika reāllaikā</dt><dd>CPU, atmiņas, tīkla un diska I/O diagrammas reāllaikā ar 1 s intervālu.</dd></div>
+              <div><dt>Tīkla paketes un zudumi</dt><dd>Cilne Statistika rāda pakešu ātrumu, atmestās paketes un kļūdas katrā virzienā, bet Resursu lietojums var kārtot pēc paketēm un zudumiem. Gantry tās rāda, kad resursdators tās ziņo: Docker ziņo, apple/container 1.7.1 ziņo tikai baitus.</dd></div>
+              <div><dt>Kontrolpunkti (eksperimentāli)</dt><dd>Docker resursdatorā ar eksperimentālām funkcijām un CRIU konteinera cilne <b>Kontrolpunkti</b> izveido, atjauno un dzēš kontrolpunktus, kā <code>docker checkpoint</code>. Citi resursdatori cilni nerāda.</dd></div>
               <div><dt>Konteineri ārējā diskā</dt><dd>Pārvietojiet visus apple/container datus uz ārējo disku, glabājiet sējumus jūsu izvēlētā diskā un saņemiet skaidru brīdinājumu, ja šis disks nav pievienots. <a href="../containers-on-external-drive/">Lasīt ceļvedi</a></dd></div>
             </dl>
             <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/stats-800.webp 800w, ../../assets/stats-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/stats.png" alt="Konteinera statistika reāllaikā: CPU, atmiņas, tīkla un diska I/O diagrammas" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 1</span><b>Statistika reāllaikā.</b> CPU, atmiņa, tīkls un diska I/O, nolasīti katru sekundi.</figcaption></figure>
+            <div class="figs">
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/domains-800.webp 800w, ../../assets/shots/0.31.0/domains-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/domains.png" alt="Konteinera web informācija Gantry ar saiti Lokālais domēns http://web.gantry.localhost" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 2</span><b>Lokālais domēns.</b> Konteiners web atveras adresē http://web.gantry.localhost.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/undo-800.webp 800w, ../../assets/shots/0.31.0/undo-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/undo.png" alt="Gantry konteineru saraksts ar ziņojumu Removed worker un pogu Atsaukt" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 3</span><b>Atsaukt.</b> Noņemšana notiek pēc 6 sekundēm. Līdz tam Atsaukt vai ⌘Z saglabā konteineru.</figcaption></figure>
+            </div>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/devcontainer-run-800.webp 800w, ../../assets/shots/0.31.0/devcontainer-run-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/devcontainer-run.png" alt="Gantry lapa Atvērt izstrādes konteineru pēc starta, ar pip install izvadi un ziņojumu Izstrādes konteiners darbojas" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 4</span><b>Izstrādes konteiners.</b> Dzīves cikla komandas izpildījās uz apple/container. Atvērt termināli atver čaulu darba mapē.</figcaption></figure>
+            <ul class="links"><li><a href="../dev-containers-apple-container/">Izstrādes konteineri ar Apple container Mac datorā: devcontainer.json bez Docker</a></li></ul>
           </div>
         </div>
       </div>
@@ -384,11 +429,32 @@
           <div class="sec-main">
             <dl class="items">
               <div><dt>Attēlu būvēšana un lejupielāde</dt><dd>Nometiet Dockerfile logā, lai būvētu ar žurnālu reāllaikā, vai lejupielādējiet pēc atsauces, redzot katra slāņa norisi. Pievienojiet tagus, iztīriet un skatiet slāņu vēsturi. Emblēma atzīmē attēlus, kas būvēti citai CPU arhitektūrai nekā resursdatoram.</dd></div>
+              <div><dt>Attēlu meklēšana</dt><dd>Meklējiet Docker Hub un citos reģistros, apskatiet attēla tagus un lejupielādējiet vienu.</dd></div>
+              <div><dt>Attēlu atjauninājumi</dt><dd>Gantry pārbauda reģistru un atzīmē attēlus un konteinerus, kuru tagam ir jaunāks attēls.</dd></div>
               <div><dt>Būvējumu vēsture</dt><dd>Katram resursdatoram ir sadaļa <b>Būvējumi</b>: būvējumi ar soļiem, kešatmiņas trāpījumiem un žurnālu. Gantry glabā būvējumus, ko pati sāk, ar būvēšanas argumentu nosaukumiem, bet bez to vērtībām. Docker resursdatoros tā arī nolasa <code>docker buildx history</code> (buildx 0.23.0 vai jaunāka). apple/container neglabā būvējumu vēsturi, tāpēc tur redzami būvējumi, ko sāka Gantry.</dd></div>
               <div><dt>Attēlu skenēšana ar Trivy vai Grype</dt><dd>Attēlam izvēlieties <b>Skenēt ievainojamības…</b>. Gantry palaiž jūsu instalēto Trivy (0.50.0 vai jaunāku) vai Grype (0.74.0 vai jaunāku), piemēram, no Homebrew, un grupē atradumus pēc līmeņa no kritiskā līdz nezināmajam. <b>Eksportēt SBOM</b> ieraksta CycloneDX vai, ar Trivy, SPDX. Tas darbojas ar apple/container, lokālo Docker un Docker caur SSH; Docker caur SSH gadījumā Gantry skenē tagota attēla kopiju reģistrā.</dd></div>
               <div><dt>Privātie reģistri</dt><dd>Lejupielādes izmanto jūsu jau veikto <code>docker login</code>: Gantry iegūst akreditācijas datus no <code>~/.docker/config.json</code>, palīgprogrammām un atslēgu piekariņa – gan izveidē, gan ātrajā palaišanā, gan Compose.</dd></div>
               <div><dt>Atgūstiet vietu</dt><dd>Viens panelis parāda, kas aizņem vietu – nepiesaistītie attēli, apturētie konteineri, neizmantotie sējumi, būvēšanas kešatmiņa – ar izmēriem un ļauj iztīrīt katru atsevišķi vai visu uzreiz. apple/container vidē tas veic arī diska TRIM.</dd></div>
+              <div><dt>Docker Model Runner modeļi</dt><dd>Docker resursdatorā ar Docker Model Runner sadaļa <b>Modeļi</b> rāda lokālos MI modeļus. Lejupielādējiet modeli ar progresu, apskatiet izmēru, formātu un galapunktu, nosūtiet testa uzvedni un noņemiet to.</dd></div>
             </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="sec" id="volumes">
+      <div class="wrap">
+        <div class="sec-head"><div><h2>Sējumi</h2></div><p>Sējumu datu dublēšana, klonēšana un kopēšana, arī uz citu resursdatoru.</p></div>
+        <div class="sec-body">
+          <ul class="rail"><li>docker volume create</li><li>container volume</li><li>tar -czf</li></ul>
+          <div class="sec-main">
+            <dl class="items">
+              <div><dt>Sējumu dublējumi pēc grafika</dt><dd>Pie sējuma izvēlieties <b>Dublēt pēc grafika…</b>. Izvēlieties mapi (arī ārējā diskā), katru dienu vai katru nedēļu, laiku un saglabājamo kopiju skaitu. Kamēr Gantry darbojas, tajā laikā tas ieraksta tar arhīvu, izdzēš vecākās kopijas un nokavēto dublējumu izveido nākamajā startā. Tas darbojas uz apple/container un Docker resursdatoriem, lokāli un caur SSH.</dd></div>
+              <div><dt>Sējumu klonēšana, eksports, imports un kopēšana</dt><dd><b>Klonēt…</b> izveido kopiju tajā pašā resursdatorā. <b>Eksportēt kā .tar.gz…</b> un <b>Importēt no arhīva…</b> raksta un lasa arhīvus. <b>Kopēt uz citu resursdatoru…</b> straumē sējumu no viena resursdatora uz citu, piemēram, no Docker caur SSH uz apple/container, bez faila jūsu Mac datorā. Katra kopija rāda progresu sadaļā Darbības un izvēļņu joslā, ar Atcelt. Neveiksmīga kopija noņem nepabeigto sējumu.</dd></div>
+            </dl>
+            <div class="figs">
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/volume-menu-800.webp 800w, ../../assets/shots/0.31.0/volume-menu-1600.webp 1230w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/volume-menu.png" alt="Sējuma izvēlne Gantry ar Klonēt, Eksportēt kā .tar.gz, Kopēt uz citu resursdatoru un Dublēt pēc grafika" width="1230" height="1478" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 5</span><b>Sējuma izvēlne.</b> Klonēšana, eksports, imports, kopēšana uz citu resursdatoru un dublēšana pēc grafika.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/backup-sheet-800.webp 800w, ../../assets/shots/0.31.0/backup-sheet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/backup-sheet.png" alt="Gantry lapa db-data dublējumam pēc grafika ar mapi, ikdienas atkārtošanu, laiku 03:00 un 7 saglabātām kopijām" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 6</span><b>Dublējumu grafiks.</b> Mape, katru dienu vai katru nedēļu, laiks un saglabājamo kopiju skaits.</figcaption></figure>
+            </div>
           </div>
         </div>
       </div>
@@ -417,7 +483,7 @@
               <div><dt>Kubernetes pārlūks</dt><dd>Pārlūkojiet jebkura kubeconfig konteksta podus, Deployments, StatefulSets, DaemonSets, pakalpojumus, Ingresses, ConfigMaps, noslēpumus, mezglus un notikumus. Sekojiet podu žurnāliem, atveriet čaulu, pārsūtiet portu, mērogojiet, restartējiet izvēršanu un lietojiet YAML. Gantry pati sazinās ar Kubernetes API, tāpēc klasteri, kas izveidots ar <code>container cluster create</code>, var pārlūkot uzreiz, neko citu neinstalējot: nav vajadzīgs <code>kubectl</code>.</dd></div>
               <div><dt>Kubernetes klasteri</dt><dd>Izveidojiet Kubernetes klasteri ar <code>container cluster</code>: atsevišķi norādiet vadības plaknes un darba mezglu izmēru, izvēlieties CNI un skatiet mezglus, Kubernetes versiju un kubeconfig kontekstu. Klastera mezgli ir aizsargāti pret nejaušu apturēšanu un dzēšanu. <a href="../apple-container-kubernetes/">Lasīt vairāk</a></dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/kubernetes-browser-800.webp 800w, ../../assets/shots/0.27.0/kubernetes-browser-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/kubernetes-browser.png" alt="Gantry Kubernetes pārlūks ar podiem, žurnāliem un portu pārsūtīšanu" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 2</span><b>Kubernetes pārlūks.</b> Podi, žurnāli, čaula un portu pārsūtīšana jebkuram kontekstam.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/kubernetes-browser-800.webp 800w, ../../assets/shots/0.27.0/kubernetes-browser-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/kubernetes-browser.png" alt="Gantry Kubernetes pārlūks ar podiem, žurnāliem un portu pārsūtīšanu" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 7</span><b>Kubernetes pārlūks.</b> Podi, žurnāli, čaula un portu pārsūtīšana jebkuram kontekstam.</figcaption></figure>
             <ul class="links"><li><a href="../apple-container-kubernetes/">Kubernetes apple/container vidē</a></li><li><a href="../apple-container-kubernetes/#terminal">Kubernetes Mac datorā</a></li></ul>
           </div>
         </div>
@@ -433,12 +499,15 @@
               <div><dt>Viens informācijas panelis visiem resursdatoriem</dt><dd>Lokālais Docker dēmons, SSH resursdatori un apple/container vienā ekrānā: CPU un atmiņas mini diagrammas reāllaikā, konteineru stāvokļu sadalījums un veselības problēmas, no kurām var uzreiz pāriet uz vaininieku.</dd></div>
               <div><dt>Attāli resursdatori caur SSH</dt><dd>Tunelis tieši kā <code>docker -H ssh://</code> caur <code>dial-stdio</code>: ProxyJump starpniekserveri, vairāku atslēgu autentifikācija, automātiska atkārtota savienošanās. Serverī nekas nav jāinstalē, noslēpumi glabājas atslēgu piekariņā. Imports ar vienu klikšķi no <code>~/.ssh/config</code> un <code>docker context ls</code>.</dd></div>
               <div><dt>Visu resursdatoru resursu lietojums</dt><dd>Viena kārtojama tabula ar darbojošos konteineriem katrā savienotajā resursdatorā: resursdators, nosaukums, attēls, CPU, atmiņa, tīkla I/O, diska I/O un darbības laiks. Filtrējiet pēc nosaukuma, attēla vai resursdatora vai rādiet vienu resursdatoru. Veiciet dubultklikšķi uz rindas, lai atvērtu konteineru. Tabula izmanto paraugus, ko Gantry jau ņem ik pēc 5 sekundēm, tāpēc tā neatver jaunas statistikas plūsmas. Atveriet to no sānjoslas, ar <span class="kbd">⌘K</span> vai ar <code>gantry://open/usage</code>.</dd></div>
+              <div><dt>Pāreja no Docker Desktop vai OrbStack</dt><dd><b>Fails ▸ Pāriet no Docker Desktop vai OrbStack…</b> atrod Docker Desktop, OrbStack, Colima un Rancher Desktop pēc to lietotnēm, ligzdām un Docker kontekstiem, arī tad, ja tie nedarbojas. Vednis katru dzinēju pievieno kā resursdatoru, izvēlētos attēlus un sējumus nokopē uz apple/container resursdatoru un parāda Compose projektus. Avotā tas neko neaptur un nenoņem.</dd></div>
             </dl>
             <div class="figs">
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/fleet-800.webp 800w, ../../assets/fleet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/fleet.png" alt="Parka informācijas panelis ar apple/container resursdatoru un Docker resursdatoru, to CPU, atmiņu un aktīvākajiem konteineriem" width="1856" height="1190" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 3</span><b>Parka informācijas panelis.</b> Visi resursdatori, to slodze un aktīvākie konteineri vienā ekrānā.</figcaption></figure>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/overview-800.webp 800w, ../../assets/overview-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/overview.png" alt="Resursdatora pārskats ar CPU un atmiņas mērītājiem un Docker diska lietojumu" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 4</span><b>Resursdatora pārskats.</b> Mērītāji, diska lietojums, informācija par dēmonu.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/fleet-800.webp 800w, ../../assets/fleet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/fleet.png" alt="Parka informācijas panelis ar apple/container resursdatoru un Docker resursdatoru, to CPU, atmiņu un aktīvākajiem konteineriem" width="1856" height="1190" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 8</span><b>Parka informācijas panelis.</b> Visi resursdatori, to slodze un aktīvākie konteineri vienā ekrānā.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/overview-800.webp 800w, ../../assets/overview-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/overview.png" alt="Resursdatora pārskats ar CPU un atmiņas mērītājiem un Docker diska lietojumu" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 9</span><b>Resursdatora pārskats.</b> Mērītāji, diska lietojums, informācija par dēmonu.</figcaption></figure>
             </div>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/fleet-activity-800.webp 800w, ../../assets/shots/0.29.0/fleet-activity-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/fleet-activity.png" alt="Resursu lietojuma tabula ar apple/container resursdatora un Docker resursdatora darbojošos konteineriem, sakārtota pēc CPU" width="1856" height="580" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 5</span><b>Resursu lietojums.</b> Visi visu resursdatoru darbojošies konteineri, sakārtoti pēc CPU.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/fleet-activity-800.webp 800w, ../../assets/shots/0.29.0/fleet-activity-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/fleet-activity.png" alt="Resursu lietojuma tabula ar apple/container resursdatora un Docker resursdatora darbojošos konteineriem, sakārtota pēc CPU" width="1856" height="580" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 10</span><b>Resursu lietojums.</b> Visi visu resursdatoru darbojošies konteineri, sakārtoti pēc CPU.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="Gantry vednis Pāriet no Docker Desktop vai OrbStack, solis Resursdatori, ar Docker Desktop un OrbStack, kas atrasti pēc lietotnes, ligzdas un Docker konteksta" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 11</span><b>Pāriet no Docker Desktop vai OrbStack.</b> 1. solis pievieno Gantry atrastos dzinējus kā resursdatorus.</figcaption></figure>
+            <ul class="links"><li><a href="../docker-desktop-to-apple-container/#assistant">No Docker Desktop</a></li></ul>
           </div>
         </div>
       </div>
@@ -455,8 +524,9 @@
               <div><dt>Paziņojumi par kļūmēm</dt><dd>Natīvs paziņojums, kad konteiners jebkurā resursdatorā avarē, tam pietrūkst atmiņas vai tas kļūst nevesels. Noklikšķiniet, lai uzreiz pārietu uz konteineru; par jūsu pašu veiktu apturēšanu paziņojumi netiek rādīti.</dd></div>
               <div><dt>Kļūmju skaidrojums ar Apple Intelligence</dt><dd>Avarējušam konteineram vai neizdevušai darbībai izvēlieties <b>Izskaidrot kļūmi…</b>. Gantry nosūta modelim ierīcē nesenos žurnālus un informāciju, no kuras noņemtas vides mainīgo vērtības un noslēpumiem līdzīgs teksts, un parāda iespējamo cēloni, pierādījumus un nākamās darbības. Garos žurnālus var nosūtīt uz Private Cloud Compute (macOS 27). Panelī redzams tieši tas, kas tika nosūtīts.</dd></div>
               <div><dt>Ekrānuzņēmumi funkcijā „Izskaidrot kļūmi”</dt><dd>Funkcijā „Izskaidrot kļūmi” ievelciet, ielīmējiet vai pievienojiet līdz 3 attēliem, piemēram, kļūdas lapas ekrānuzņēmumu. Attēli paliek šajā Mac datorā: tos lasa tikai modelis ierīcē (macOS 27), nekad Private Cloud Compute.</dd></div>
+              <div><dt>Diagnostikas pārskats</dt><dd><b>Palīdzība ▸ Izveidot diagnostikas pārskatu…</b> savāc lietotnes un resursdatoru versijas, savienojuma pārbaudes un nesenāko žurnālu zip failā. Pirms saglabāšanas pārskatiet katru failu. Resursdatoru nosaukumi netiek iekļauti, ja vien tos nepievienojat, un IP adreses var paslēpt. <b>Ziņot par problēmu…</b> atver GitHub issue ar kopsavilkumu.</dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/explain-failure-800.webp 800w, ../../assets/shots/0.27.0/explain-failure-1600.webp 1292w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/explain-failure.png" alt="Kļūmes skaidrojuma panelis ar iespējamo cēloni un nākamajām darbībām" width="1292" height="1332" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 6</span><b>Izskaidrot kļūmi.</b> Iespējamais cēlonis, pierādījumi un nākamās darbības.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/explain-failure-800.webp 800w, ../../assets/shots/0.27.0/explain-failure-1600.webp 1292w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/explain-failure.png" alt="Kļūmes skaidrojuma panelis ar iespējamo cēloni un nākamajām darbībām" width="1292" height="1332" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 12</span><b>Izskaidrot kļūmi.</b> Iespējamais cēlonis, pierādījumi un nākamās darbības.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -473,8 +543,9 @@
               <div><dt>Komandu palete</dt><dd>Nospiediet <span class="kbd">⌘K</span> un rakstiet. Viena meklēšana aptver konteinerus, Compose projektus, attēlus, sējumus, tīklus, mašīnas, klasterus un resursdatorus, ar tādām darbībām kā „Startēt”, „Rādīt žurnālus” un „Atvērt čaulu”.</dd></div>
               <div><dt>Touch ID bīstamām darbībām</dt><dd>Ieslēdziet šo opciju, un pirms konteinera noņemšanas vai resursdatora dzēšanas Gantry pieprasīs Touch ID vai jūsu pieteikšanās paroli. Noslēpumi jau tāpat glabājas atslēgu piekariņā.</dd></div>
               <div><dt>Termināļa motīvi</dt><dd>Ietērpiet iebūvēto čaulu motīvā System, Solarized Dark, Dracula vai Nord: pilna priekšplāna, fona un 16 krāsu ANSI palete, kas tiek lietota uzreiz.</dd></div>
+              <div><dt>Liquid Glass sistēmā macOS 27</dt><dd>Gantry ir būvēts ar macOS 27 SDK. Peldošie paneļi un joslas izmanto Liquid Glass, rīkjoslas šaurā logā saglabā galvenās pogas, un lietotne ievēro Samazināt caurspīdīgumu un Palielināt kontrastu.</dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/menu-bar-progress-1600.webp 640w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/menu-bar-progress.png" alt="Izvēļņu joslas panelis ar divām notiekošām attēlu lejupielādēm, to slāņiem, baitiem un pogām „Atcelt”" width="640" height="460" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 7</span><b>Darbības izvēļņu joslā.</b> Slāņi, baiti, laiks un atcelšana katrai lejupielādei.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/menu-bar-progress-1600.webp 640w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/menu-bar-progress.png" alt="Izvēļņu joslas panelis ar divām notiekošām attēlu lejupielādēm, to slāņiem, baitiem un pogām „Atcelt”" width="640" height="460" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 13</span><b>Darbības izvēļņu joslā.</b> Slāņi, baiti, laiks un atcelšana katrai lejupielādei.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -512,6 +583,7 @@
               <li><a href="../docker-desktop-to-apple-container/">No Docker Desktop</a></li>
               <li><a href="../containers-on-external-drive/">Ārējais disks</a></li>
               <li><a href="../docker-run-to-container/">No docker run</a></li>
+              <li><a href="../dev-containers-apple-container/">Izstrādes konteineri</a></li>
             </ul>
           </div>
         </div>
@@ -532,9 +604,11 @@
               </div>
             </div>
             <dl class="items">
+              <div><dt>Jautāt Gantry</dt><dd>Ierakstiet pieprasījumu paletē <span class="kbd">⌘K</span>, piemēram, “restartē web un api” vai “kāpēc db restartējas”. Apple Intelligence jūsu Mac datorā nolasa resursdatora datus un atbild, norādot izmantotos avotus. Izmaiņa pienāk kā plāns, kas izpildās tikai pēc klikšķa uz <b>Palaist</b>, un noņemšana prasa apstiprinājumu. Nekas netiek sūtīts uz serveri.</dd></div>
               <div><dt>Kopēt kā uzvedni</dt><dd>Nospiediet <span class="kbd">⌥⌘P</span> uz jebkura konteinera, un Gantry ievietos starpliktuvē gatavu atkļūdošanas uzvedni: resursdatoru un to, kā tam piekļūt, MCP <code>host_id</code> un rīkus, pilnu konteinera stāvokli un simptomam atbilstošu uzdevumu.</dd></div>
               <div><dt>MCP rīki aģentiem</dt><dd>Komplektā iekļautais MCP serveris aģentiem dod tādas pašas iespējas: konteinerus, mašīnas, klasterus un <code>apple_*</code> sistēmas rīkus pakalpojumiem, būvētājam, reģistriem, rekvizītiem, žurnāliem un kodoliem.</dd></div>
             </dl>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/ask-800.webp 800w, ../../assets/shots/0.31.0/ask-1600.webp 1504w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/ask.png" alt="Logs Jautāt Gantry ar pieprasījumu restart web and api, atbildi, plānu restartēt web, api ar pogām Atmest un Palaist, un avotiem" width="1504" height="1344" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Att. 14</span><b>Jautāt Gantry.</b> Ierīces modelis piedāvā plānu. Nekas neizpildās, pirms noklikšķināt uz Palaist.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -603,7 +677,7 @@
             </details>
             <details class="faq-item">
               <summary>Vai Gantry ir Docker Desktop, OrbStack vai Podman Desktop alternatīva?</summary>
-              <p>Kā grafiskā saskarne – jā. Gantry ir bezmaksas natīvā macOS lietotne konteineru, attēlu, sējumu, tīklu, žurnālu un statistikas pārvaldībai. Tā ir klients, nevis dzinējs: tā izmanto jau darbojošos Docker dēmonu (Docker Desktop, OrbStack, Colima) vai Apple rīku <a href="#apple">container</a> un pievieno vairāku resursdatoru skatu, SSH resursdatorus un MCP serveri. Skatiet <a href="../compare/">salīdzinājumu</a>.</p>
+              <p>Kā grafiskā saskarne – jā. Gantry ir bezmaksas natīvā macOS lietotne konteineru, attēlu, sējumu, tīklu, žurnālu un statistikas pārvaldībai. Tā ir klients, nevis dzinējs: tā izmanto jau darbojošos Docker dēmonu (Docker Desktop, OrbStack, Colima) vai Apple rīku <a href="#apple">container</a> un pievieno vairāku resursdatoru skatu, SSH resursdatorus un MCP serveri. Skatiet <a href="../compare/">salīdzinājumu</a>. Pārejai <b>Fails ▸ Pāriet no Docker Desktop vai OrbStack…</b> pievieno veco dzinēju kā resursdatoru un nokopē tā attēlus un sējumus.</p>
             </details>
             <details class="faq-item">
               <summary>Vai Gantry ir bezmaksas?</summary>
@@ -645,6 +719,22 @@
               <summary>Vai MI aģenti var vadīt Gantry?</summary>
               <p>Jā. Gantry komplektā ir <a href="#agents">MCP serveris</a> un macOS App Intents, tāpēc Claude, Īsceļi, Siri un skripti katrā resursdatorā, arī SSH resursdatoros, var paveikt to pašu, ko grafiskā saskarne: konteineri, attēli, sējumi, tīkli, Compose, apple/container mašīnas, Kubernetes klasteri, <code>apple_*</code> sistēmas rīki (pakalpojumi, būvētājs, reģistri, rekvizīti, žurnāli, kodols) un portu kopīgošana. macOS 26 un jaunākā versijā <b>Izskaidrot kļūmi…</b> arī jautā Apple Intelligence, kāpēc konteiners cieta kļūmi. Pievienojiet MCP serveri ar <code>claude mcp add gantry -- /Applications/Gantry.app/Contents/Resources/gantry-mcp</code>.</p>
             </details>
+            <details class="faq-item">
+              <summary>Kā pāriet no Docker Desktop vai OrbStack uz Gantry?</summary>
+              <p>Izvēlieties <b>Fails ▸ Pāriet no Docker Desktop vai OrbStack…</b>. Gantry atrod Docker Desktop, OrbStack, Colima un Rancher Desktop, katru dzinēju pievieno kā resursdatoru, izvēlētos attēlus un sējumus nokopē uz apple/container resursdatoru un parāda jūsu Compose projektus. Avotā nekas nemainās, tāpēc veco rīku pārejas laikā varat paturēt. Skatiet <a href="../docker-desktop-to-apple-container/">Pāreja no Docker Desktop uz Apple container</a>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Vai Gantry atbalsta izstrādes konteinerus (devcontainer.json)?</summary>
+              <p>Jā. Izvēlieties <b>Fails ▸ Atvērt izstrādes konteineru…</b> vai nometiet projekta mapi uz loga. Gantry nolasa <code>devcontainer.json</code>, lejupielādē vai būvē attēlu, piemontē mapi, publicē portus un izpilda dzīves cikla komandas uz apple/container vai lokālā Docker. Iestatījumus, ko tas neizmanto, piemēram, <code>features</code>, tas parāda. Skatiet <a href="../dev-containers-apple-container/">Izstrādes konteineri ar apple/container</a>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Ko sūta Jautāt Gantry, un vai tas var mainīt manus konteinerus?</summary>
+              <p>Jautāt Gantry izmanto tikai Apple Intelligence modeli ierīcē, tāpēc jūsu jautājums un resursdatora dati paliek jūsu Mac datorā. Atbildei tas lasa sarakstus, žurnālus un iestatījumus. Izmaiņa, piemēram, restartēšana vai noņemšana, pienāk kā plāns, kas izpildās tikai pēc klikšķa uz <b>Palaist</b>; noņemšana papildus prasa apstiprinājumu. Ja Apple Intelligence ir izslēgts, Gantry to pasaka un neko nedara.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Vai varu atvērt konteineru pārlūkā pēc nosaukuma?</summary>
+              <p>Jā. Ieslēdziet <b>Iestatījumi ▸ Domēni</b>. Katrs strādājošs konteiners ar HTTP portu atveras adresē <code>http://&lt;name&gt;.gantry.localhost</code>, bet Compose pakalpojums adresē <code>http://&lt;service&gt;-&lt;project&gt;.gantry.localhost</code>. Portu nosaka etiķete <code>gantry.http-port</code>. HTTPS ir pēc izvēles un izmanto lokālu sertifikātu, ko apstiprināt macOS dialogā.</p>
+            </details>
           </div>
         </div>
       </div>
@@ -668,6 +758,7 @@
         <a href="../docker-desktop-to-apple-container/">No Docker Desktop</a>
         <a href="../containers-on-external-drive/">Ārējais disks</a>
         <a href="../docker-run-to-container/">No docker run</a>
+        <a href="../dev-containers-apple-container/">Izstrādes konteineri</a>
         <a href="../../llms.txt">llms.txt</a>
         <a href="../#install">Instalēšana</a>
       </nav>

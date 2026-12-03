@@ -69,7 +69,18 @@
         "Oznake tuje arhitekture na slikah in vsebnikih",
         "Deljenje vrat vsebnika prek Cloudflare Tunnel",
         "Strežnik MCP in App Intents (Bližnjice, Siri) za agente AI",
-        "Uporabniški vmesnik v 28 jezikih"
+        "Uporabniški vmesnik v 28 jezikih",
+        "Varnostne kopije nosilcev po urniku, s številom kopij, ki ostanejo",
+        "Kloniranje, izvoz, uvoz in kopiranje nosilcev med gostitelji",
+        "Selitev iz Docker Desktop, OrbStack, Colima ali Rancher Desktop: gostitelji, slike, nosilci in projekti Compose",
+        "Razveljavitev odstranitve vsebnika, slike, nosilca ali omrežja",
+        "Vsebniki na name.gantry.localhost prek lokalnega proxyja, z izbirnim HTTPS",
+        "Razvojni vsebniki iz devcontainer.json na apple/container ali Dockerju",
+        "Vprašaj Gantry: zahteve v navadnem jeziku z modelom v napravi; načrti se zaženejo šele po kliku na Zaženi",
+        "Modeli Docker Model Runner, preizkusne kontrolne točke in števci omrežnih paketov",
+        "Sprememba CPE, pomnilnika in pravila ponovnega zagona vsebnika",
+        "Posodobitve slik, spremembe datotek vsebnika in iskanje slik",
+        "Diagnostično poročilo za prijavo napak"
       ],
       "howto_name": "Kako namestiti Gantry v macOS",
       "howto_desc": "Namestite Gantry s Homebrew in ga povežite z Dockerjem ali Apple container.",
@@ -138,7 +149,7 @@
         },
         {
           "q": "Ali je Gantry alternativa za Docker Desktop, OrbStack ali Podman Desktop?",
-          "a": "Kot GUI da. Gantry je brezplačna izvorna aplikacija za macOS za upravljanje vsebnikov, slik, nosilcev, omrežij, dnevnikov in statistike. Je odjemalec, ne pogon: uporablja demon Docker, ki ga že imate (Docker Desktop, OrbStack, Colima), ali Applovo orodje <a href=\"#apple\">container</a>, in doda pogled na več gostiteljev, gostitelje SSH in strežnik MCP. Glejte <a href=\"compare/\">primerjavo</a>."
+          "a": "Kot GUI da. Gantry je brezplačna izvorna aplikacija za macOS za upravljanje vsebnikov, slik, nosilcev, omrežij, dnevnikov in statistike. Je odjemalec, ne pogon: uporablja demon Docker, ki ga že imate (Docker Desktop, OrbStack, Colima), ali Applovo orodje <a href=\"#apple\">container</a>, in doda pogled na več gostiteljev, gostitelje SSH in strežnik MCP. Glejte <a href=\"compare/\">primerjavo</a>. Za prehod <b>Datoteka ▸ Preselitev iz Docker Desktop ali OrbStack…</b> doda stari pogon kot gostitelja in kopira njegove slike in nosilce."
         },
         {
           "q": "Ali je Gantry brezplačen?",
@@ -179,6 +190,22 @@
         {
           "q": "Ali lahko agenti AI upravljajo Gantry?",
           "a": "Da. Gantry vključuje <a href=\"#agents\">strežnik MCP</a> in macOS App Intents, zato imajo Claude, Bližnjice, Siri in skripte na vsakem gostitelju, tudi na gostiteljih SSH, enak doseg kot GUI: vsebniki, slike, nosilci, omrežja, Compose, stroji apple/container, gruče Kubernetes, sistemska orodja <code>apple_*</code> (storitve, graditelj, registri, lastnosti, dnevniki, jedro) in deljenje vrat. V macOS 26 in novejših <b>Razloži napako…</b> vpraša tudi Apple Intelligence, zakaj vsebnik ni uspel. Strežnik MCP dodate z <code>claude mcp add gantry -- /Applications/Gantry.app/Contents/Resources/gantry-mcp</code>."
+        },
+        {
+          "q": "Kako preidem iz Docker Desktop ali OrbStack na Gantry?",
+          "a": "Izberite <b>Datoteka ▸ Preselitev iz Docker Desktop ali OrbStack…</b>. Gantry najde Docker Desktop, OrbStack, Colima in Rancher Desktop, vsak pogon doda kot gostitelja, izbrane slike in nosilce kopira na gostitelja apple/container in prikaže vaše projekte Compose. V viru se nič ne spremeni, zato lahko staro orodje med prehodom obdržite. Glejte <a href=\"docker-desktop-to-apple-container/\">Prehod iz Docker Desktop na Apple container</a>."
+        },
+        {
+          "q": "Ali Gantry podpira razvojne vsebnike (devcontainer.json)?",
+          "a": "Da. Izberite <b>Datoteka ▸ Odpri razvojni vsebnik…</b> ali spustite mapo projekta na okno. Gantry prebere <code>devcontainer.json</code>, prenese ali zgradi sliko, priklopi mapo, objavi vrata in zažene ukaze življenjskega cikla na apple/container ali lokalnem Dockerju. Nastavitve, ki jih ne uporablja, na primer <code>features</code>, prikaže. Glejte <a href=\"dev-containers-apple-container/\">Razvojni vsebniki z apple/container</a>."
+        },
+        {
+          "q": "Kaj pošlje Vprašaj Gantry in ali lahko spremeni moje vsebnike?",
+          "a": "Vprašaj Gantry uporablja samo model Apple Intelligence v napravi, zato vprašanje in podatki gostitelja ostanejo na Macu. Za odgovor bere sezname, dnevnike in nastavitve. Sprememba, na primer ponovni zagon ali odstranitev, pride kot načrt, ki se zažene šele po kliku na <b>Zaženi</b>; odstranitev dodatno zahteva potrditev. Če je Apple Intelligence izklopljen, Gantry to pove in ne naredi ničesar."
+        },
+        {
+          "q": "Ali lahko vsebnik odprem po imenu v brskalniku?",
+          "a": "Da. Vklopite <b>Nastavitve ▸ Domene</b>. Vsak tekoči vsebnik z vrati HTTP se odpre na <code>http://&lt;name&gt;.gantry.localhost</code>, storitev Compose pa na <code>http://&lt;service&gt;-&lt;project&gt;.gantry.localhost</code>. Vrata določa oznaka <code>gantry.http-port</code>. HTTPS je izbiren in uporablja lokalno potrdilo, ki ga odobrite v pogovornem oknu macOS."
         }
       ]
     },
@@ -377,6 +404,104 @@
       "s3_text": "Lokalni Docker se prikaže sam. Za Apple container dodajte gostitelja vrste <em>Apple Container</em>; Gantry ponudi namestitev CLI <code>container</code>. Agenti: <code>claude mcp add gantry</code>."
     },
     "footer_meta": "Licenca MIT · Zgrajeno s SwiftUI · © 2026",
+    "r031": {
+      "h2": "Zapustite Docker Desktop in zaščitite svoje nosilce",
+      "p": "Gantry 0.30.0 in 0.31.0 prinašata varnostne kopije nosilcev po urniku, kopiranje nosilcev med gostitelji, pomočnika za prehod iz Docker Desktop ali OrbStack, razveljavitev po odstranitvi, lokalna imena, kot je <code>web.gantry.localhost</code>, razvojne vsebnike in Vprašaj Gantry z modelom v napravi. Spremenite lahko tudi CPE in pomnilnik vsebnika, vidite novejše slike, vidite spremembe datotek vsebnika in iščete po registrih.",
+      "backups": {
+        "h3": "Varnostne kopije nosilcev po urniku",
+        "p": "Pri nosilcu izberite <b>Varnostno kopiraj po urniku…</b>. Izberite mapo (tudi na zunanjem disku), dnevno ali tedensko, uro in število kopij, ki ostanejo. Dokler Gantry teče, ob tej uri zapiše arhiv tar, izbriše najstarejše kopije in zamujeno kopijo naredi ob naslednjem zagonu. Deluje na apple/container in gostiteljih Docker, lokalno in prek SSH."
+      },
+      "volumes": {
+        "h3": "Kloniranje, izvoz, uvoz in kopiranje nosilcev",
+        "p": "<b>Kloniraj…</b> naredi kopijo na istem gostitelju. <b>Izvozi kot .tar.gz…</b> in <b>Uvozi iz arhiva…</b> zapisujeta in bereta arhive. <b>Kopiraj na drugega gostitelja…</b> pretoči nosilec z enega gostitelja na drugega, na primer iz Dockerja prek SSH na apple/container, brez datoteke na Macu. Vsaka kopija kaže napredek v Dejavnosti in v menijski vrstici, s Prekliči. Neuspela kopija odstrani nedokončan nosilec."
+      },
+      "migrate": {
+        "h3": "Selitev iz Docker Desktop ali OrbStack",
+        "p": "<b>Datoteka ▸ Preselitev iz Docker Desktop ali OrbStack…</b> najde Docker Desktop, OrbStack, Colima in Rancher Desktop po njihovih aplikacijah, vtičnicah in kontekstih Docker, tudi ko ne tečejo. Pomočnik vsak pogon doda kot gostitelja, izbrane slike in nosilce kopira na gostitelja apple/container in prikaže projekte Compose. V viru ničesar ne ustavi in ne odstrani."
+      },
+      "undo": {
+        "h3": "Razveljavitev odstranitve",
+        "p": "Ko odstranite ustavljen vsebnik, neuporabljeno sliko, nosilec ali omrežje, Gantry počaka 6 sekund in prikaže <b>Razveljavi</b>. Kliknite ali pritisnite <span class=\"kbd\">⌘Z</span>, da element ostane. Odstranitev, pri kateri se lahko izgubijo podatki, na primer tekočega vsebnika ali priklopljenega nosilca, še vedno najprej vpraša. Izklopite jo z možnostjo <b>Dovoli razveljavitev po odstranitvi</b> v Nastavitvah."
+      },
+      "diag": {
+        "h3": "Diagnostično poročilo",
+        "p": "<b>Pomoč ▸ Ustvari diagnostično poročilo…</b> zbere različice aplikacije in gostiteljev, preverjanja povezave in nedavni dnevnik v datoteko zip. Pred shranjevanjem preglejte vsako datoteko. Imena gostiteljev niso vključena, razen če jih dodate, naslove IP pa lahko zakrijete. <b>Prijavi težavo…</b> odpre issue na GitHubu s povzetkom."
+      },
+      "domains": {
+        "h3": "Vsebniki na name.gantry.localhost",
+        "p": "Vklopite <b>Nastavitve ▸ Domene</b> in vsak tekoči vsebnik z vrati HTTP se odpre na <code>http://web.gantry.localhost</code>, storitev Compose na <code>http://web-shop.gantry.localhost</code>. Proxy v Gantryju posreduje zahteve, tudi WebSockets. Izbirni HTTPS uporablja lokalno potrdilo, ki mu zaupate v pogovornem oknu macOS. Deluje za apple/container, lokalni Docker in posredovanja vrat SSH."
+      },
+      "devc": {
+        "h3": "Razvojni vsebniki",
+        "p": "<b>Datoteka ▸ Odpri razvojni vsebnik…</b> (<span class=\"kbd\">⇧⌘O</span>) ali spuščena mapa prebere <code>devcontainer.json</code>. Gantry prenese ali zgradi sliko, priklopi mapo na <code>/workspaces/&lt;name&gt;</code>, objavi vrata in zažene ukaze življenjskega cikla na apple/container ali lokalnem Dockerju. Nato odprite terminal, ali VS Code pri Dockerju. Glejte <a href=\"dev-containers-apple-container/\">Razvojni vsebniki z apple/container</a>."
+      },
+      "netstats": {
+        "h3": "Omrežni paketi in izgube",
+        "p": "Zavihek Statistika kaže hitrost paketov, zavržene pakete in napake v vsaki smeri, Poraba virov pa lahko razvršča po paketih in izgubah. Gantry jih pokaže, ko jih gostitelj sporoča: Docker jih, apple/container 1.7.1 sporoča le bajte."
+      },
+      "ask": {
+        "h3": "Vprašaj Gantry",
+        "p": "V paleto <span class=\"kbd\">⌘K</span> vpišite zahtevo, na primer »znova zaženi web in api« ali »zakaj se db znova zaganja«. Apple Intelligence na Macu prebere podatke gostitelja in odgovori z uporabljenimi viri. Sprememba pride kot načrt, ki se zažene šele po kliku na <b>Zaženi</b>, odstranitev pa zahteva potrditev. Nič ne gre na strežnik."
+      },
+      "models": {
+        "h3": "Modeli Docker Model Runner",
+        "p": "Na gostitelju Docker z Docker Model Runner razdelek <b>Modeli</b> prikaže lokalne modele AI. Prenesite model z napredkom, oglejte si velikost, obliko in končno točko, pošljite preizkusni poziv in ga odstranite."
+      },
+      "checkpoints": {
+        "h3": "Kontrolne točke (preizkusno)",
+        "p": "Na gostitelju Docker s preizkusnimi funkcijami in CRIU zavihek <b>Kontrolne točke</b> vsebnika ustvarja, obnavlja in briše kontrolne točke, kot <code>docker checkpoint</code>. Drugi gostitelji zavihka ne prikažejo."
+      },
+      "glass": {
+        "h3": "Liquid Glass v macOS 27",
+        "p": "Gantry je zgrajen s SDK za macOS 27. Plavajoče plošče in vrstice uporabljajo Liquid Glass, orodne vrstice ohranijo glavne gumbe v ozkem oknu, aplikacija pa upošteva Zmanjšaj prosojnost in Povečaj kontrast."
+      },
+      "limits": {
+        "h3": "Sprememba CPE in pomnilnika vsebnika",
+        "p": "<b>Uredi vire…</b> spremeni CPE, pomnilnik in pravilo ponovnega zagona vsebnika. Na Dockerju tekoči vsebnik dobi nove vrednosti. Na apple/container Gantry po vaši potrditvi vsebnik ustvari znova z novimi vrednostmi."
+      },
+      "updates": {
+        "h3": "Posodobitve slik",
+        "p": "Gantry preveri register in označi slike in vsebnike, za katerih oznako obstaja novejša slika."
+      },
+      "diff": {
+        "h3": "Spremembe datotek vsebnika",
+        "p": "Zavihek <b>Spremembe</b> prikaže datoteke, ki jih je vsebnik dodal, spremenil ali izbrisal, kot seznam ali drevo. <b>Shrani kot sliko…</b> ponuja repozitorij, oznako, sporočilo, avtorja in možnost premora."
+      },
+      "search": {
+        "h3": "Iskanje slik",
+        "p": "Iščite po Docker Hub in drugih registrih, oglejte si oznake slike in eno prenesite."
+      },
+      "shots": {
+        "migrate": {
+          "alt": "Pomočnik Gantry Preselitev iz Docker Desktop ali OrbStack, korak Gostitelji, z Docker Desktop in OrbStack, najdenima po aplikaciji, vtičnici in kontekstu Docker",
+          "caption": "<b>Preselitev iz Docker Desktop ali OrbStack.</b> Korak 1 doda pogone, ki jih je našel Gantry, kot gostitelje."
+        },
+        "devc-run": {
+          "alt": "List Gantry Odpri razvojni vsebnik po zagonu, z izpisom pip install in sporočilom Razvojni vsebnik teče",
+          "caption": "<b>Razvojni vsebnik.</b> Ukazi življenjskega cikla so tekli na apple/container. Odpri terminal odpre lupino v delovni mapi."
+        },
+        "ask": {
+          "alt": "Okno Vprašaj Gantry z zahtevo restart web and api, odgovorom, načrtom ponovnega zagona web, api z gumboma Zavrzi in Zaženi ter viri",
+          "caption": "<b>Vprašaj Gantry.</b> Model v napravi predlaga načrt. Nič se ne zažene pred klikom na Zaženi."
+        },
+        "domains": {
+          "alt": "Podrobnosti vsebnika web v Gantryju s povezavo Lokalna domena http://web.gantry.localhost",
+          "caption": "<b>Lokalna domena.</b> Vsebnik web se odpre na http://web.gantry.localhost."
+        },
+        "undo": {
+          "alt": "Seznam vsebnikov v Gantryju s sporočilom Removed worker in gumbom Razveljavi",
+          "caption": "<b>Razveljavi.</b> Odstranitev se zgodi po 6 sekundah. Do takrat Razveljavi ali ⌘Z vsebnik ohrani."
+        },
+        "volume-menu": {
+          "alt": "Meni nosilca v Gantryju s Kloniraj, Izvozi kot .tar.gz, Kopiraj na drugega gostitelja in Varnostno kopiraj po urniku",
+          "caption": "<b>Meni nosilca.</b> Kloniranje, izvoz, uvoz, kopiranje na drugega gostitelja in varnostno kopiranje po urniku."
+        },
+        "backup-sheet": {
+          "alt": "List Gantry za varnostno kopijo db-data po urniku z mapo, dnevnim ponavljanjem, uro 03:00 in 7 kopijami",
+          "caption": "<b>Urnik kopij.</b> Mapa, dnevno ali tedensko, ura in število kopij, ki ostanejo."
+        }
+      }
+    },
     "latest": {
       "h2": "Vsa flota v eni tabeli in varnejše slike",
       "p": "Gantry 0.28.0 in 0.29.0 dodata eno tabelo dejavnosti za vse gostitelje, zgodovino gradenj, preglede slik s Trivy ali Grype, skrivnosti iz obeska za ključe za okolje vsebnikov in izvoz v Compose. Dnevnike lahko izvozite s svojim filtrom, funkciji „Razloži napako“ daste posnetek zaslona ter v menijski vrstici spremljate vlečenja, gradnje in zagone Compose.",
@@ -465,6 +590,8 @@
       "containers_p": "Ustvarjajte, zaganjajte, odpirajte in spreminjajte vsebnike na vsakem gostitelju.",
       "images_h2": "Slike in gradnje",
       "images_p": "Vlecite, gradite, preglejte in odstranjujte slike.",
+      "volumes_h2": "Nosilci",
+      "volumes_p": "Varnostno kopiranje, kloniranje in kopiranje podatkov nosilcev, tudi na drugega gostitelja.",
       "compose_h2": "Compose",
       "compose_p": "Zaženite <code>docker-compose.yml</code> v Dockerju ali v apple/container. Ustvarite ga iz zagnanih vsebnikov.",
       "kube_h2": "Kubernetes",
@@ -1182,7 +1309,7 @@
       ],
       [
         "AI in MCP",
-        "Vključen strežnik MCP (<code>gantry-mcp</code>) in Razloži napako z Apple Intelligence",
+        "Vgrajeni strežnik MCP (<code>gantry-mcp</code>), Razloži napako in Vprašaj Gantry z Apple Intelligence v napravi",
         "MCP Toolkit (prehod MCP) in pomočnik Gordon (zahteva prijavo)",
         "Uradnega strežnika MCP nismo našli",
         "Razširitev AI Lab, z MCP v njenem preizkusnem okolju",
@@ -1190,7 +1317,7 @@
       ],
       [
         "Najnovejša različica (preverjeno 2026-11-07)",
-        "0.29.0 (2026-11-15)",
+        "0.31.0 (2026-12-03)",
         "4.98.0 (2026-11-03)",
         "2.2.5 (2026-10-23)",
         "1.30.5 (2026-10-13)",
@@ -1200,7 +1327,7 @@
     "faq": [
       {
         "q": "Ali je Gantry alternativa za Docker Desktop?",
-        "a": "Kot GUI da. Gantry upravlja vsebnike, slike, nosilce, omrežja, dnevnike, statistiko in Compose. Ne vključuje pogona Docker: v Macu za to uporabite OrbStack, Colimo ali Docker Desktop ali pa Applovo orodje <code>container</code>, ki ga Gantry prav tako upravlja. Gantry ima licenco MIT in je brezplačen tudi za komercialno uporabo."
+        "a": "Kot GUI da. Gantry upravlja vsebnike, slike, nosilce, omrežja, dnevnike, statistiko in Compose. Ne vključuje pogona Docker: v Macu za to uporabite OrbStack, Colimo ali Docker Desktop ali pa Applovo orodje <code>container</code>, ki ga Gantry prav tako upravlja. Gantry ima licenco MIT in je brezplačen tudi za komercialno uporabo. Za prehod <b>Datoteka ▸ Preselitev iz Docker Desktop ali OrbStack…</b> doda stari pogon kot gostitelja in kopira njegove slike in nosilce na apple/container."
       },
       {
         "q": "Ali je Gantry alternativa za OrbStack?",
@@ -1231,7 +1358,7 @@
         "h": "Kdaj izbrati katero orodje",
         "choose1": {
           "h": "Izberite Gantry",
-          "p1": "Uporabljate Applovo orodje <code>container</code> in želite GUI za vse njegove dele, tudi za gruče Kubernetes, stroje in graditelja slik. Ali pa upravljate več gostiteljev Docker, lokalnih in oddaljenih prek SSH, ter želite zanje eno izvorno okno in obvestila o napakah. Ali pa želite strežnik MCP in Apple Intelligence, ki vam pomagata ugotoviti, zakaj vsebnik ni uspel. Prehajate z Docker Desktop? Preberite <a href=\"../docker-desktop-to-apple-container/\">Selitev z Docker Desktop na Apple container</a>."
+          "p1": "Uporabljate Applovo orodje <code>container</code> in želite GUI za vse njegove dele, tudi za gruče Kubernetes, stroje in graditelja slik. Ali pa upravljate več gostiteljev Docker, lokalnih in oddaljenih prek SSH, ter želite zanje eno izvorno okno in obvestila o napakah. Ali pa želite strežnik MCP in Apple Intelligence, ki vam pomagata ugotoviti, zakaj vsebnik ni uspel. Prehajate z Docker Desktop? Preberite <a href=\"../docker-desktop-to-apple-container/\">Selitev z Docker Desktop na Apple container</a>. Pomočnik <b>Datoteka ▸ Preselitev iz Docker Desktop ali OrbStack…</b> doda vaš stari pogon kot gostitelja in kopira slike in nosilce."
         },
         "choose2": {
           "h": "Izberite Docker Desktop",
@@ -1307,7 +1434,7 @@
       "desc": "Prehod z Docker Desktop na Applovo orodje container v Macu: kateri ukaz docker ustreza kateremu ukazu container, kako prenesti slike, nosilce in datoteke Compose ter kaj še manjka.",
       "h1": "Selitev z Docker Desktop na Apple container",
       "lead": "Applovo orodje <code>container</code> zaganja enake slike OCI kot Docker, zato se večina vašega dela prenese z nekaj spremembami ukazov. Ta vodnik preslika Docker na <code>container</code>, prenese slike in nosilce ter našteje vrzeli, za katere morate vedeti pred prehodom.",
-      "tldr": "<strong>Na kratko.</strong> Namestite podpisani paket <code>container</code>, pri run, build, logs, exec in images zamenjajte <code>docker</code> z <code>container</code>, poimenovane nosilce kopirajte z datoteko tar, svoj <code>docker-compose.yml</code> pa odprite v Gantryju, ker CLI nima ukaza <code>compose</code>. Med preizkušanjem lahko Docker Desktop ostane nameščen.",
+      "tldr": "<strong>Na kratko.</strong> Namestite podpisani paket <code>container</code>, pri run, build, logs, exec in images zamenjajte <code>docker</code> z <code>container</code>, poimenovane nosilce kopirajte z datoteko tar, svoj <code>docker-compose.yml</code> pa odprite v Gantryju, ker CLI nima ukaza <code>compose</code>. Med preizkušanjem lahko Docker Desktop ostane nameščen. Gantry 0.31 lahko gostitelje, slike in nosilce uredi namesto vas: <strong>Datoteka ▸ Preselitev iz Docker Desktop ali OrbStack…</strong>.",
       "sections": [
         {
           "id": "why",
@@ -1332,6 +1459,31 @@
             },
             {
               "p": "Večina zastavic za <code>run</code> je enakih: <code>-d</code>, <code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--name</code>, <code>--rm</code>, <code>-it</code>, <code>-w</code>, <code>--entrypoint</code>, <code>--cpus</code> in <code>-m</code>. Dolg ukaz pretvorite tako, da ga prilepite v Gantry: glejte <a href=\"../docker-run-to-container/\">Ustvarjanje vsebnika iz ukaza docker run</a>."
+            }
+          ]
+        },
+        {
+          "id": "assistant",
+          "h": "Naj selitev opravi Gantry",
+          "blocks": [
+            {
+              "p": "Gantry 0.31 ima pomočnika za selitev. Prebere stari pogon in kopira na apple/container. V viru ničesar ne ustavi, ne spremeni in ne odstrani."
+            },
+            {
+              "ol": [
+                "Izberite <strong>Datoteka ▸ Preselitev iz Docker Desktop ali OrbStack…</strong> ali kliknite pozdravno kartico na nadzorni plošči.",
+                "<strong>Gostitelji.</strong> Gantry prikaže Docker Desktop, OrbStack, Colima in Rancher Desktop s tem, kar je našel: aplikacijo, vtičnico in kontekstom Docker. Kliknite <strong>Dodaj gostitelje</strong>. Kontekst, ki je že gostitelj, je prikazan kot že dodan.",
+                "<strong>Slike in nosilci.</strong> Izberite gostitelja Docker kot vir in gostitelja apple/container kot cilj, nato označene slike in nosilce. Vsaka kopija teče v Dejavnosti s svojim napredkom. Slika, ki je že na cilju, ni izbrana.",
+                "<strong>Projekti Compose.</strong> Gantry prikaže projekte z njihovimi storitvami in mapami. Odprite vsak <code>docker-compose.yml</code> na gostitelju apple/container, glejte <a href=\"#compose\">Datoteke Compose</a>."
+              ]
+            },
+            {
+              "shot": "migrate",
+              "alt": "Pomočnik Gantry Preselitev iz Docker Desktop ali OrbStack, korak Gostitelji, z Docker Desktop in OrbStack, najdenima po aplikaciji, vtičnici in kontekstu Docker",
+              "caption": "<b>Preselitev iz Docker Desktop ali OrbStack.</b> Korak 1 doda pogone, ki jih je našel Gantry, kot gostitelje."
+            },
+            {
+              "note": "Za kopiranje mora stari pogon teči. Slika za <code>amd64</code> pokaže svojo arhitekturo, ker na Apple silicon teče v emulaciji. Spodnji ukazi naredijo iste korake ročno."
             }
           ]
         },
@@ -1394,7 +1546,7 @@
           "blocks": [
             {
               "ul": [
-                "<strong>Ni API-ja Docker Engine.</strong> Orodja, ki komunicirajo z <code>/var/run/docker.sock</code>, na primer Testcontainers, kompleti SDK za Docker ali Dev Containers, apple/container ne vidijo.",
+                "<strong>Ni API-ja Docker Engine.</strong> Orodja, ki govorijo z <code>/var/run/docker.sock</code>, na primer Testcontainers ali Docker SDK-ji, apple/container ne vidijo. Tudi razširitev VS Code Dev Containers ne, vendar Gantry zažene <code>devcontainer.json</code>: glejte <a href=\"../dev-containers-apple-container/\">Razvojni vsebniki z apple/container</a>.",
                 "<strong>Ni pravilnikov ponovnega zagona.</strong> <code>--restart</code> ni na voljo; vsebnik se sam ne zažene znova.",
                 "<strong>Ni Compose v CLI.</strong> Datoteke Compose zažene Gantry: glejte <a href=\"#compose\">Datoteke Compose</a>.",
                 "<strong>Ni razširitev Docker Desktop.</strong>",
@@ -1434,6 +1586,10 @@
         {
           "q": "Ali je Apple container brezplačen za komercialno uporabo?",
           "a": "Da. apple/container je odprtokoden pod licenco Apache 2.0, Gantry pa pod licenco MIT. Oba sta brezplačna za podjetja vseh velikosti."
+        },
+        {
+          "q": "Ali lahko Gantry kopira moje slike in nosilce iz Docker Desktop v Apple container?",
+          "a": "Da. <strong>Datoteka ▸ Preselitev iz Docker Desktop ali OrbStack…</strong> kopira označene slike in izbrane nosilce iz pogona Docker na gostitelja apple/container, po eno operacijo za vsak element, z napredkom v Dejavnosti. Vir ostane nespremenjen."
         }
       ],
       "tables": {
@@ -2066,6 +2222,192 @@
           "a": "Ne. Trivy in Grype delujeta brez računa, na slikah Docker in na slikah Apple container."
         }
       ]
+    },
+    "dev-containers-apple-container": {
+      "title": "Razvojni vsebniki z Apple container na Macu: devcontainer.json brez Dockerja",
+      "crumb": "Razvojni vsebniki",
+      "desc": "Zaženite razvojni vsebnik iz devcontainer.json z Applovim orodjem container: odprite mapo v Gantryju ali naredite iste korake v CLI container. Kaj deluje, kaj se preskoči in zakaj se VS Code ne poveže.",
+      "h1": "Razvojni vsebniki z apple/container na Macu",
+      "lead": "Razvojni vsebnik hrani orodja projekta v vsebniku, kodo pa na vašem Macu. VS Code in CLI devcontainers potrebujeta API Docker Engine, ki ga apple/container nima. Gantry prebere <code>devcontainer.json</code> in vsebnik sam zažene z apple/container.",
+      "tldr": "<strong>Na kratko.</strong> V projekt dodajte <code>.devcontainer/devcontainer.json</code>, v Gantryju 0.31 ali novejšem izberite <strong>Datoteka ▸ Odpri razvojni vsebnik…</strong>, izberite gostitelja apple/container in kliknite <strong>Zaženi</strong>. Gantry prenese sliko, priklopi mapo na <code>/workspaces/&lt;folder&gt;</code>, objavi vrata in zažene ukaze življenjskega cikla. Nato kliknite <strong>Odpri terminal</strong>.",
+      "sections": [
+        {
+          "id": "why",
+          "h": "Zakaj običajna orodja ne delujejo",
+          "blocks": [
+            {
+              "p": "Razširitev VS Code Dev Containers in CLI <code>devcontainer</code> pošiljata zahteve API-ju Docker Engine (<code>/var/run/docker.sock</code>). apple/container ima lasten CLI in nima API-ja Docker, zato ga ta orodja ne vidijo. Slika, priklopi in ukazi razvojnega vsebnika so običajne nastavitve vsebnika, zato isto delo opravi <code>container run</code>. Gantry datoteko prevede namesto vas."
+            }
+          ]
+        },
+        {
+          "id": "file",
+          "h": "Pisanje devcontainer.json",
+          "blocks": [
+            {
+              "p": "Ta primer je majhen projekt Flask. Ustvarite mapo, odvisnosti in konfiguracijo:"
+            },
+            {
+              "code": "file"
+            },
+            {
+              "p": "Nato dodajte aplikacijo:"
+            },
+            {
+              "code": "app"
+            },
+            {
+              "p": "Komentarji in končne vejice so dovoljeni (JSONC). Gantry išče <code>.devcontainer/devcontainer.json</code>, nato <code>.devcontainer.json</code>, nato <code>.devcontainer/&lt;name&gt;/devcontainer.json</code>."
+            }
+          ]
+        },
+        {
+          "id": "open",
+          "h": "Odpiranje mape v Gantryju",
+          "blocks": [
+            {
+              "ol": [
+                "Izberite <strong>Datoteka ▸ Odpri razvojni vsebnik…</strong> (<code>⇧⌘O</code>) in mapo <code>api</code>, ali mapo spustite na okno Gantryja.",
+                "Preglejte list: sliko, ime vsebnika <code>api-devcontainer</code>, delovno mapo <code>/workspaces/api</code>, vrata 8000, priklop mape in ukaze. Nastavitve, ki jih Gantry ne uporablja, so navedene tukaj, pred zagonom.",
+                "Izberite gostitelja: gostitelja apple/container ali lokalnega gostitelja Docker. Gostiteljev Docker prek SSH ni na seznamu, ker je mapa na vašem Macu.",
+                "Kliknite <strong>Zaženi</strong>."
+              ]
+            },
+            {
+              "shot": "devc-plan",
+              "alt": "List Gantry Odpri razvojni vsebnik za mapo api z gostiteljem Apple Container, sliko python:3.12-alpine, delovno mapo /workspaces/api, vrati 8000 in ukazi",
+              "caption": "List pred zagonom pokaže, kaj bo Gantry ustvaril."
+            }
+          ]
+        },
+        {
+          "id": "run",
+          "h": "Delo v vsebniku",
+          "blocks": [
+            {
+              "p": "Gantry prenese sliko, ustvari vsebnik s priklopljeno mapo, objavi vrata 8000 in zažene <code>postCreateCommand</code> in <code>postStartCommand</code> v delovni mapi. Izpis se pokaže na listu in v Dejavnosti. Če ukaz ne uspe, operacija ne uspe z njegovo izhodno kodo, vsebnik pa ostane, da ga lahko pregledate."
+            },
+            {
+              "shot": "devc-run",
+              "alt": "List Gantry Odpri razvojni vsebnik po zagonu, z izpisom pip install in sporočilom Razvojni vsebnik teče",
+              "caption": "pip install je tekel v vsebniku. Paketi Python so v vsebniku, ne na vašem Macu."
+            },
+            {
+              "p": "Kliknite <strong>Odpri terminal</strong>. Vsebnik se odpre na svojem zavihku Terminal v <code>/workspaces/api</code>. Zaženite aplikacijo, nato na Macu odprite <code>http://localhost:8000</code>:"
+            },
+            {
+              "code": "flask"
+            },
+            {
+              "p": "Datoteke urejajte na Macu v kateremkoli urejevalniku. Vsebnik vsako spremembo vidi takoj, ker je mapa projekta priklopljena, ne kopirana."
+            },
+            {
+              "note": "Na gostitelju Docker <strong>Odpri v VS Code</strong> poveže VS Code z vsebnikom. VS Code se ne more povezati z vsebniki apple/container, zato tam uporabljajte terminal in urejajte na Macu."
+            }
+          ]
+        },
+        {
+          "id": "again",
+          "h": "Ponovni zagon",
+          "blocks": [
+            {
+              "p": "Gantry vsebniku doda oznake z mapo in konfiguracijsko datoteko (<code>devcontainer.local_folder</code> in <code>devcontainer.config_file</code>). Ko isto mapo odprete znova, Gantry zažene obstoječi vsebnik in izvede le <code>postStartCommand</code>. Vsebnika ne ustvari znova. Za čist vsebnik ga najprej odstranite."
+            }
+          ]
+        },
+        {
+          "id": "settings",
+          "h": "Kaj Gantry uporablja in kaj preskoči",
+          "blocks": [
+            {
+              "table": "settings"
+            }
+          ]
+        },
+        {
+          "id": "cli",
+          "h": "Isti koraki v CLI container",
+          "blocks": [
+            {
+              "p": "Brez Gantryja naredite iste korake ročno. Ti ukazi so tekli na apple/container 1.7.1:"
+            },
+            {
+              "code": "cli"
+            },
+            {
+              "p": "<code>sleep infinity</code> ohranja vsebnik v teku, kot <code>overrideCommand</code>. Ponovni zagon vsebnika ukazov življenjskega cikla ne izvede znova: zaženite jih s <code>container exec</code>. Vsebnik odstranite z <code>container delete --force api-dev</code>; datoteke projekta ostanejo na Macu."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ali razširitev VS Code Dev Containers deluje z Apple container?",
+          "a": "Ne. Razširitev in CLI <code>devcontainer</code> potrebujeta API Docker Engine, apple/container pa ga nima. Gantry prebere <code>devcontainer.json</code> in vsebnik zažene na apple/container. Delate v njegovem terminalu in datoteke urejate na Macu. Na gostitelju Docker lahko Gantry odpre VS Code, povezan z vsebnikom."
+        },
+        {
+          "q": "Ali Gantry namesti features razvojnih vsebnikov?",
+          "a": "Ne. Gantry prikaže <code>features</code> iz datoteke in pove, da jih ne namesti. Orodja dodajte v sliko ali v Dockerfile (<code>build.dockerfile</code>), ali jih namestite v <code>postCreateCommand</code>."
+        },
+        {
+          "q": "Ali lahko razvojni vsebnik uporabim z docker-compose?",
+          "a": "Ne. Če ima datoteka <code>dockerComposeFile</code>, Gantry pove, da razvojni vsebniki s Compose niso podprti, in ničesar ne zažene. Samo datoteko Compose lahko odprete v Gantryju."
+        },
+        {
+          "q": "Kje so moje datoteke in kaj se zgodi, če odstranim vsebnik?",
+          "a": "Datoteke ostanejo na Macu. Gantry priklopi mapo projekta na <code>/workspaces/&lt;folder name&gt;</code> ali tja, kamor določata <code>workspaceMount</code> in <code>workspaceFolder</code>. Odstranitev vsebnika izbriše le tisto, kar ste namestili v vsebnik."
+        }
+      ],
+      "tables": {
+        "settings": {
+          "head": [
+            "Nastavitev",
+            "V Gantryju"
+          ],
+          "rows": [
+            [
+              "<code>image</code>, <code>build</code> (<code>dockerfile</code>, <code>context</code>, <code>args</code>, <code>target</code>)",
+              "Prenese sliko ali zgradi Dockerfile kot Zgradi sliko"
+            ],
+            [
+              "<code>forwardPorts</code>, <code>appPort</code>",
+              "Objavi vsaka vrata na ista vrata Maca. Vnos <code>\"service:port\"</code> je prikazan kot neuporabljen"
+            ],
+            [
+              "<code>containerEnv</code>, <code>remoteEnv</code>, <code>containerUser</code>",
+              "Uporabljeno. <code>${localEnv:NAME}</code> in spremenljivke delovne mape se zamenjajo"
+            ],
+            [
+              "<code>mounts</code>, <code>workspaceMount</code>, <code>workspaceFolder</code>",
+              "Uporabljeno. Brez njih se mapa priklopi na <code>/workspaces/&lt;folder&gt;</code>"
+            ],
+            [
+              "<code>runArgs</code>",
+              "Možnosti obrazca Nov vsebnik (<code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--cpus</code>, <code>--memory</code> in druge); druge možnosti so prikazane kot neuporabljene"
+            ],
+            [
+              "<code>onCreateCommand</code>, <code>updateContentCommand</code>, <code>postCreateCommand</code>, <code>postStartCommand</code>",
+              "Tečejo v tem vrstnem redu v delovni mapi, z izpisom v Dejavnosti"
+            ],
+            [
+              "<code>overrideCommand</code>",
+              "Če ni <code>false</code>, vsebnik izvaja ukaz, ki ga ohranja v teku"
+            ],
+            [
+              "<code>features</code>",
+              "Prikazane, ne namestijo se"
+            ],
+            [
+              "<code>dockerComposeFile</code>",
+              "Ni podprto: Gantry ne zažene"
+            ],
+            [
+              "<code>initializeCommand</code>, <code>postAttachCommand</code>, <code>customizations</code>, <code>hostRequirements</code>",
+              "Prikazani kot neuporabljeni. Gantry na vašem Macu ne izvaja ukazov"
+            ]
+          ]
+        }
+      }
     }
   }
 }

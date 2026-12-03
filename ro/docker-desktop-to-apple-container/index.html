@@ -47,7 +47,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Panoul de flotă Gantry cu gazde Docker și apple/container">
-  <meta property="article:modified_time" content="2026-11-23">
+  <meta property="article:modified_time" content="2026-12-03">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Treceți de la Docker Desktop la Apple container: comenzi, Compose, volume și lipsuri">
   <meta name="twitter:description" content="Treceți pe Mac de la Docker Desktop la instrumentul container de la Apple: echivalentele comenzilor docker, mutarea imaginilor, volumelor și fișierelor Compose și ce lipsește încă.">
@@ -68,7 +68,7 @@
       "description": "Treceți pe Mac de la Docker Desktop la instrumentul container de la Apple: echivalentele comenzilor docker, mutarea imaginilor, volumelor și fișierelor Compose și ce lipsește încă.",
       "url": "https://getgantry.github.io/ro/docker-desktop-to-apple-container/",
       "inLanguage": "ro",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-03",
       "image": "https://getgantry.github.io/assets/dashboard.png",
       "author": {
         "@type": "Organization",
@@ -157,6 +157,14 @@
             "@type": "Answer",
             "text": "Da. apple/container este open source, sub licența Apache 2.0, iar Gantry are licența MIT. Ambele sunt gratuite pentru companii de orice dimensiune."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Poate Gantry să-mi copieze imaginile și volumele din Docker Desktop în Apple container?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Da. Fișier ▸ Mută de pe Docker Desktop sau OrbStack… copiază imaginile cu tag și volumele alese din motorul Docker pe o gazdă apple/container, câte o operație pentru fiecare, cu progresul în Activitate. Sursa rămâne neschimbată."
+          }
         }
       ]
     },
@@ -182,41 +190,48 @@
         {
           "@type": "HowToStep",
           "position": 3,
+          "name": "Lăsați Gantry să facă mutarea",
+          "text": "Gantry 0.31 are un asistent pentru mutare. Citește vechiul motor și copiază pe apple/container. La sursă nu oprește, nu modifică și nu elimină nimic.",
+          "url": "https://getgantry.github.io/ro/docker-desktop-to-apple-container/#assistant"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
           "name": "Aduceți imaginile",
           "text": "Imagini dintr-un registru: descărcați-le din nou cu container image pull. Imagini locale care există doar în Docker: salvați-le într-o arhivă și încărcați-o. container image load citește arhive OCI, iar versiunile recente de Docker scriu un layout OCI cu docker save. Dacă încărcarea eșuează, trimiteți imaginea într-un registru și descărcați-o de acolo.",
           "url": "https://getgantry.github.io/ro/docker-desktop-to-apple-container/#images"
         },
         {
           "@type": "HowToStep",
-          "position": 4,
+          "position": 5,
           "name": "Mutați volumele cu nume",
           "text": "Docker păstrează datele volumelor în VM-ul său. Copiați fiecare volum într-un fișier tar cu un container de scurtă durată, apoi despachetați-l într-un volum apple/container nou:",
           "url": "https://getgantry.github.io/ro/docker-desktop-to-apple-container/#volumes"
         },
         {
           "@type": "HowToStep",
-          "position": 5,
+          "position": 6,
           "name": "Fișiere Compose",
           "text": "CLI-ul container nu are comanda compose. Deschideți în schimb docker-compose.yml în Gantry (din Finder, cu Fișier ▸ Deschide un fișier Compose… sau prin tragere și plasare). Gantry construiește serviciile build:, creează rețeaua proiectului și volumele cu nume și pornește serviciile în ordinea depends_on. Serviciile se găsesc între ele după numele serviciului, prin aliasuri DNS de rețea.",
           "url": "https://getgantry.github.io/ro/docker-desktop-to-apple-container/#compose"
         },
         {
           "@type": "HowToStep",
-          "position": 6,
+          "position": 7,
           "name": "Rețele și porturi",
           "text": "-p 8080:80 publică un port pe localhost, ca în Docker. Fiecare container are și propria adresă IP. Creați un domeniu DNS local cu sudo container system dns create test și rulați containerele cu --dns-domain test: primesc nume precum web.test. container network create creează rețele de utilizator; containerele din aceeași rețea se pot accesa între ele. Nu există modurile --network host, none sau container:.",
           "url": "https://getgantry.github.io/ro/docker-desktop-to-apple-container/#networks"
         },
         {
           "@type": "HowToStep",
-          "position": 7,
+          "position": 8,
           "name": "Ce lipsește",
-          "text": "Nu există Docker Engine API. Instrumentele care comunică cu /var/run/docker.sock, precum Testcontainers, SDK-urile Docker sau Dev Containers, nu văd apple/container. Nu există politici de repornire. --restart nu este disponibil; un container nu repornește singur. CLI-ul nu are Compose. Gantry rulează fișierele Compose: vedeți Fișiere Compose. Nu există extensii Docker Desktop. Doar CPU-uri întregi: --cpus 0.5 nu funcționează. Kubernetes funcționează altfel: folosiți container cluster, vedeți Rulați Kubernetes pe Mac.",
+          "text": "Fără API Docker Engine. Instrumentele care vorbesc cu /var/run/docker.sock, de exemplu Testcontainers sau SDK-urile Docker, nu văd apple/container. Nici extensia VS Code Dev Containers, dar Gantry rulează devcontainer.json: vedeți Containere de dezvoltare cu apple/container. Nu există politici de repornire. --restart nu este disponibil; un container nu repornește singur. CLI-ul nu are Compose. Gantry rulează fișierele Compose: vedeți Fișiere Compose. Nu există extensii Docker Desktop. Doar CPU-uri întregi: --cpus 0.5 nu funcționează. Kubernetes funcționează altfel: folosiți container cluster, vedeți Rulați Kubernetes pe Mac.",
           "url": "https://getgantry.github.io/ro/docker-desktop-to-apple-container/#missing"
         },
         {
           "@type": "HowToStep",
-          "position": 8,
+          "position": 9,
           "name": "Păstrați-le pe amândouă în timpul trecerii",
           "text": "Gantry gestionează apple/container și orice motor Docker (Docker Desktop, OrbStack, Colima sau Docker prin SSH) într-o singură bară laterală. Mutați câte un proiect pe rând și păstrați Docker pentru instrumentele care au nevoie de API-ul său. Când nu mai aveți nevoie de el, puteți elimina Docker Desktop.",
           "url": "https://getgantry.github.io/ro/docker-desktop-to-apple-container/#both"
@@ -281,7 +296,7 @@
 <p class="page-lead">Instrumentul <code>container</code> de la Apple rulează aceleași imagini OCI ca Docker, așa că cea mai mare parte a muncii dvs. se mută cu câteva schimbări de comenzi. Acest ghid pune în corespondență Docker cu <code>container</code>, mută imaginile și volumele și listează lipsurile pe care trebuie să le cunoașteți înainte de trecere.</p>
 
 <div class="tldr">
-<p><strong>Pe scurt.</strong> Instalați pachetul semnat <code>container</code>, înlocuiți <code>docker</code> cu <code>container</code> pentru run, build, logs, exec și imagini, copiați volumele cu nume printr-un fișier tar și deschideți <code>docker-compose.yml</code> în Gantry, pentru că CLI-ul nu are <code>compose</code>. Puteți păstra Docker Desktop instalat cât timp încercați.</p>
+<p><strong>Pe scurt.</strong> Instalați pachetul semnat <code>container</code>, înlocuiți <code>docker</code> cu <code>container</code> pentru run, build, logs, exec și imagini, copiați volumele cu nume printr-un fișier tar și deschideți <code>docker-compose.yml</code> în Gantry, pentru că CLI-ul nu are <code>compose</code>. Puteți păstra Docker Desktop instalat cât timp încercați. Gantry 0.31 se poate ocupa de gazde, imagini și volume în locul dvs.: <strong>Fișier ▸ Mută de pe Docker Desktop sau OrbStack…</strong>.</p>
 </div>
 
 <h2 id="why">Ce se schimbă</h2>
@@ -316,6 +331,17 @@
 </tbody>
 </table></div>
 <p>Majoritatea flagurilor pentru <code>run</code> sunt aceleași: <code>-d</code>, <code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--name</code>, <code>--rm</code>, <code>-it</code>, <code>-w</code>, <code>--entrypoint</code>, <code>--cpus</code> și <code>-m</code>. Pentru a converti o comandă lungă, lipiți-o în Gantry: vedeți <a href="../docker-run-to-container/">Creați un container dintr-o comandă docker run</a>.</p>
+
+<h2 id="assistant">Lăsați Gantry să facă mutarea</h2>
+<p>Gantry 0.31 are un asistent pentru mutare. Citește vechiul motor și copiază pe apple/container. La sursă nu oprește, nu modifică și nu elimină nimic.</p>
+<ol>
+  <li>Alegeți <strong>Fișier ▸ Mută de pe Docker Desktop sau OrbStack…</strong> sau faceți clic pe cardul de bun venit din panou.</li>
+  <li><strong>Gazde.</strong> Gantry arată Docker Desktop, OrbStack, Colima și Rancher Desktop cu ce a găsit: aplicația, socketul și contextul Docker. Faceți clic pe <strong>Adaugă gazde</strong>. Un context care este deja gazdă apare ca deja adăugat.</li>
+  <li><strong>Imagini și volume.</strong> Alegeți gazda Docker ca sursă și gazda apple/container ca destinație, apoi imaginile cu tag și volumele. Fiecare copie rulează în Activitate cu progresul ei. O imagine care este deja la destinație nu este selectată.</li>
+  <li><strong>Proiecte Compose.</strong> Gantry listează proiectele cu serviciile și dosarele lor. Deschideți fiecare <code>docker-compose.yml</code> pe gazda apple/container, vedeți <a href="#compose">Fișiere Compose</a>.</li>
+</ol>
+<figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="Asistentul Gantry Mută de pe Docker Desktop sau OrbStack, pasul Gazde, cu Docker Desktop și OrbStack găsite după aplicație, socket și context Docker" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><b>Mută de pe Docker Desktop sau OrbStack.</b> Pasul 1 adaugă ca gazde motoarele găsite de Gantry.</figcaption></figure>
+<div class="callout callout-note"><span class="callout-tag">Notă</span><div>Pentru copiere, vechiul motor trebuie să ruleze. O imagine <code>amd64</code> își arată arhitectura, pentru că rulează în emulare pe Apple silicon. Comenzile de mai jos fac aceiași pași manual.</div></div>
 
 <h2 id="images">Aduceți imaginile</h2>
 <p>Imagini dintr-un registru: descărcați-le din nou cu <code>container image pull</code>. Imagini locale care există doar în Docker: salvați-le într-o arhivă și încărcați-o. <code>container image load</code> citește arhive OCI, iar versiunile recente de Docker scriu un layout OCI cu <code>docker save</code>. Dacă încărcarea eșuează, trimiteți imaginea într-un registru și descărcați-o de acolo.</p>
@@ -354,7 +380,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 
 <h2 id="missing">Ce lipsește</h2>
 <ul>
-  <li><strong>Nu există Docker Engine API.</strong> Instrumentele care comunică cu <code>/var/run/docker.sock</code>, precum Testcontainers, SDK-urile Docker sau Dev Containers, nu văd apple/container.</li>
+  <li><strong>Fără API Docker Engine.</strong> Instrumentele care vorbesc cu <code>/var/run/docker.sock</code>, de exemplu Testcontainers sau SDK-urile Docker, nu văd apple/container. Nici extensia VS Code Dev Containers, dar Gantry rulează <code>devcontainer.json</code>: vedeți <a href="../dev-containers-apple-container/">Containere de dezvoltare cu apple/container</a>.</li>
   <li><strong>Nu există politici de repornire.</strong> <code>--restart</code> nu este disponibil; un container nu repornește singur.</li>
   <li><strong>CLI-ul nu are Compose.</strong> Gantry rulează fișierele Compose: vedeți <a href="#compose">Fișiere Compose</a>.</li>
   <li><strong>Nu există extensii Docker Desktop.</strong></li>
@@ -370,6 +396,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
   <li><a href="../containers-on-external-drive/">Containere și volume pe un disc extern pe Mac</a></li>
   <li><a href="../docker-run-to-container/">Container dintr-o comandă docker run pe Mac (docker run în container run)</a></li>
   <li><a href="../scan-container-images-mac/">Scanați imaginile de containere pentru vulnerabilități pe Mac cu Trivy și Grype</a></li>
+  <li><a href="../dev-containers-apple-container/">Containere de dezvoltare cu Apple container pe Mac: devcontainer.json fără Docker</a></li>
   <li><a href="../apple-container/">GUI Apple container pentru Mac: ghidul complet apple/container</a></li>
   <li><a href="../apple-container-kubernetes/">Kubernetes pe Apple container: GUI pentru container cluster și browser Kubernetes</a></li>
   <li><a href="../compare/">Gantry vs Docker Desktop vs OrbStack vs Podman Desktop pe Mac (2026)</a></li>
@@ -382,9 +409,10 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 <details class="faq-item"><summary>Funcționează docker compose cu Apple container?</summary><p>Nu din CLI: nu există <code>container compose</code>. Gantry citește <code>docker-compose.yml</code> și rulează serviciile pe apple/container în locul dvs.</p></details>
 <details class="faq-item"><summary>Pot folosi Docker Desktop și Apple container în același timp?</summary><p>Da. Nu partajează imagini sau volume, dar pot rula unul lângă altul. Gantry le afișează pe amândouă într-o singură fereastră.</p></details>
 <details class="faq-item"><summary>Este Apple container gratuit pentru uz comercial?</summary><p>Da. apple/container este open source, sub licența Apache 2.0, iar Gantry are licența MIT. Ambele sunt gratuite pentru companii de orice dimensiune.</p></details>
+<details class="faq-item"><summary>Poate Gantry să-mi copieze imaginile și volumele din Docker Desktop în Apple container?</summary><p>Da. <strong>Fișier ▸ Mută de pe Docker Desktop sau OrbStack…</strong> copiază imaginile cu tag și volumele alese din motorul Docker pe o gazdă apple/container, câte o operație pentru fiecare, cu progresul în Activitate. Sursa rămâne neschimbată.</p></details>
 </div>
 
-<p class="updated">Ultima actualizare: 2026-11-23.</p>
+<p class="updated">Ultima actualizare: 2026-12-03.</p>
     </article>
     <footer class="docs-foot">
       <a href="../">Acasă</a>

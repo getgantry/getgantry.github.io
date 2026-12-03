@@ -47,7 +47,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Gantrys flådeoversigt med Docker- og apple/container-værter">
-  <meta property="article:modified_time" content="2026-11-23">
+  <meta property="article:modified_time" content="2026-12-03">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Skift fra Docker Desktop til Apple container: kommandoer, Compose, volumes og mangler">
   <meta name="twitter:description" content="Skift fra Docker Desktop til Apples container-værktøj på en Mac: hvilken docker-kommando svarer til hvilken container-kommando, flyt images, volumes og Compose-filer, og hvad der mangler.">
@@ -68,7 +68,7 @@
       "description": "Skift fra Docker Desktop til Apples container-værktøj på en Mac: hvilken docker-kommando svarer til hvilken container-kommando, flyt images, volumes og Compose-filer, og hvad der mangler.",
       "url": "https://getgantry.github.io/da/docker-desktop-to-apple-container/",
       "inLanguage": "da",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-03",
       "image": "https://getgantry.github.io/assets/dashboard.png",
       "author": {
         "@type": "Organization",
@@ -157,6 +157,14 @@
             "@type": "Answer",
             "text": "Ja. apple/container er åben kildekode under Apache 2.0-licensen, og Gantry har MIT-licens. Begge er gratis for virksomheder af enhver størrelse."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan Gantry kopiere mine images og volumes fra Docker Desktop til Apple container?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Arkiv ▸ Flyt fra Docker Desktop eller OrbStack… kopierer de taggede images og de valgte volumes fra Docker-motoren til en apple/container-vært, én handling for hver, med status i Aktivitet. Kilden forbliver, som den er."
+          }
         }
       ]
     },
@@ -182,41 +190,48 @@
         {
           "@type": "HowToStep",
           "position": 3,
+          "name": "Lad Gantry stå for flytningen",
+          "text": "Gantry 0.31 har en assistent til flytningen. Den læser den gamle motor og kopierer til apple/container. Den stopper, ændrer eller fjerner intet i kilden.",
+          "url": "https://getgantry.github.io/da/docker-desktop-to-apple-container/#assistant"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
           "name": "Tag dine images med",
           "text": "Images fra et registry: hent dem igen med container image pull. Lokale images, der kun findes i Docker: gem dem i et arkiv, og indlæs det. container image load læser OCI-arkiver, og nyere Docker-versioner skriver et OCI-layout med docker save. Fejler indlæsningen, så send imaget til et registry, og hent det derfra.",
           "url": "https://getgantry.github.io/da/docker-desktop-to-apple-container/#images"
         },
         {
           "@type": "HowToStep",
-          "position": 4,
+          "position": 5,
           "name": "Flyt navngivne volumes",
           "text": "Docker gemmer volumedata inde i sin VM. Kopiér hvert volume til en tar-fil med en kortlivet container, og pak den derefter ud i et nyt apple/container-volume:",
           "url": "https://getgantry.github.io/da/docker-desktop-to-apple-container/#volumes"
         },
         {
           "@type": "HowToStep",
-          "position": 5,
+          "position": 6,
           "name": "Compose-filer",
           "text": "container-CLI'en har ingen compose-kommando. Åbn i stedet docker-compose.yml i Gantry (Finder, Arkiv ▸ Åbn Compose-fil… eller træk og slip). Gantry bygger build:-tjenesterne, opretter projektets netværk og navngivne volumes og starter tjenesterne i rækkefølgen fra depends_on. Tjenesterne når hinanden ved tjenestenavn via netværkets DNS-aliasser.",
           "url": "https://getgantry.github.io/da/docker-desktop-to-apple-container/#compose"
         },
         {
           "@type": "HowToStep",
-          "position": 6,
+          "position": 7,
           "name": "Netværk og porte",
           "text": "-p 8080:80 publicerer en port på localhost som i Docker. Hver container har også sin egen IP-adresse. Opret et lokalt DNS-domæne med sudo container system dns create test, og kør containere med --dns-domain test: de får navne som web.test. container network create opretter brugernetværk; containere på samme netværk kan nå hinanden. Der er ingen tilstand --network host, none eller container:.",
           "url": "https://getgantry.github.io/da/docker-desktop-to-apple-container/#networks"
         },
         {
           "@type": "HowToStep",
-          "position": 7,
+          "position": 8,
           "name": "Hvad der mangler",
-          "text": "Ingen Docker Engine API. Værktøjer, der taler med /var/run/docker.sock, som Testcontainers, Docker-SDK'erne eller Dev Containers, kan ikke se apple/container. Ingen genstartspolitikker. --restart findes ikke; en container starter ikke igen af sig selv. Ingen Compose i CLI'en. Gantry kører Compose-filer: se Compose-filer. Ingen udvidelser fra Docker Desktop. Kun hele CPU'er: --cpus 0.5 virker ikke. Kubernetes fungerer anderledes: brug container cluster, se Kør Kubernetes på en Mac.",
+          "text": "Intet Docker Engine-API. Værktøjer, der taler med /var/run/docker.sock, for eksempel Testcontainers eller Docker-SDK’erne, ser ikke apple/container. Det gør VS Code-udvidelsen Dev Containers heller ikke, men Gantry kører devcontainer.json: se Udviklingscontainere med apple/container. Ingen genstartspolitikker. --restart findes ikke; en container starter ikke igen af sig selv. Ingen Compose i CLI'en. Gantry kører Compose-filer: se Compose-filer. Ingen udvidelser fra Docker Desktop. Kun hele CPU'er: --cpus 0.5 virker ikke. Kubernetes fungerer anderledes: brug container cluster, se Kør Kubernetes på en Mac.",
           "url": "https://getgantry.github.io/da/docker-desktop-to-apple-container/#missing"
         },
         {
           "@type": "HowToStep",
-          "position": 8,
+          "position": 9,
           "name": "Behold begge, mens du skifter",
           "text": "Gantry administrerer apple/container og enhver Docker-motor (Docker Desktop, OrbStack, Colima eller Docker over SSH) i én indholdsoversigt. Flyt ét projekt ad gangen, og behold Docker til de værktøjer, der kræver dets API. Når du ikke længere har brug for Docker Desktop, kan du fjerne det.",
           "url": "https://getgantry.github.io/da/docker-desktop-to-apple-container/#both"
@@ -281,7 +296,7 @@
 <p class="page-lead">Apples <code>container</code>-værktøj kører de samme OCI-images som Docker, så det meste af dit arbejde kan flyttes med få ændringer i kommandoerne. Denne guide oversætter Docker til <code>container</code>, flytter images og volumes og viser de mangler, du bør kende, før du skifter.</p>
 
 <div class="tldr">
-<p><strong>Kort fortalt.</strong> Installer den signerede <code>container</code>-pakke, erstat <code>docker</code> med <code>container</code> for run, build, logs, exec og images, kopiér navngivne volumes med en tar-fil, og åbn din <code>docker-compose.yml</code> i Gantry, for CLI'en har ingen <code>compose</code>. Du kan beholde Docker Desktop installeret, mens du prøver.</p>
+<p><strong>Kort fortalt.</strong> Installer den signerede <code>container</code>-pakke, erstat <code>docker</code> med <code>container</code> for run, build, logs, exec og images, kopiér navngivne volumes med en tar-fil, og åbn din <code>docker-compose.yml</code> i Gantry, for CLI'en har ingen <code>compose</code>. Du kan beholde Docker Desktop installeret, mens du prøver. Gantry 0.31 kan klare værter, images og volumes for dig: <strong>Arkiv ▸ Flyt fra Docker Desktop eller OrbStack…</strong>.</p>
 </div>
 
 <h2 id="why">Hvad der ændrer sig</h2>
@@ -316,6 +331,17 @@
 </tbody>
 </table></div>
 <p>De fleste flag til <code>run</code> er de samme: <code>-d</code>, <code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--name</code>, <code>--rm</code>, <code>-it</code>, <code>-w</code>, <code>--entrypoint</code>, <code>--cpus</code> og <code>-m</code>. Vil du konvertere en lang kommando, så indsæt den i Gantry: se <a href="../docker-run-to-container/">Opret en container ud fra en docker run-kommando</a>.</p>
+
+<h2 id="assistant">Lad Gantry stå for flytningen</h2>
+<p>Gantry 0.31 har en assistent til flytningen. Den læser den gamle motor og kopierer til apple/container. Den stopper, ændrer eller fjerner intet i kilden.</p>
+<ol>
+  <li>Vælg <strong>Arkiv ▸ Flyt fra Docker Desktop eller OrbStack…</strong>, eller klik på velkomstkortet i oversigten.</li>
+  <li><strong>Værter.</strong> Gantry viser Docker Desktop, OrbStack, Colima og Rancher Desktop med det, det fandt: appen, socketen og Docker-konteksten. Klik på <strong>Tilføj værter</strong>. En kontekst, der allerede er en vært, vises som allerede tilføjet.</li>
+  <li><strong>Images og volumes.</strong> Vælg Docker-værten som kilde og apple/container-værten som mål, og derefter de taggede images og volumes. Hver kopi kører i Aktivitet med sin status. Et image, der allerede findes på målet, er ikke valgt.</li>
+  <li><strong>Compose-projekter.</strong> Gantry viser projekterne med deres tjenester og mapper. Åbn hver <code>docker-compose.yml</code> på apple/container-værten, se <a href="#compose">Compose-filer</a>.</li>
+</ol>
+<figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="Gantry-assistenten Flyt fra Docker Desktop eller OrbStack, trinnet Værter, med Docker Desktop og OrbStack fundet via app, socket og Docker-kontekst" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><b>Flyt fra Docker Desktop eller OrbStack.</b> Trin 1 tilføjer de motorer, Gantry fandt, som værter.</figcaption></figure>
+<div class="callout callout-note"><span class="callout-tag">Bemærk</span><div>Kopieringen kræver, at den gamle motor kører. Et <code>amd64</code>-image viser sin arkitektur, fordi det kører i emulering på Apple silicon. Kommandoerne herunder udfører de samme trin manuelt.</div></div>
 
 <h2 id="images">Tag dine images med</h2>
 <p>Images fra et registry: hent dem igen med <code>container image pull</code>. Lokale images, der kun findes i Docker: gem dem i et arkiv, og indlæs det. <code>container image load</code> læser OCI-arkiver, og nyere Docker-versioner skriver et OCI-layout med <code>docker save</code>. Fejler indlæsningen, så send imaget til et registry, og hent det derfra.</p>
@@ -354,7 +380,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 
 <h2 id="missing">Hvad der mangler</h2>
 <ul>
-  <li><strong>Ingen Docker Engine API.</strong> Værktøjer, der taler med <code>/var/run/docker.sock</code>, som Testcontainers, Docker-SDK'erne eller Dev Containers, kan ikke se apple/container.</li>
+  <li><strong>Intet Docker Engine-API.</strong> Værktøjer, der taler med <code>/var/run/docker.sock</code>, for eksempel Testcontainers eller Docker-SDK’erne, ser ikke apple/container. Det gør VS Code-udvidelsen Dev Containers heller ikke, men Gantry kører <code>devcontainer.json</code>: se <a href="../dev-containers-apple-container/">Udviklingscontainere med apple/container</a>.</li>
   <li><strong>Ingen genstartspolitikker.</strong> <code>--restart</code> findes ikke; en container starter ikke igen af sig selv.</li>
   <li><strong>Ingen Compose i CLI'en.</strong> Gantry kører Compose-filer: se <a href="#compose">Compose-filer</a>.</li>
   <li><strong>Ingen udvidelser fra Docker Desktop.</strong></li>
@@ -370,6 +396,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
   <li><a href="../containers-on-external-drive/">Gem containere og volumes på et eksternt drev på en Mac</a></li>
   <li><a href="../docker-run-to-container/">Opret en container ud fra en docker run-kommando på Mac (docker run til container run)</a></li>
   <li><a href="../scan-container-images-mac/">Scan container-images for sårbarheder på en Mac med Trivy og Grype</a></li>
+  <li><a href="../dev-containers-apple-container/">Udviklingscontainere med Apple container på Mac: devcontainer.json uden Docker</a></li>
   <li><a href="../apple-container/">GUI til Apple container på Mac: hele guiden til apple/container</a></li>
   <li><a href="../apple-container-kubernetes/">Kubernetes på Apple container: GUI til container cluster og en Kubernetes-browser</a></li>
   <li><a href="../compare/">Gantry vs. Docker Desktop vs. OrbStack vs. Podman Desktop på Mac (2026)</a></li>
@@ -382,9 +409,10 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 <details class="faq-item"><summary>Virker docker compose med Apple container?</summary><p>Ikke fra CLI'en: der findes ingen <code>container compose</code>. Gantry læser <code>docker-compose.yml</code> og kører tjenesterne på apple/container for dig.</p></details>
 <details class="faq-item"><summary>Kan jeg bruge Docker Desktop og Apple container samtidig?</summary><p>Ja. De deler ikke images eller volumes, men de kan køre side om side. Gantry viser begge i ét vindue.</p></details>
 <details class="faq-item"><summary>Er Apple container gratis til kommerciel brug?</summary><p>Ja. apple/container er åben kildekode under Apache 2.0-licensen, og Gantry har MIT-licens. Begge er gratis for virksomheder af enhver størrelse.</p></details>
+<details class="faq-item"><summary>Kan Gantry kopiere mine images og volumes fra Docker Desktop til Apple container?</summary><p>Ja. <strong>Arkiv ▸ Flyt fra Docker Desktop eller OrbStack…</strong> kopierer de taggede images og de valgte volumes fra Docker-motoren til en apple/container-vært, én handling for hver, med status i Aktivitet. Kilden forbliver, som den er.</p></details>
 </div>
 
-<p class="updated">Sidst opdateret 2026-11-23.</p>
+<p class="updated">Sidst opdateret 2026-12-03.</p>
     </article>
     <footer class="docs-foot">
       <a href="../">Forside</a>

@@ -195,7 +195,7 @@
             "name": "Er Gantry et alternativ til Docker Desktop, OrbStack eller Podman Desktop?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Som GUI, ja. Gantry er en gratis, native macOS-app til at administrere containere, images, volumes, netværk, logge og statistik. Det er en klient, ikke en motor: den bruger den Docker-daemon, du allerede kører (Docker Desktop, OrbStack, Colima), eller Apples værktøj container, og tilføjer et overblik over flere værter, SSH-værter og en MCP-server. Se sammenligningen."
+              "text": "Som GUI, ja. Gantry er en gratis, native macOS-app til at administrere containere, images, volumes, netværk, logge og statistik. Det er en klient, ikke en motor: den bruger den Docker-daemon, du allerede kører (Docker Desktop, OrbStack, Colima), eller Apples værktøj container, og tilføjer et overblik over flere værter, SSH-værter og en MCP-server. Se sammenligningen. For at skifte tilføjer Arkiv ▸ Flyt fra Docker Desktop eller OrbStack… den gamle motor som vært og kopierer dens images og volumes."
             }
           },
           {
@@ -276,6 +276,38 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Ja. Gantry leveres med en MCP-server og macOS App Intents, så Claude, Genveje, Siri og scripts når lige så langt som GUI'en på alle værter, også SSH-værter: containere, images, volumes, netværk, Compose, apple/container-maskiner, Kubernetes-klynger, apple_*-systemværktøjer (tjenester, builder, registries, egenskaber, logge, kerne) og portdeling. På macOS 26 og nyere spørger Forklar fejl… også Apple Intelligence, hvorfor en container fejlede. Tilføj MCP-serveren med claude mcp add gantry -- /Applications/Gantry.app/Contents/Resources/gantry-mcp."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hvordan flytter jeg fra Docker Desktop eller OrbStack til Gantry?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Vælg Arkiv ▸ Flyt fra Docker Desktop eller OrbStack…. Gantry finder Docker Desktop, OrbStack, Colima og Rancher Desktop, tilføjer hver motor som vært, kopierer de valgte images og volumes til en apple/container-vært og viser dine Compose-projekter. Intet ændres i kilden, så du kan beholde det gamle værktøj, mens du skifter. Se Flyt fra Docker Desktop til Apple container."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Understøtter Gantry udviklingscontainere (devcontainer.json)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja. Vælg Arkiv ▸ Åbn udviklingscontainer…, eller slip projektmappen på vinduet. Gantry læser devcontainer.json, henter eller bygger imaget, monterer mappen, udgiver portene og kører livscykluskommandoerne på apple/container eller lokal Docker. Indstillinger, som Gantry ikke bruger, for eksempel features, vises. Se Udviklingscontainere med apple/container."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hvad sender Spørg Gantry, og kan det ændre mine containere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Spørg Gantry bruger kun modellen i Apple Intelligence på enheden, så dit spørgsmål og værtens data bliver på din Mac. For at svare læser det lister, logfiler og indstillinger. En ændring, for eksempel en genstart eller en fjernelse, kommer som en plan, der først kører efter et klik på Kør; en fjernelse beder også om bekræftelse. Er Apple Intelligence slået fra, siger Gantry det og gør intet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kan jeg åbne en container ved navn i browseren?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja. Slå Indstillinger ▸ Domæner til. Hver kørende container med en HTTP-port åbner på http://<name>.gantry.localhost, og en Compose-tjeneste på http://<service>-<project>.gantry.localhost. Vælg porten med mærkatet gantry.http-port. HTTPS er valgfrit og bruger et lokalt certifikat, som du godkender i macOS-dialogen."
             }
           }
         ]
@@ -362,6 +394,11 @@
           <div class="sec-main">
             <dl class="items">
               <div><dt>Indsæt en <code>docker run</code></dt><dd>Indsæt en <code>docker run</code>-, <code>podman run</code>- eller <code>container run</code>-kommando, og Gantry udfylder formularen Ny container med en liste over de flag, den ikke kan bruge. Kopiér en hvilken som helst container tilbage som kommando, eller gem den som opskrift. <a href="../docker-run-to-container/">Sådan virker det</a></dd></div>
+              <div><dt>Udviklingscontainere</dt><dd><b>Arkiv ▸ Åbn udviklingscontainer…</b> (<span class="kbd">⇧⌘O</span>) eller en sluppet mappe læser <code>devcontainer.json</code>. Gantry henter eller bygger imaget, monterer mappen på <code>/workspaces/&lt;name&gt;</code>, udgiver portene og kører livscykluskommandoerne, på apple/container eller lokal Docker. Åbn derefter en terminal, eller VS Code med Docker. Se <a href="../dev-containers-apple-container/">Udviklingscontainere med apple/container</a>.</dd></div>
+              <div><dt>Containere på name.gantry.localhost</dt><dd>Slå <b>Indstillinger ▸ Domæner</b> til, så åbner hver kørende container med en HTTP-port på <code>http://web.gantry.localhost</code>, en Compose-tjeneste på <code>http://web-shop.gantry.localhost</code>. En proxy i Gantry videresender forespørgslerne, også WebSockets. Valgfri HTTPS bruger et lokalt certifikat, som du stoler på i macOS-dialogen. Det virker for apple/container, lokal Docker og SSH-portvideresendelser.</dd></div>
+              <div><dt>Fortryd en fjernelse</dt><dd>Når du fjerner en stoppet container, et ubrugt image, et volume eller et netværk, venter Gantry 6 sekunder og viser <b>Fortryd</b>. Klik, eller tryk på <span class="kbd">⌘Z</span> for at beholde elementet. En fjernelse, der kan miste data, for eksempel af en kørende container eller et monteret volume, spørger stadig først. Slå det fra med <b>Tillad Fortryd efter fjernelse</b> i Indstillinger.</dd></div>
+              <div><dt>Ændr CPU og hukommelse for en container</dt><dd><b>Rediger ressourcer…</b> ændrer CPU, hukommelse og genstartspolitik for en container. På Docker får den kørende container de nye værdier. På apple/container opretter Gantry containeren igen med de nye værdier efter din bekræftelse.</dd></div>
+              <div><dt>Filændringer i en container</dt><dd>Fanen <b>Ændringer</b> viser de filer, en container har tilføjet, ændret eller slettet, som liste eller træ. <b>Commit til image…</b> har repository, tag, besked, forfatter og en pausemulighed.</dd></div>
               <div><dt>Indbygget exec-terminal</dt><dd>Fuld terminalemulering i enhver kørende container, lokalt eller på en fjernvært – med farvetemaer (System, Solarized, Dracula, Nord).</dd></div>
               <div><dt>Filbrowser med træk og slip</dt><dd>Gennemse en containers filsystem, flyt filer ind og ud, og slip hele mapper direkte fra Finder – på både Docker- og apple/container-værter.</dd></div>
               <div><dt>Åbn i browseren &amp; videresend</dt><dd>Ét klik åbner en publiceret port. SSH-porte tunneleres automatisk til <code>localhost</code> – og er porten optaget, vælger Gantry en ledig, som du kan ændre.</dd></div>
@@ -369,9 +406,17 @@
               <div><dt>Hemmeligheder fra nøgleringen i miljøet</dt><dd>Gem adgangskoder og tokens i nøgleringen i macOS (<b>Indstillinger → Hemmeligheder</b>), og brug dem som miljøvariabler i Ny container og Hurtig kørsel. Formularen viser <code>keychain:NAME</code>, aldrig værdien, og Gantry læser først værdien, når den opretter containeren. Compose-eksport, opskrifter og Kopiér som kommando skriver navnet, ikke værdien.</dd></div>
               <div><dt>Handl på mange på én gang</dt><dd>Vælg flere containere, images, volumes eller netværk, og start, stop, genstart eller fjern dem i ét trin, med forløb og en rapport for hvert element.</dd></div>
               <div><dt>Statistik i realtid</dt><dd>CPU, hukommelse, netværk &amp; disk-I/O vist live i grafer med måling hvert sekund.</dd></div>
+              <div><dt>Netværkspakker og tab</dt><dd>Fanen Statistik viser pakkerater, tabte pakker og fejl i hver retning, og Ressourceforbrug kan sortere efter pakker og tab. Gantry viser dem, når værten rapporterer dem: Docker gør, apple/container 1.7.1 rapporterer kun bytes.</dd></div>
+              <div><dt>Checkpoints (eksperimentelt)</dt><dd>På en Docker-vært med eksperimentelle funktioner og CRIU opretter, gendanner og sletter fanen <b>Checkpoints</b> for en container checkpoints, som <code>docker checkpoint</code>. Andre værter viser ikke fanen.</dd></div>
               <div><dt>Containere på et eksternt drev</dt><dd>Flyt alle apple/container-data til en ekstern disk, læg volumes på en disk efter eget valg, og få en tydelig advarsel, når disken ikke er tilsluttet. <a href="../containers-on-external-drive/">Læs guiden</a></dd></div>
             </dl>
             <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/stats-800.webp 800w, ../../assets/stats-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/stats.png" alt="Containerstatistik i realtid: grafer for CPU, hukommelse, netværk og disk-I/O" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 1</span><b>Statistik i realtid.</b> CPU, hukommelse, netværk &amp; disk-I/O, målt hvert sekund.</figcaption></figure>
+            <div class="figs">
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/domains-800.webp 800w, ../../assets/shots/0.31.0/domains-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/domains.png" alt="Gantry-detalje for containeren web med linket Lokalt domæne http://web.gantry.localhost" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 2</span><b>Lokalt domæne.</b> Containeren web åbner på http://web.gantry.localhost.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/undo-800.webp 800w, ../../assets/shots/0.31.0/undo-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/undo.png" alt="Gantrys containerliste med beskeden Removed worker og en knap Fortryd" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 3</span><b>Fortryd.</b> Fjernelsen sker efter 6 sekunder. Indtil da beholder Fortryd eller ⌘Z containeren.</figcaption></figure>
+            </div>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/devcontainer-run-800.webp 800w, ../../assets/shots/0.31.0/devcontainer-run-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/devcontainer-run.png" alt="Gantry-arket Åbn udviklingscontainer efter start, med output fra pip install og Udviklingscontaineren kører" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 4</span><b>Udviklingscontainer.</b> Livscykluskommandoerne kørte på apple/container. Åbn terminal åbner en shell i arbejdsmappen.</figcaption></figure>
+            <ul class="links"><li><a href="../dev-containers-apple-container/">Udviklingscontainere med Apple container på Mac: devcontainer.json uden Docker</a></li></ul>
           </div>
         </div>
       </div>
@@ -384,11 +429,32 @@
           <div class="sec-main">
             <dl class="items">
               <div><dt>Byg &amp; hent images</dt><dd>Slip en Dockerfile på vinduet for at bygge med live-log, eller hent via reference med forløb pr. lag. Tilføj tags, ryd op, og læs laghistorikken. Et mærke viser images, der er bygget til en anden CPU-arkitektur end værtens.</dd></div>
+              <div><dt>Søg efter images</dt><dd>Søg i Docker Hub og andre registre, se et images tags, og hent et.</dd></div>
+              <div><dt>Image-opdateringer</dt><dd>Gantry tjekker registret og markerer images og containere, hvis tag har et nyere image.</dd></div>
               <div><dt>Build-historik</dt><dd>Hver vært har en sektion <b>Builds</b>: de builds med deres trin, cachehits og log. Gantry gemmer de builds, den selv starter, med navnene på build-argumenter, men ikke deres værdier. På Docker-værter læser den også <code>docker buildx history</code> (buildx 0.23.0 eller nyere). apple/container gemmer ingen build-historik, så der ser du de builds, som Gantry har startet.</dd></div>
               <div><dt>Scan images med Trivy eller Grype</dt><dd>Vælg <b>Scan for sårbarheder…</b> på et image. Gantry kører den Trivy (0.50.0 eller nyere) eller Grype (0.74.0 eller nyere), du har installeret, for eksempel med Homebrew, og grupperer fundene fra Kritisk til Ukendt. <b>Eksportér SBOM</b> skriver CycloneDX, eller SPDX med Trivy. Det virker på apple/container, lokal Docker og Docker over SSH, hvor Gantry scanner registryets kopi af et image med tag.</dd></div>
               <div><dt>Private registries</dt><dd>Hentninger bruger det <code>docker login</code>, du allerede har lavet – Gantry finder loginoplysninger i <code>~/.docker/config.json</code>, credential helpers og nøgleringen, både ved oprettelse, i Hurtig kørsel og i Compose.</dd></div>
               <div><dt>Frigør plads</dt><dd>Ét panel viser, hvad der fylder – images uden tag, stoppede containere, ubrugte volumes, build-cache – med størrelser, og rydder op i hver enkelt eller i det hele på én gang. På apple/container kører det også Trim disk.</dd></div>
+              <div><dt>Docker Model Runner-modeller</dt><dd>På en Docker-vært med Docker Model Runner viser afsnittet <b>Modeller</b> de lokale AI-modeller. Hent en model med status, se størrelse, format og endepunkt, send en testprompt, og fjern den.</dd></div>
             </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="sec" id="volumes">
+      <div class="wrap">
+        <div class="sec-head"><div><h2>Volumes</h2></div><p>Sikkerhedskopiér, klon og kopiér volume-data, også til en anden vært.</p></div>
+        <div class="sec-body">
+          <ul class="rail"><li>docker volume create</li><li>container volume</li><li>tar -czf</li></ul>
+          <div class="sec-main">
+            <dl class="items">
+              <div><dt>Planlagte sikkerhedskopier af volumes</dt><dd>Vælg <b>Sikkerhedskopiér efter plan…</b> på et volume. Vælg en mappe (også på et eksternt drev), dagligt eller ugentligt, et klokkeslæt og antallet af kopier, der bevares. Mens Gantry kører, skriver det et tar-arkiv på det tidspunkt, sletter de ældste kopier og laver en sikkerhedskopi, der blev sprunget over, ved næste start. Det virker på apple/container og Docker-værter, lokalt og over SSH.</dd></div>
+              <div><dt>Klon, eksportér, importér og kopiér volumes</dt><dd><b>Klon…</b> laver en kopi på samme vært. <b>Eksportér som .tar.gz…</b> og <b>Importér fra arkiv…</b> skriver og læser arkiver. <b>Kopiér til en anden vært…</b> streamer et volume fra én vært til en anden, for eksempel fra Docker over SSH til apple/container, uden en fil på din Mac. Hver kopi viser sin status i Aktivitet og i menulinjen, med Annuller. En mislykket kopi fjerner det halve volume.</dd></div>
+            </dl>
+            <div class="figs">
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/volume-menu-800.webp 800w, ../../assets/shots/0.31.0/volume-menu-1600.webp 1230w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/volume-menu.png" alt="Gantrys volume-menu med Klon, Eksportér som .tar.gz, Kopiér til en anden vært og Sikkerhedskopiér efter plan" width="1230" height="1478" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 5</span><b>Volume-menu.</b> Klon, eksportér, importér, kopiér til en anden vært og sikkerhedskopiér efter plan.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/backup-sheet-800.webp 800w, ../../assets/shots/0.31.0/backup-sheet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/backup-sheet.png" alt="Gantry-ark til planlagt sikkerhedskopi af db-data med mappe, dagligt, klokkeslæt 03:00 og 7 kopier bevaret" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 6</span><b>Sikkerhedskopiplan.</b> En mappe, dagligt eller ugentligt, et klokkeslæt og antallet af kopier, der bevares.</figcaption></figure>
+            </div>
           </div>
         </div>
       </div>
@@ -417,7 +483,7 @@
               <div><dt>Kubernetes-browser</dt><dd>Gennemse pods, deployments, StatefulSets, DaemonSets, services, ingresses, ConfigMaps, secrets, noder og hændelser i enhver kubeconfig-kontekst. Følg podlogge, åbn en shell, videresend en port, skalér, genstart en udrulning, og anvend YAML. Gantry taler selv med Kubernetes-API'et, så en klynge, der er oprettet med <code>container cluster create</code>, kan gennemses med det samme, uden at du installerer andet: ingen <code>kubectl</code>.</dd></div>
               <div><dt>Kubernetes-klynger</dt><dd>Opret en Kubernetes-klynge med <code>container cluster</code>: giv kontrolplanet og arbejdsnoderne hver deres størrelse, vælg CNI, og se noderne, Kubernetes-versionen og kubeconfig-konteksten. Klyngens noder er låst mod utilsigtet stop og sletning. <a href="../apple-container-kubernetes/">Læs mere</a></dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/kubernetes-browser-800.webp 800w, ../../assets/shots/0.27.0/kubernetes-browser-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/kubernetes-browser.png" alt="Gantrys Kubernetes-browser med pods, logge og portvideresendelser" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 2</span><b>Kubernetes-browser.</b> Pods, logge, shell og portvideresendelser for enhver kontekst.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/kubernetes-browser-800.webp 800w, ../../assets/shots/0.27.0/kubernetes-browser-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/kubernetes-browser.png" alt="Gantrys Kubernetes-browser med pods, logge og portvideresendelser" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 7</span><b>Kubernetes-browser.</b> Pods, logge, shell og portvideresendelser for enhver kontekst.</figcaption></figure>
             <ul class="links"><li><a href="../apple-container-kubernetes/">Kubernetes på apple/container</a></li><li><a href="../apple-container-kubernetes/#terminal">Kubernetes på en Mac</a></li></ul>
           </div>
         </div>
@@ -433,12 +499,15 @@
               <div><dt>Ét overblik over alle værter</dt><dd>Lokal daemon, SSH-flåde og apple/container på én skærm – minigrafer for CPU og hukommelse i realtid, fordeling af containerstatus og sundhedsproblemer, der fører dig direkte til synderen.</dd></div>
               <div><dt>Fjernværter over SSH</dt><dd>Tunnelerer præcis som <code>docker -H ssh://</code> via <code>dial-stdio</code> – ProxyJump-bastioner, godkendelse med flere nøgler, automatisk genopretning af forbindelsen. Intet at installere på serveren, hemmelighederne i nøgleringen. Import med ét klik fra <code>~/.ssh/config</code> og <code>docker context ls</code>.</dd></div>
               <div><dt>Ressourceforbrug for alle værter</dt><dd>Én sorterbar tabel over de kørende containere på hver tilsluttet vært: vært, navn, image, CPU, hukommelse, netværks-I/O, disk-I/O og oppetid. Filtrér efter navn, image eller vært, eller vis én vært. Dobbeltklik på en række for at åbne containeren. Tabellen bruger de målinger, som Gantry allerede tager hvert 5. sekund, så den åbner ingen nye statistikstrømme. Åbn den fra indholdsoversigten, med <span class="kbd">⌘K</span> eller med <code>gantry://open/usage</code>.</dd></div>
+              <div><dt>Flyt fra Docker Desktop eller OrbStack</dt><dd><b>Arkiv ▸ Flyt fra Docker Desktop eller OrbStack…</b> finder Docker Desktop, OrbStack, Colima og Rancher Desktop via deres apps, sockets og Docker-kontekster, også når de ikke kører. Assistenten tilføjer hver motor som vært, kopierer de valgte images og volumes til en apple/container-vært og viser dine Compose-projekter. Den stopper eller fjerner intet i kilden.</dd></div>
             </dl>
             <div class="figs">
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/fleet-800.webp 800w, ../../assets/fleet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/fleet.png" alt="Flådeoversigt med en apple/container-vært og en Docker-vært, deres CPU, hukommelse og topcontainere" width="1856" height="1190" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 3</span><b>Flådeoversigt.</b> Hver vært, dens belastning og dens topcontainere på én skærm.</figcaption></figure>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/overview-800.webp 800w, ../../assets/overview-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/overview.png" alt="Oversigt over en vært med målere for CPU og hukommelse og Dockers diskforbrug" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 4</span><b>Værtsoversigt.</b> Målere, diskforbrug, fakta om daemonen.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/fleet-800.webp 800w, ../../assets/fleet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/fleet.png" alt="Flådeoversigt med en apple/container-vært og en Docker-vært, deres CPU, hukommelse og topcontainere" width="1856" height="1190" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 8</span><b>Flådeoversigt.</b> Hver vært, dens belastning og dens topcontainere på én skærm.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/overview-800.webp 800w, ../../assets/overview-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/overview.png" alt="Oversigt over en vært med målere for CPU og hukommelse og Dockers diskforbrug" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 9</span><b>Værtsoversigt.</b> Målere, diskforbrug, fakta om daemonen.</figcaption></figure>
             </div>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/fleet-activity-800.webp 800w, ../../assets/shots/0.29.0/fleet-activity-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/fleet-activity.png" alt="Tabellen Ressourceforbrug med de kørende containere på en apple/container-vært og en Docker-vært, sorteret efter CPU" width="1856" height="580" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 5</span><b>Ressourceforbrug.</b> Alle kørende containere på alle værter, sorteret efter CPU.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/fleet-activity-800.webp 800w, ../../assets/shots/0.29.0/fleet-activity-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/fleet-activity.png" alt="Tabellen Ressourceforbrug med de kørende containere på en apple/container-vært og en Docker-vært, sorteret efter CPU" width="1856" height="580" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 10</span><b>Ressourceforbrug.</b> Alle kørende containere på alle værter, sorteret efter CPU.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="Gantry-assistenten Flyt fra Docker Desktop eller OrbStack, trinnet Værter, med Docker Desktop og OrbStack fundet via app, socket og Docker-kontekst" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 11</span><b>Flyt fra Docker Desktop eller OrbStack.</b> Trin 1 tilføjer de motorer, Gantry fandt, som værter.</figcaption></figure>
+            <ul class="links"><li><a href="../docker-desktop-to-apple-container/#assistant">Fra Docker Desktop</a></li></ul>
           </div>
         </div>
       </div>
@@ -455,8 +524,9 @@
               <div><dt>Meddelelser ved fejl</dt><dd>En native meddelelse, når en container går ned, løber tør for hukommelse eller bliver usund på en vært. Klik på den for at gå direkte til containeren – stop, du selv sætter i gang, giver ingen meddelelse.</dd></div>
               <div><dt>Forklar fejl med Apple Intelligence</dt><dd>Vælg <b>Forklar fejl…</b> på en container, der er gået ned, eller en handling, der er mislykkedes. Gantry sender nylige logge og detaljer, hvor miljøværdier og tekst, der ligner hemmeligheder, er fjernet, til modellen på enheden og viser den sandsynlige årsag, beviserne og de næste skridt. Lange logge kan gå til Private Cloud Compute (macOS 27). Panelet viser præcis, hvad der blev sendt.</dd></div>
               <div><dt>Skærmbilleder i “Forklar fejl”</dt><dd>Slip, indsæt eller tilføj op til 3 billeder i “Forklar fejl”, for eksempel et skærmbillede af en fejlside. Billederne bliver på denne Mac: kun modellen på enheden læser dem (macOS 27), aldrig Private Cloud Compute.</dd></div>
+              <div><dt>Diagnoserapport</dt><dd><b>Hjælp ▸ Opret diagnoserapport…</b> samler versionerne af appen og værterne, forbindelsestjekkene og den seneste log i en zip-fil. Gennemse hver fil, før du gemmer. Værtsnavne er ikke med, medmindre du tager dem med, og du kan maskere IP-adresser. <b>Rapportér et problem…</b> åbner et GitHub-issue med opsummeringen.</dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/explain-failure-800.webp 800w, ../../assets/shots/0.27.0/explain-failure-1600.webp 1292w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/explain-failure.png" alt="Panelet Forklar fejl med den sandsynlige årsag og de næste skridt" width="1292" height="1332" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 6</span><b>Forklar fejl.</b> Den sandsynlige årsag, beviserne og de næste skridt.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/explain-failure-800.webp 800w, ../../assets/shots/0.27.0/explain-failure-1600.webp 1292w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/explain-failure.png" alt="Panelet Forklar fejl med den sandsynlige årsag og de næste skridt" width="1292" height="1332" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 12</span><b>Forklar fejl.</b> Den sandsynlige årsag, beviserne og de næste skridt.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -473,8 +543,9 @@
               <div><dt>Kommandopalet</dt><dd>Tryk på <span class="kbd">⌘K</span>, og skriv. Én søgning dækker containere, Compose-projekter, images, volumes, netværk, maskiner, klynger og værter, med handlinger som Start, Vis log og Åbn shell.</dd></div>
               <div><dt>Touch ID ved destruktive handlinger</dt><dd>Slå det til, så beder Gantry om Touch ID – eller din login-adgangskode – før en container fjernes, eller en vært slettes. Hemmelighederne ligger allerede i nøgleringen.</dd></div>
               <div><dt>Terminaltemaer</dt><dd>Giv den indbyggede shell temaet System, Solarized Dark, Dracula eller Nord – en komplet palet til forgrund, baggrund og 16 ANSI-farver, der anvendes med det samme.</dd></div>
+              <div><dt>Liquid Glass i macOS 27</dt><dd>Gantry er bygget med SDK’et til macOS 27. Svævende paneler og linjer bruger Liquid Glass, værktøjslinjerne beholder de vigtigste knapper i et smalt vindue, og appen følger Reducer gennemsigtighed og Øg kontrast.</dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/menu-bar-progress-1600.webp 640w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/menu-bar-progress.png" alt="Panelet i menulinjen med to igangværende hentninger af images, deres lag, bytes og Annuller-knapper" width="640" height="460" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 7</span><b>Aktivitet i menulinjen.</b> Lag, bytes, tid og Annuller for hver hentning.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/menu-bar-progress-1600.webp 640w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/menu-bar-progress.png" alt="Panelet i menulinjen med to igangværende hentninger af images, deres lag, bytes og Annuller-knapper" width="640" height="460" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 13</span><b>Aktivitet i menulinjen.</b> Lag, bytes, tid og Annuller for hver hentning.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -512,6 +583,7 @@
               <li><a href="../docker-desktop-to-apple-container/">Fra Docker Desktop</a></li>
               <li><a href="../containers-on-external-drive/">Eksternt drev</a></li>
               <li><a href="../docker-run-to-container/">Fra docker run</a></li>
+              <li><a href="../dev-containers-apple-container/">Udviklingscontainere</a></li>
             </ul>
           </div>
         </div>
@@ -532,9 +604,11 @@
               </div>
             </div>
             <dl class="items">
+              <div><dt>Spørg Gantry</dt><dd>Skriv en forespørgsel i paletten <span class="kbd">⌘K</span>, for eksempel “genstart web og api” eller “hvorfor genstarter db”. Apple Intelligence på din Mac læser værtens data og svarer med de kilder, det brugte. En ændring kommer som en plan, der først kører efter et klik på <b>Kør</b>, og en fjernelse beder om bekræftelse. Intet sendes til en server.</dd></div>
               <div><dt>Kopiér som prompt</dt><dd>Tryk på <span class="kbd">⌥⌘P</span> på en container, så lægger Gantry en fejlfindingsprompt, klar til at indsætte, på udklipsholderen – værten og hvordan den nås, MCP-<code>host_id</code> og værktøjer, containerens fulde tilstand og en opgave, der passer til symptomet.</dd></div>
               <div><dt>MCP-værktøjer til agenter</dt><dd>Den indbyggede MCP-server giver agenter den samme rækkevidde: containere, maskiner, klynger og <code>apple_*</code>-systemværktøjer til tjenester, builder, registries, egenskaber, logge og kerner.</dd></div>
             </dl>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/ask-800.webp 800w, ../../assets/shots/0.31.0/ask-1600.webp 1504w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/ask.png" alt="Vinduet Spørg Gantry med forespørgslen restart web and api, svaret, en plan Genstart web, api med Kassér og Kør, og kilderne" width="1504" height="1344" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 14</span><b>Spørg Gantry.</b> Modellen på enheden foreslår en plan. Intet kører, før du klikker på Kør.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -603,7 +677,7 @@
             </details>
             <details class="faq-item">
               <summary>Er Gantry et alternativ til Docker Desktop, OrbStack eller Podman Desktop?</summary>
-              <p>Som GUI, ja. Gantry er en gratis, native macOS-app til at administrere containere, images, volumes, netværk, logge og statistik. Det er en klient, ikke en motor: den bruger den Docker-daemon, du allerede kører (Docker Desktop, OrbStack, Colima), eller Apples værktøj <a href="#apple">container</a>, og tilføjer et overblik over flere værter, SSH-værter og en MCP-server. Se <a href="../compare/">sammenligningen</a>.</p>
+              <p>Som GUI, ja. Gantry er en gratis, native macOS-app til at administrere containere, images, volumes, netværk, logge og statistik. Det er en klient, ikke en motor: den bruger den Docker-daemon, du allerede kører (Docker Desktop, OrbStack, Colima), eller Apples værktøj <a href="#apple">container</a>, og tilføjer et overblik over flere værter, SSH-værter og en MCP-server. Se <a href="../compare/">sammenligningen</a>. For at skifte tilføjer <b>Arkiv ▸ Flyt fra Docker Desktop eller OrbStack…</b> den gamle motor som vært og kopierer dens images og volumes.</p>
             </details>
             <details class="faq-item">
               <summary>Er Gantry gratis?</summary>
@@ -645,6 +719,22 @@
               <summary>Kan AI-agenter styre Gantry?</summary>
               <p>Ja. Gantry leveres med en <a href="#agents">MCP-server</a> og macOS App Intents, så Claude, Genveje, Siri og scripts når lige så langt som GUI'en på alle værter, også SSH-værter: containere, images, volumes, netværk, Compose, apple/container-maskiner, Kubernetes-klynger, <code>apple_*</code>-systemværktøjer (tjenester, builder, registries, egenskaber, logge, kerne) og portdeling. På macOS 26 og nyere spørger <b>Forklar fejl…</b> også Apple Intelligence, hvorfor en container fejlede. Tilføj MCP-serveren med <code>claude mcp add gantry -- /Applications/Gantry.app/Contents/Resources/gantry-mcp</code>.</p>
             </details>
+            <details class="faq-item">
+              <summary>Hvordan flytter jeg fra Docker Desktop eller OrbStack til Gantry?</summary>
+              <p>Vælg <b>Arkiv ▸ Flyt fra Docker Desktop eller OrbStack…</b>. Gantry finder Docker Desktop, OrbStack, Colima og Rancher Desktop, tilføjer hver motor som vært, kopierer de valgte images og volumes til en apple/container-vært og viser dine Compose-projekter. Intet ændres i kilden, så du kan beholde det gamle værktøj, mens du skifter. Se <a href="../docker-desktop-to-apple-container/">Flyt fra Docker Desktop til Apple container</a>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Understøtter Gantry udviklingscontainere (devcontainer.json)?</summary>
+              <p>Ja. Vælg <b>Arkiv ▸ Åbn udviklingscontainer…</b>, eller slip projektmappen på vinduet. Gantry læser <code>devcontainer.json</code>, henter eller bygger imaget, monterer mappen, udgiver portene og kører livscykluskommandoerne på apple/container eller lokal Docker. Indstillinger, som Gantry ikke bruger, for eksempel <code>features</code>, vises. Se <a href="../dev-containers-apple-container/">Udviklingscontainere med apple/container</a>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Hvad sender Spørg Gantry, og kan det ændre mine containere?</summary>
+              <p>Spørg Gantry bruger kun modellen i Apple Intelligence på enheden, så dit spørgsmål og værtens data bliver på din Mac. For at svare læser det lister, logfiler og indstillinger. En ændring, for eksempel en genstart eller en fjernelse, kommer som en plan, der først kører efter et klik på <b>Kør</b>; en fjernelse beder også om bekræftelse. Er Apple Intelligence slået fra, siger Gantry det og gør intet.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Kan jeg åbne en container ved navn i browseren?</summary>
+              <p>Ja. Slå <b>Indstillinger ▸ Domæner</b> til. Hver kørende container med en HTTP-port åbner på <code>http://&lt;name&gt;.gantry.localhost</code>, og en Compose-tjeneste på <code>http://&lt;service&gt;-&lt;project&gt;.gantry.localhost</code>. Vælg porten med mærkatet <code>gantry.http-port</code>. HTTPS er valgfrit og bruger et lokalt certifikat, som du godkender i macOS-dialogen.</p>
+            </details>
           </div>
         </div>
       </div>
@@ -668,6 +758,7 @@
         <a href="../docker-desktop-to-apple-container/">Fra Docker Desktop</a>
         <a href="../containers-on-external-drive/">Eksternt drev</a>
         <a href="../docker-run-to-container/">Fra docker run</a>
+        <a href="../dev-containers-apple-container/">Udviklingscontainere</a>
         <a href="../../llms.txt">llms.txt</a>
         <a href="../#install">Installer</a>
       </nav>

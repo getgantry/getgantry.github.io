@@ -147,7 +147,7 @@
         "applicationSubCategory": "Gestión de contenedores",
         "operatingSystem": "macOS 26",
         "processorRequirements": "Chip de Apple o Intel (los hosts apple/container requieren chip de Apple)",
-        "softwareVersion": "0.29.0",
+        "softwareVersion": "0.31.0",
         "inLanguage": [
           "en",
           "zh-Hans",
@@ -225,7 +225,18 @@
           "Insignias de arquitectura distinta en imágenes y contenedores",
           "Compartir el puerto de un contenedor mediante un Cloudflare Tunnel",
           "Servidor MCP y App Intents (Atajos, Siri) para agentes de IA",
-          "Interfaz en 28 idiomas"
+          "Interfaz en 28 idiomas",
+          "Copias de seguridad programadas de volúmenes, con el número de copias que se conservan",
+          "Clonar, exportar, importar y copiar volúmenes entre hosts",
+          "Migrar desde Docker Desktop, OrbStack, Colima o Rancher Desktop: hosts, imágenes, volúmenes y proyectos de Compose",
+          "Deshacer la eliminación de un contenedor, una imagen, un volumen o una red",
+          "Contenedores en name.gantry.localhost mediante un proxy local, con HTTPS opcional",
+          "Contenedores de desarrollo desde devcontainer.json en apple/container o Docker",
+          "Preguntar a Gantry: peticiones en lenguaje natural con el modelo del dispositivo; los planes se ejecutan solo al hacer clic en Ejecutar",
+          "Modelos de Docker Model Runner, puntos de control experimentales y contadores de paquetes de red",
+          "Cambiar la CPU, la memoria y la política de reinicio de un contenedor",
+          "Actualizaciones de imágenes, cambios de archivos de un contenedor y búsqueda de imágenes",
+          "Informe de diagnóstico para notificar errores"
         ],
         "offers": {
           "@type": "Offer",
@@ -333,7 +344,7 @@
             "name": "¿Es Gantry una alternativa a Docker Desktop, OrbStack o Podman Desktop?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Como GUI, sí. Gantry es una app nativa de macOS y gratuita para gestionar contenedores, imágenes, volúmenes, redes, logs y estadísticas. Es un cliente, no un motor: usa el daemon de Docker que ya tienes en marcha (Docker Desktop, OrbStack, Colima) o la herramienta container de Apple, y añade una vista multihost, hosts SSH y un servidor MCP. Consulta la comparativa."
+              "text": "Como GUI, sí. Gantry es una app nativa de macOS y gratuita para gestionar contenedores, imágenes, volúmenes, redes, logs y estadísticas. Es un cliente, no un motor: usa el daemon de Docker que ya tienes en marcha (Docker Desktop, OrbStack, Colima) o la herramienta container de Apple, y añade una vista multihost, hosts SSH y un servidor MCP. Consulta la comparativa. Para cambiar, Archivo ▸ Migrar desde Docker Desktop u OrbStack… añade su motor anterior como host y copia sus imágenes y volúmenes."
             }
           },
           {
@@ -448,7 +459,7 @@
           </g>
         </svg>
         </div>
-        <p class="plate">Gantry 0.29.0 · <b>macOS 26+</b> · Chip de Apple e Intel · Licencia <b>MIT</b> · 28 idiomas · Servidor MCP incluido</p>
+        <p class="plate">Gantry 0.31.0 · <b>macOS 26+</b> · Chip de Apple e Intel · Licencia <b>MIT</b> · 28 idiomas · Servidor MCP incluido</p>
             <figure class="guide-shot"><picture><source type="image/webp" srcset="../assets/shots/0.27.0/dashboard-800.webp 800w, ../assets/shots/0.27.0/dashboard-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../assets/shots/0.27.0/dashboard.png" alt="El panel rediseñado de Gantry con gráficos en directo de CPU, memoria, red y disco" width="3104" height="1986" fetchpriority="high" decoding="async"></picture><figcaption><span class="fig-n">Fig. 1</span><b>Panel.</b> Cada host con gráficas en directo de CPU, memoria, red y disco, sus contenedores con más uso y la actividad reciente.</figcaption></figure>
       </div>
     </section>
@@ -486,6 +497,7 @@
             <ul class="areas">
               <li><a href="features/#containers"><b>Contenedores</b></a><span>Crea, ejecuta, abre y modifica contenedores en cada host.</span><code>container run · docker exec -it</code></li>
               <li><a href="features/#images"><b>Imágenes y compilaciones</b></a><span>Descarga, compila, analiza y elimina imágenes.</span><code>docker build · trivy image</code></li>
+              <li><a href="features/#volumes"><b>Volúmenes</b></a><span>Copiar, clonar y hacer copias de seguridad de los datos de volúmenes, también a otro host.</span><code>docker volume · container volume</code></li>
               <li><a href="features/#compose"><b>Compose</b></a><span>Ejecuta un <code>docker-compose.yml</code> en Docker o en apple/container, y crea uno a partir de contenedores en ejecución.</span><code>docker compose up -d</code></li>
               <li><a href="features/#kubernetes"><b>Kubernetes</b></a><span>Explora cada contexto de kubeconfig o crea un clúster con apple/container.</span><code>kubectl logs -f</code></li>
               <li><a href="features/#fleet"><b>Hosts y flota</b></a><span>Este Mac, los hosts Docker por SSH y apple/container en un solo panel.</span><code>docker -H ssh://user@host</code></li>
@@ -515,6 +527,7 @@
               <li><a href="apple-container-kubernetes/">Kubernetes en apple/container</a></li>
               <li><a href="compare/">Gantry frente a Docker Desktop, OrbStack y Podman Desktop</a></li>
               <li><a href="docker-desktop-to-apple-container/">Desde Docker Desktop</a></li>
+              <li><a href="dev-containers-apple-container/">Contenedores de desarrollo</a></li>
             </ul>
           </div>
         </div>
@@ -527,6 +540,7 @@
           <div></div>
           <div class="sec-main">
             <ul class="releases">
+              <li><span class="ver">0.31.0 · 0.30.0</span><div><b>Deje Docker Desktop y proteja sus volúmenes</b><span class="p">Gantry 0.30.0 y 0.31.0 añaden copias de seguridad programadas de volúmenes, copias de volúmenes entre hosts, un asistente para dejar Docker Desktop u OrbStack, deshacer tras eliminar, nombres locales como <code>web.gantry.localhost</code>, contenedores de desarrollo y Preguntar a Gantry con el modelo del dispositivo. También puede cambiar la CPU y la memoria de un contenedor, ver imágenes más nuevas, ver los cambios de archivos de un contenedor y buscar en registros.</span></div></li>
               <li><span class="ver">0.29.0 · 0.28.0</span><div><b>Toda la flota en una tabla, e imágenes más seguras</b><span class="p">Gantry 0.28.0 y 0.29.0 añaden una sola tabla de actividad para todos los hosts, un historial de compilaciones, análisis de imágenes con Trivy o Grype, secretos del llavero para el entorno de los contenedores y una exportación a Compose. Puedes exportar los logs con tu filtro, dar una captura de pantalla a “Explicar fallo” y seguir las descargas, las compilaciones y las ejecuciones de Compose en la barra de menús.</span></div></li>
               <li><span class="ver">0.27.0</span><div><b>Kubernetes, Apple Intelligence y el resto de macOS</b><span class="p">Gantry 0.27.0 añade un navegador de Kubernetes, explica con Apple Intelligence por qué han fallado los contenedores y funciona con Spotlight, Siri, los widgets y el Centro de control. Es compatible con apple/container 1.7.1 y tiene un diseño nuevo que sigue las Human Interface Guidelines de Apple.</span></div></li>
             </ul>
@@ -581,7 +595,7 @@
             </details>
             <details class="faq-item">
               <summary>¿Es Gantry una alternativa a Docker Desktop, OrbStack o Podman Desktop?</summary>
-              <p>Como GUI, sí. Gantry es una app nativa de macOS y gratuita para gestionar contenedores, imágenes, volúmenes, redes, logs y estadísticas. Es un cliente, no un motor: usa el daemon de Docker que ya tienes en marcha (Docker Desktop, OrbStack, Colima) o la herramienta <a href="#apple">container</a> de Apple, y añade una vista multihost, hosts SSH y un servidor MCP. Consulta la <a href="compare/">comparativa</a>.</p>
+              <p>Como GUI, sí. Gantry es una app nativa de macOS y gratuita para gestionar contenedores, imágenes, volúmenes, redes, logs y estadísticas. Es un cliente, no un motor: usa el daemon de Docker que ya tienes en marcha (Docker Desktop, OrbStack, Colima) o la herramienta <a href="#apple">container</a> de Apple, y añade una vista multihost, hosts SSH y un servidor MCP. Consulta la <a href="compare/">comparativa</a>. Para cambiar, <b>Archivo ▸ Migrar desde Docker Desktop u OrbStack…</b> añade su motor anterior como host y copia sus imágenes y volúmenes.</p>
             </details>
             <details class="faq-item">
               <summary>¿Cómo instalo Gantry?</summary>
@@ -615,6 +629,7 @@
         <a href="docker-desktop-to-apple-container/">Desde Docker Desktop</a>
         <a href="containers-on-external-drive/">Disco externo</a>
         <a href="docker-run-to-container/">Desde docker run</a>
+        <a href="dev-containers-apple-container/">Contenedores de desarrollo</a>
         <a href="../llms.txt">llms.txt</a>
         <a href="#install">Instalar</a>
       </nav>

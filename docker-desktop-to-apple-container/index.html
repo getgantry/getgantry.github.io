@@ -47,7 +47,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Gantry fleet dashboard with Docker and apple/container hosts">
-  <meta property="article:modified_time" content="2026-11-23">
+  <meta property="article:modified_time" content="2026-12-03">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Move from Docker Desktop to Apple container: commands, Compose, volumes and gaps">
   <meta name="twitter:description" content="Switch from Docker Desktop to Apple&#x27;s container tool on a Mac: which docker command maps to which container command, how to bring images, volumes and Compose files over, and what is still missing.">
@@ -68,7 +68,7 @@
       "description": "Switch from Docker Desktop to Apple's container tool on a Mac: which docker command maps to which container command, how to bring images, volumes and Compose files over, and what is still missing.",
       "url": "https://getgantry.github.io/docker-desktop-to-apple-container/",
       "inLanguage": "en",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-03",
       "image": "https://getgantry.github.io/assets/dashboard.png",
       "author": {
         "@type": "Organization",
@@ -157,6 +157,14 @@
             "@type": "Answer",
             "text": "Yes. apple/container is open source under the Apache 2.0 license, and Gantry is MIT licensed. Both are free for companies of any size."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Gantry copy my Docker Desktop images and volumes to Apple container?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. File ▸ Move from Docker Desktop or OrbStack… copies the tagged images and the volumes that you select from the Docker engine to an apple/container host, one operation each, with progress in Activity. The source stays as it is."
+          }
         }
       ]
     },
@@ -182,41 +190,48 @@
         {
           "@type": "HowToStep",
           "position": 3,
+          "name": "Let Gantry move it",
+          "text": "Gantry 0.31 has an assistant for the move. It reads the old engine and copies to apple/container. It does not stop, change or remove anything at the source.",
+          "url": "https://getgantry.github.io/docker-desktop-to-apple-container/#assistant"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
           "name": "Bring your images",
           "text": "Images from a registry: pull them again with container image pull. Local images that exist only in Docker: save them to an archive and load it. container image load reads OCI archives, and recent Docker versions write an OCI layout with docker save. If the load fails, push the image to a registry and pull it.",
           "url": "https://getgantry.github.io/docker-desktop-to-apple-container/#images"
         },
         {
           "@type": "HowToStep",
-          "position": 4,
+          "position": 5,
           "name": "Move named volumes",
           "text": "Docker keeps volume data inside its VM. Copy each volume to a tar file with a short-lived container, then unpack it into a new apple/container volume:",
           "url": "https://getgantry.github.io/docker-desktop-to-apple-container/#volumes"
         },
         {
           "@type": "HowToStep",
-          "position": 5,
+          "position": 6,
           "name": "Compose files",
           "text": "The container CLI has no compose command. Open the docker-compose.yml in Gantry instead (Finder, File ▸ Open Compose File… or drag and drop). Gantry builds the build: services, creates the project network and named volumes, and starts the services in depends_on order. Services reach each other by service name through network DNS aliases.",
           "url": "https://getgantry.github.io/docker-desktop-to-apple-container/#compose"
         },
         {
           "@type": "HowToStep",
-          "position": 6,
+          "position": 7,
           "name": "Networks and ports",
           "text": "-p 8080:80 publishes a port on localhost, as in Docker. Each container also has its own IP address. Create a local DNS domain with sudo container system dns create test and run containers with --dns-domain test: they get names such as web.test. container network create makes user networks; containers on the same network reach each other. There is no --network host, none or container: mode.",
           "url": "https://getgantry.github.io/docker-desktop-to-apple-container/#networks"
         },
         {
           "@type": "HowToStep",
-          "position": 7,
+          "position": 8,
           "name": "What is missing",
-          "text": "No Docker Engine API. Tools that talk to /var/run/docker.sock, such as Testcontainers, the Docker SDKs or Dev Containers, do not see apple/container. No restart policies. --restart is not available; a container does not start again on its own. No Compose in the CLI. Gantry runs Compose files: see Compose files. No Docker Desktop extensions. Whole CPUs only: --cpus 0.5 does not work. Kubernetes is different: use container cluster, see Run Kubernetes on a Mac.",
+          "text": "No Docker Engine API. Tools that talk to /var/run/docker.sock, such as Testcontainers or the Docker SDKs, do not see apple/container. The VS Code Dev Containers extension does not either, but Gantry runs devcontainer.json: see Dev containers with apple/container. No restart policies. --restart is not available; a container does not start again on its own. No Compose in the CLI. Gantry runs Compose files: see Compose files. No Docker Desktop extensions. Whole CPUs only: --cpus 0.5 does not work. Kubernetes is different: use container cluster, see Run Kubernetes on a Mac.",
           "url": "https://getgantry.github.io/docker-desktop-to-apple-container/#missing"
         },
         {
           "@type": "HowToStep",
-          "position": 8,
+          "position": 9,
           "name": "Keep both while you switch",
           "text": "Gantry manages apple/container and any Docker engine (Docker Desktop, OrbStack, Colima, or Docker over SSH) in one sidebar. Move one project at a time, and keep Docker for the tools that need its API. When you no longer need it, you can remove Docker Desktop.",
           "url": "https://getgantry.github.io/docker-desktop-to-apple-container/#both"
@@ -281,7 +296,7 @@
 <p class="page-lead">Apple's <code>container</code> tool runs the same OCI images as Docker, so most of your work moves over with a few command changes. This guide maps Docker to <code>container</code>, moves images and volumes, and lists the gaps that you should know about before you switch.</p>
 
 <div class="tldr">
-<p><strong>In short.</strong> Install the signed <code>container</code> package, replace <code>docker</code> with <code>container</code> for run, build, logs, exec and images, copy named volumes with a tar file, and open your <code>docker-compose.yml</code> in Gantry, because the CLI has no <code>compose</code>. You can keep Docker Desktop installed while you try it.</p>
+<p><strong>In short.</strong> Install the signed <code>container</code> package, replace <code>docker</code> with <code>container</code> for run, build, logs, exec and images, copy named volumes with a tar file, and open your <code>docker-compose.yml</code> in Gantry, because the CLI has no <code>compose</code>. You can keep Docker Desktop installed while you try it. Gantry 0.31 can do the hosts, images and volumes for you: <strong>File ▸ Move from Docker Desktop or OrbStack…</strong>.</p>
 </div>
 
 <h2 id="why">What changes</h2>
@@ -316,6 +331,17 @@
 </tbody>
 </table></div>
 <p>Most flags of <code>run</code> are the same: <code>-d</code>, <code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--name</code>, <code>--rm</code>, <code>-it</code>, <code>-w</code>, <code>--entrypoint</code>, <code>--cpus</code> and <code>-m</code>. To convert a long command, paste it in Gantry: see <a href="../docker-run-to-container/">Create a container from a docker run command</a>.</p>
+
+<h2 id="assistant">Let Gantry move it</h2>
+<p>Gantry 0.31 has an assistant for the move. It reads the old engine and copies to apple/container. It does not stop, change or remove anything at the source.</p>
+<ol>
+  <li>Choose <strong>File ▸ Move from Docker Desktop or OrbStack…</strong>, or click the welcome card on the dashboard.</li>
+  <li><strong>Hosts.</strong> Gantry shows Docker Desktop, OrbStack, Colima and Rancher Desktop with what it found: the app, the socket and the Docker context. Click <strong>Add Hosts</strong>. A context that is already a host shows as already added.</li>
+  <li><strong>Images and Volumes.</strong> Select the Docker host as the source and the apple/container host as the target, then select the tagged images and the volumes. Each copy runs in Activity with its progress. An image that is already on the target is not selected.</li>
+  <li><strong>Compose Projects.</strong> Gantry lists the projects with their services and folders. Open each <code>docker-compose.yml</code> on the apple/container host, see <a href="#compose">Compose files</a>.</li>
+</ol>
+<figure class="guide-shot"><picture><source type="image/webp" srcset="../assets/shots/0.31.0/migrate-800.webp 800w, ../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../assets/shots/0.31.0/migrate.png" alt="Gantry assistant Move from Docker Desktop or OrbStack, step Hosts, with Docker Desktop and OrbStack found by app, socket and Docker context" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><b>Move from Docker Desktop or OrbStack.</b> Step 1 adds the engines that Gantry found as hosts.</figcaption></figure>
+<div class="callout callout-note"><span class="callout-tag">Note</span><div>The copy needs the old engine to run. An <code>amd64</code> image shows its architecture, because it runs under emulation on Apple silicon. The commands below do the same steps by hand.</div></div>
 
 <h2 id="images">Bring your images</h2>
 <p>Images from a registry: pull them again with <code>container image pull</code>. Local images that exist only in Docker: save them to an archive and load it. <code>container image load</code> reads OCI archives, and recent Docker versions write an OCI layout with <code>docker save</code>. If the load fails, push the image to a registry and pull it.</p>
@@ -354,7 +380,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 
 <h2 id="missing">What is missing</h2>
 <ul>
-  <li><strong>No Docker Engine API.</strong> Tools that talk to <code>/var/run/docker.sock</code>, such as Testcontainers, the Docker SDKs or Dev Containers, do not see apple/container.</li>
+  <li><strong>No Docker Engine API.</strong> Tools that talk to <code>/var/run/docker.sock</code>, such as Testcontainers or the Docker SDKs, do not see apple/container. The VS Code Dev Containers extension does not either, but Gantry runs <code>devcontainer.json</code>: see <a href="../dev-containers-apple-container/">Dev containers with apple/container</a>.</li>
   <li><strong>No restart policies.</strong> <code>--restart</code> is not available; a container does not start again on its own.</li>
   <li><strong>No Compose in the CLI.</strong> Gantry runs Compose files: see <a href="#compose">Compose files</a>.</li>
   <li><strong>No Docker Desktop extensions.</strong></li>
@@ -370,6 +396,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
   <li><a href="../containers-on-external-drive/">Store containers and volumes on an external drive on a Mac</a></li>
   <li><a href="../docker-run-to-container/">Create a container from a docker run command on Mac (docker run to container run)</a></li>
   <li><a href="../scan-container-images-mac/">Scan container images for vulnerabilities on a Mac with Trivy and Grype</a></li>
+  <li><a href="../dev-containers-apple-container/">Dev containers with Apple container on a Mac: devcontainer.json without Docker</a></li>
   <li><a href="../apple-container/">Apple container GUI for Mac: the complete apple/container guide</a></li>
   <li><a href="../apple-container-kubernetes/">Kubernetes on Apple container: a GUI for container cluster and a Kubernetes browser</a></li>
   <li><a href="../compare/">Gantry vs Docker Desktop vs OrbStack vs Podman Desktop on Mac (2026)</a></li>
@@ -382,9 +409,10 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 <details class="faq-item"><summary>Does docker compose work with Apple container?</summary><p>Not from the CLI: there is no <code>container compose</code>. Gantry reads the <code>docker-compose.yml</code> and runs the services on apple/container for you.</p></details>
 <details class="faq-item"><summary>Can I use Docker Desktop and Apple container at the same time?</summary><p>Yes. They do not share images or volumes, but they can run side by side. Gantry shows both in one window.</p></details>
 <details class="faq-item"><summary>Is Apple container free for commercial use?</summary><p>Yes. apple/container is open source under the Apache 2.0 license, and Gantry is MIT licensed. Both are free for companies of any size.</p></details>
+<details class="faq-item"><summary>Can Gantry copy my Docker Desktop images and volumes to Apple container?</summary><p>Yes. <strong>File ▸ Move from Docker Desktop or OrbStack…</strong> copies the tagged images and the volumes that you select from the Docker engine to an apple/container host, one operation each, with progress in Activity. The source stays as it is.</p></details>
 </div>
 
-<p class="updated">Last updated 2026-11-23.</p>
+<p class="updated">Last updated 2026-12-03.</p>
     </article>
     <footer class="docs-foot">
       <a href="../">Home</a>

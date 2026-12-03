@@ -47,7 +47,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="A Gantry flottairányítópultja Docker- és apple/container-gazdagépekkel">
-  <meta property="article:modified_time" content="2026-11-23">
+  <meta property="article:modified_time" content="2026-12-03">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Átállás a Docker Desktopról az Apple containerre: parancsok, Compose, kötetek és hiányok">
   <meta name="twitter:description" content="Váltás a Docker Desktopról az Apple container eszközére Macen: melyik docker parancsnak melyik container parancs felel meg, hogyan vihetők át az image-ek, kötetek és Compose-fájlok, és mi hiányzik még.">
@@ -68,7 +68,7 @@
       "description": "Váltás a Docker Desktopról az Apple container eszközére Macen: melyik docker parancsnak melyik container parancs felel meg, hogyan vihetők át az image-ek, kötetek és Compose-fájlok, és mi hiányzik még.",
       "url": "https://getgantry.github.io/hu/docker-desktop-to-apple-container/",
       "inLanguage": "hu",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-03",
       "image": "https://getgantry.github.io/assets/dashboard.png",
       "author": {
         "@type": "Organization",
@@ -157,6 +157,14 @@
             "@type": "Answer",
             "text": "Igen. Az apple/container nyílt forráskódú, Apache 2.0 licenccel, a Gantry pedig MIT licencű. Mindkettő ingyenes bármilyen méretű cég számára."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Át tudja másolni a Gantry az image-eimet és köteteimet a Docker Desktopból az Apple containerbe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Igen. A Fájl ▸ Áttérés a Docker Desktopról vagy az OrbStackről… a tagelt image-eket és a kiválasztott köteteket a Docker-motorból egy apple/container-gazdagépre másolja, mindegyiket külön műveletként, a haladással a Tevékenység nézetben. A forrás változatlan marad."
+          }
         }
       ]
     },
@@ -182,41 +190,48 @@
         {
           "@type": "HowToStep",
           "position": 3,
+          "name": "Bízza az áttérést a Gantryre",
+          "text": "A Gantry 0.31 varázslót kínál az áttéréshez. Beolvassa a régi motort, és apple/containerre másol. A forrásban semmit sem állít le, nem módosít és nem távolít el.",
+          "url": "https://getgantry.github.io/hu/docker-desktop-to-apple-container/#assistant"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
           "name": "Az image-ek átvitele",
           "text": "Registryből származó image-ek: töltse le őket újra a container image pull paranccsal. Csak a Dockerben létező helyi image-ek: mentse őket archívumba, és töltse be. A container image load OCI-archívumokat olvas, a Docker újabb verziói pedig OCI-elrendezést írnak a docker save paranccsal. Ha a betöltés sikertelen, töltse fel az image-et egy registrybe, és onnan töltse le.",
           "url": "https://getgantry.github.io/hu/docker-desktop-to-apple-container/#images"
         },
         {
           "@type": "HowToStep",
-          "position": 4,
+          "position": 5,
           "name": "Nevesített kötetek átvitele",
           "text": "A Docker a kötetek adatait a saját VM-jében tárolja. Másolja ki minden kötetét egy tar-fájlba egy rövid életű konténerrel, majd csomagolja ki egy új apple/container-kötetbe:",
           "url": "https://getgantry.github.io/hu/docker-desktop-to-apple-container/#volumes"
         },
         {
           "@type": "HowToStep",
-          "position": 5,
+          "position": 6,
           "name": "Compose-fájlok",
           "text": "A container CLI-ben nincs compose parancs. Ehelyett nyissa meg a docker-compose.yml fájlt a Gantryben (a Finderből, a Fájl ▸ Compose-fájl megnyitása… menüponttal vagy húzással). A Gantry buildeli a build: szolgáltatásokat, létrehozza a projekt hálózatát és nevesített köteteit, majd depends_on sorrendben elindítja a szolgáltatásokat. A szolgáltatások szolgáltatásnév alapján érik el egymást, hálózati DNS-aliasokon keresztül.",
           "url": "https://getgantry.github.io/hu/docker-desktop-to-apple-container/#compose"
         },
         {
           "@type": "HowToStep",
-          "position": 6,
+          "position": 7,
           "name": "Hálózatok és portok",
           "text": "A -p 8080:80 a localhost címen tesz közzé egy portot, ahogy a Dockerben. Minden konténernek saját IP-címe is van. Hozzon létre egy helyi DNS-tartományt a sudo container system dns create test paranccsal, és futtassa a konténereket a --dns-domain test kapcsolóval: ilyen neveket kapnak, mint web.test. A container network create felhasználói hálózatokat hoz létre; az azonos hálózaton lévő konténerek elérik egymást. Nincs --network host, none vagy container: mód.",
           "url": "https://getgantry.github.io/hu/docker-desktop-to-apple-container/#networks"
         },
         {
           "@type": "HowToStep",
-          "position": 7,
+          "position": 8,
           "name": "Ami hiányzik",
-          "text": "Nincs Docker Engine API. A /var/run/docker.sock socketen kommunikáló eszközök, például a Testcontainers, a Docker SDK-k vagy a Dev Containers, nem látják az apple/containert. Nincsenek újraindítási szabályok. A --restart nem érhető el; a konténer magától nem indul újra. Nincs Compose a CLI-ben. A Gantry futtatja a Compose-fájlokat: lásd Compose-fájlok. Nincsenek Docker Desktop-bővítmények. Csak egész CPU-k: a --cpus 0.5 nem működik. A Kubernetes másképp működik: használja a container cluster parancsot, lásd Kubernetes futtatása Macen.",
+          "text": "Nincs Docker Engine API. A /var/run/docker.sock socketet használó eszközök, például a Testcontainers vagy a Docker SDK-k, nem látják az apple/containert. A VS Code Dev Containers bővítménye sem, a Gantry viszont futtatja a devcontainer.json fájlt: lásd Fejlesztői konténerek apple/containerrel. Nincsenek újraindítási szabályok. A --restart nem érhető el; a konténer magától nem indul újra. Nincs Compose a CLI-ben. A Gantry futtatja a Compose-fájlokat: lásd Compose-fájlok. Nincsenek Docker Desktop-bővítmények. Csak egész CPU-k: a --cpus 0.5 nem működik. A Kubernetes másképp működik: használja a container cluster parancsot, lásd Kubernetes futtatása Macen.",
           "url": "https://getgantry.github.io/hu/docker-desktop-to-apple-container/#missing"
         },
         {
           "@type": "HowToStep",
-          "position": 8,
+          "position": 9,
           "name": "Mindkettő megtartása a váltás alatt",
           "text": "A Gantry egyetlen oldalsávban kezeli az apple/containert és bármely Docker-motort (Docker Desktop, OrbStack, Colima vagy Docker SSH-n keresztül). Egyszerre egy projektet vigyen át, és tartsa meg a Dockert azokhoz az eszközökhöz, amelyeknek az API-ja kell. Ha már nincs rá szüksége, eltávolíthatja a Docker Desktopot.",
           "url": "https://getgantry.github.io/hu/docker-desktop-to-apple-container/#both"
@@ -281,7 +296,7 @@
 <p class="page-lead">Az Apple <code>container</code> eszköze ugyanazokat az OCI-image-eket futtatja, mint a Docker, így a munkája nagy része néhány parancs módosításával átvihető. Ez az útmutató megfelelteti a Dockert a <code>container</code> eszköznek, átviszi az image-eket és a köteteket, és felsorolja azokat a hiányosságokat, amelyekről a váltás előtt tudnia kell.</p>
 
 <div class="tldr">
-<p><strong>Röviden.</strong> Telepítse az aláírt <code>container</code> csomagot, a run, build, logs, exec és images parancsoknál cserélje a <code>docker</code> szót <code>container</code>-re, a nevesített köteteket másolja át egy tar-fájllal, a <code>docker-compose.yml</code> fájlt pedig nyissa meg a Gantryben, mert a CLI-ben nincs <code>compose</code>. A kipróbálás idejére a Docker Desktop telepítve maradhat.</p>
+<p><strong>Röviden.</strong> Telepítse az aláírt <code>container</code> csomagot, a run, build, logs, exec és images parancsoknál cserélje a <code>docker</code> szót <code>container</code>-re, a nevesített köteteket másolja át egy tar-fájllal, a <code>docker-compose.yml</code> fájlt pedig nyissa meg a Gantryben, mert a CLI-ben nincs <code>compose</code>. A kipróbálás idejére a Docker Desktop telepítve maradhat. A Gantry 0.31 elvégzi Ön helyett a gazdagépek, image-ek és kötetek áthozatalát: <strong>Fájl ▸ Áttérés a Docker Desktopról vagy az OrbStackről…</strong>.</p>
 </div>
 
 <h2 id="why">Mi változik</h2>
@@ -316,6 +331,17 @@
 </tbody>
 </table></div>
 <p>A <code>run</code> legtöbb kapcsolója ugyanaz: <code>-d</code>, <code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--name</code>, <code>--rm</code>, <code>-it</code>, <code>-w</code>, <code>--entrypoint</code>, <code>--cpus</code> és <code>-m</code>. Egy hosszú parancs átalakításához illessze be a Gantrybe: lásd <a href="../docker-run-to-container/">Konténer létrehozása docker run parancsból</a>.</p>
+
+<h2 id="assistant">Bízza az áttérést a Gantryre</h2>
+<p>A Gantry 0.31 varázslót kínál az áttéréshez. Beolvassa a régi motort, és apple/containerre másol. A forrásban semmit sem állít le, nem módosít és nem távolít el.</p>
+<ol>
+  <li>Válassza a <strong>Fájl ▸ Áttérés a Docker Desktopról vagy az OrbStackről…</strong> lehetőséget, vagy kattintson az irányítópult üdvözlőkártyájára.</li>
+  <li><strong>Gazdagépek.</strong> A Gantry megmutatja a Docker Desktopot, az OrbStacket, a Colimát és a Rancher Desktopot azzal, amit talált: az alkalmazást, a socketet és a Docker-kontextust. Kattintson a <strong>Gazdagépek hozzáadása</strong> gombra. A már gazdagépként felvett kontextus már hozzáadottként jelenik meg.</li>
+  <li><strong>Image-ek és kötetek.</strong> Válassza forrásnak a Docker-gazdagépet, célnak az apple/container-gazdagépet, majd a tagelt image-eket és a köteteket. Minden másolás a Tevékenység nézetben fut a haladással. A célon már meglévő image nincs kijelölve.</li>
+  <li><strong>Compose-projektek.</strong> A Gantry listázza a projekteket a szolgáltatásaikkal és mappáikkal. Nyissa meg mindegyik <code>docker-compose.yml</code> fájlt az apple/container-gazdagépen, lásd: <a href="#compose">Compose-fájlok</a>.</li>
+</ol>
+<figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="A Gantry Áttérés a Docker Desktopról vagy az OrbStackről varázslója, Gazdagépek lépés, a Docker Desktop és az OrbStack alkalmazás, socket és Docker-kontextus alapján megtalálva" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><b>Áttérés a Docker Desktopról vagy az OrbStackről.</b> Az 1. lépés gazdagépként hozzáadja a Gantry által talált motorokat.</figcaption></figure>
+<div class="callout callout-note"><span class="callout-tag">Megjegyzés</span><div>A másoláshoz a régi motornak futnia kell. Az <code>amd64</code> image megmutatja az architektúráját, mert Apple siliconon emulációban fut. Az alábbi parancsok ugyanezeket a lépéseket kézzel végzik el.</div></div>
 
 <h2 id="images">Az image-ek átvitele</h2>
 <p>Registryből származó image-ek: töltse le őket újra a <code>container image pull</code> paranccsal. Csak a Dockerben létező helyi image-ek: mentse őket archívumba, és töltse be. A <code>container image load</code> OCI-archívumokat olvas, a Docker újabb verziói pedig OCI-elrendezést írnak a <code>docker save</code> paranccsal. Ha a betöltés sikertelen, töltse fel az image-et egy registrybe, és onnan töltse le.</p>
@@ -354,7 +380,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 
 <h2 id="missing">Ami hiányzik</h2>
 <ul>
-  <li><strong>Nincs Docker Engine API.</strong> A <code>/var/run/docker.sock</code> socketen kommunikáló eszközök, például a Testcontainers, a Docker SDK-k vagy a Dev Containers, nem látják az apple/containert.</li>
+  <li><strong>Nincs Docker Engine API.</strong> A <code>/var/run/docker.sock</code> socketet használó eszközök, például a Testcontainers vagy a Docker SDK-k, nem látják az apple/containert. A VS Code Dev Containers bővítménye sem, a Gantry viszont futtatja a <code>devcontainer.json</code> fájlt: lásd <a href="../dev-containers-apple-container/">Fejlesztői konténerek apple/containerrel</a>.</li>
   <li><strong>Nincsenek újraindítási szabályok.</strong> A <code>--restart</code> nem érhető el; a konténer magától nem indul újra.</li>
   <li><strong>Nincs Compose a CLI-ben.</strong> A Gantry futtatja a Compose-fájlokat: lásd <a href="#compose">Compose-fájlok</a>.</li>
   <li><strong>Nincsenek Docker Desktop-bővítmények.</strong></li>
@@ -370,6 +396,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
   <li><a href="../containers-on-external-drive/">Konténerek és kötetek tárolása külső meghajtón Macen</a></li>
   <li><a href="../docker-run-to-container/">Konténer létrehozása docker run parancsból Macen (docker run → container run)</a></li>
   <li><a href="../scan-container-images-mac/">Konténer-image-ek sebezhetőségvizsgálata Macen Trivyvel és Grype-pal</a></li>
+  <li><a href="../dev-containers-apple-container/">Fejlesztői konténerek Apple containerrel Macen: devcontainer.json Docker nélkül</a></li>
   <li><a href="../apple-container/">Apple container GUI Macre: a teljes apple/container-útmutató</a></li>
   <li><a href="../apple-container-kubernetes/">Kubernetes az Apple containeren: GUI a container clusterhez és Kubernetes-böngésző</a></li>
   <li><a href="../compare/">Gantry vs. Docker Desktop vs. OrbStack vs. Podman Desktop Macen (2026)</a></li>
@@ -382,9 +409,10 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 <details class="faq-item"><summary>Működik a docker compose az Apple containerrel?</summary><p>A CLI-ből nem: nincs <code>container compose</code>. A Gantry beolvassa a <code>docker-compose.yml</code> fájlt, és Ön helyett futtatja a szolgáltatásokat az apple/containeren.</p></details>
 <details class="faq-item"><summary>Használhatom egyszerre a Docker Desktopot és az Apple containert?</summary><p>Igen. Nem osztoznak az image-eken és a köteteken, de futhatnak egymás mellett. A Gantry mindkettőt egy ablakban mutatja.</p></details>
 <details class="faq-item"><summary>Ingyenes az Apple container kereskedelmi használatra?</summary><p>Igen. Az apple/container nyílt forráskódú, Apache 2.0 licenccel, a Gantry pedig MIT licencű. Mindkettő ingyenes bármilyen méretű cég számára.</p></details>
+<details class="faq-item"><summary>Át tudja másolni a Gantry az image-eimet és köteteimet a Docker Desktopból az Apple containerbe?</summary><p>Igen. A <strong>Fájl ▸ Áttérés a Docker Desktopról vagy az OrbStackről…</strong> a tagelt image-eket és a kiválasztott köteteket a Docker-motorból egy apple/container-gazdagépre másolja, mindegyiket külön műveletként, a haladással a Tevékenység nézetben. A forrás változatlan marad.</p></details>
 </div>
 
-<p class="updated">Utoljára frissítve: 2026-11-23.</p>
+<p class="updated">Utoljára frissítve: 2026-12-03.</p>
     </article>
     <footer class="docs-foot">
       <a href="../">Kezdőlap</a>

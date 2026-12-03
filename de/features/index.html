@@ -195,7 +195,7 @@
             "name": "Ist Gantry eine Alternative zu Docker Desktop, OrbStack oder Podman Desktop?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Als GUI: ja. Gantry ist eine kostenlose, native macOS-App zum Verwalten von Containern, Images, Volumes, Netzwerken, Logs und Statistiken. Es ist ein Client, keine Engine: Gantry nutzt den Docker-Daemon, den du schon betreibst (Docker Desktop, OrbStack, Colima), oder Apples container-Tool und ergänzt eine Ansicht über mehrere Hosts, SSH-Hosts und einen MCP-Server. Siehe den Vergleich."
+              "text": "Als GUI: ja. Gantry ist eine kostenlose, native macOS-App zum Verwalten von Containern, Images, Volumes, Netzwerken, Logs und Statistiken. Es ist ein Client, keine Engine: Gantry nutzt den Docker-Daemon, den du schon betreibst (Docker Desktop, OrbStack, Colima), oder Apples container-Tool und ergänzt eine Ansicht über mehrere Hosts, SSH-Hosts und einen MCP-Server. Siehe den Vergleich. Für den Umstieg fügt Ablage ▸ Von Docker Desktop oder OrbStack umziehen… die alte Engine als Host hinzu und kopiert ihre Images und Volumes."
             }
           },
           {
@@ -276,6 +276,38 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Ja. Gantry enthält einen MCP-Server und macOS App Intents. So erreichen Claude, Kurzbefehle, Siri und Skripte auf jedem Host, auch auf SSH-Hosts, dasselbe wie die GUI: Container, Images, Volumes, Netzwerke, Compose, apple/container-Maschinen, Kubernetes-Cluster, die apple_*-Systemwerkzeuge (Dienste, Builder, Registrys, Eigenschaften, Logs, Kernel) und Port-Freigabe. Ab macOS 26 fragt Fehler erklären… außerdem Apple Intelligence, warum ein Container ausgefallen ist. Füge den MCP-Server mit claude mcp add gantry -- /Applications/Gantry.app/Contents/Resources/gantry-mcp hinzu."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wie ziehe ich von Docker Desktop oder OrbStack zu Gantry um?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Wählen Sie Ablage ▸ Von Docker Desktop oder OrbStack umziehen…. Gantry findet Docker Desktop, OrbStack, Colima und Rancher Desktop, fügt jede Engine als Host hinzu, kopiert die gewählten Images und Volumes auf einen apple/container-Host und listet Ihre Compose-Projekte. An der Quelle ändert sich nichts, Sie können das alte Werkzeug also behalten, während Sie umsteigen. Siehe Von Docker Desktop zu Apple container umziehen."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Unterstützt Gantry Dev-Container (devcontainer.json)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja. Wählen Sie Ablage ▸ Dev-Container öffnen… oder ziehen Sie den Projektordner auf das Fenster. Gantry liest devcontainer.json, lädt oder baut das Image, bindet den Ordner ein, veröffentlicht die Ports und führt die Lebenszyklusbefehle auf apple/container oder dem lokalen Docker aus. Einstellungen, die Gantry nicht nutzt, etwa features, zeigt es an. Siehe Dev-Container mit apple/container."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Was sendet „Gantry fragen“, und kann es meine Container ändern?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "„Gantry fragen“ nutzt nur das Modell von Apple Intelligence auf dem Gerät, Ihre Frage und die Host-Daten bleiben also auf Ihrem Mac. Für die Antwort liest es Listen, Logs und Einstellungen. Eine Änderung, etwa ein Neustart oder ein Entfernen, kommt als Plan, der erst nach einem Klick auf Ausführen läuft; ein Entfernen fragt zusätzlich nach. Ist Apple Intelligence aus, sagt Gantry das und tut nichts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kann ich einen Container mit seinem Namen im Browser öffnen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja. Schalten Sie Einstellungen ▸ Domains ein. Jeder laufende Container mit einem HTTP-Port öffnet unter http://<name>.gantry.localhost, ein Compose-Dienst unter http://<service>-<project>.gantry.localhost. Den Port legt das Label gantry.http-port fest. HTTPS ist optional und nutzt ein lokales Zertifikat, das Sie im macOS-Dialog bestätigen."
             }
           }
         ]
@@ -362,6 +394,11 @@
           <div class="sec-main">
             <dl class="items">
               <div><dt>Einen <code>docker run</code> einsetzen</dt><dd>Setze einen <code>docker run</code>-, <code>podman run</code>- oder <code>container run</code>-Befehl ein, und Gantry füllt das Formular „Neuer Container“ aus, mit einer Liste der Flags, die es nicht verwenden kann. Kopiere jeden Container zurück als Befehl oder sichere ihn als Rezept. <a href="../docker-run-to-container/">So funktioniert es</a></dd></div>
+              <div><dt>Dev-Container</dt><dd><b>Ablage ▸ Dev-Container öffnen…</b> (<span class="kbd">⇧⌘O</span>) oder ein abgelegter Ordner liest <code>devcontainer.json</code>. Gantry lädt oder baut das Image, bindet den Ordner unter <code>/workspaces/&lt;name&gt;</code> ein, veröffentlicht die Ports und führt die Lebenszyklusbefehle aus, auf apple/container oder dem lokalen Docker. Danach öffnen Sie ein Terminal, oder VS Code bei Docker. Siehe <a href="../dev-containers-apple-container/">Dev-Container mit apple/container</a>.</dd></div>
+              <div><dt>Container unter name.gantry.localhost</dt><dd>Schalten Sie <b>Einstellungen ▸ Domains</b> ein, und jeder laufende Container mit einem HTTP-Port öffnet unter <code>http://web.gantry.localhost</code>, ein Compose-Dienst unter <code>http://web-shop.gantry.localhost</code>. Ein Proxy in Gantry leitet die Anfragen weiter, auch WebSockets. Optionales HTTPS nutzt ein lokales Zertifikat, dem Sie im macOS-Dialog vertrauen. Das funktioniert für apple/container, das lokale Docker und SSH-Portweiterleitungen.</dd></div>
+              <div><dt>Entfernen widerrufen</dt><dd>Wenn Sie einen gestoppten Container, ein unbenutztes Image, ein Volume oder ein Netzwerk entfernen, wartet Gantry 6 Sekunden und zeigt <b>Widerrufen</b>. Klicken Sie darauf oder drücken Sie <span class="kbd">⌘Z</span>, um das Objekt zu behalten. Ein Entfernen, das Daten kosten kann, etwa bei einem laufenden Container oder einem eingebundenen Volume, fragt weiterhin vorher. Abschalten können Sie es mit <b>Widerrufen nach dem Entfernen erlauben</b> in den Einstellungen.</dd></div>
+              <div><dt>CPU und Speicher eines Containers ändern</dt><dd><b>Ressourcen bearbeiten…</b> ändert CPU, Speicher und Neustartrichtlinie eines Containers. Bei Docker bekommt der laufende Container die neuen Werte. Bei apple/container erstellt Gantry den Container nach Ihrer Bestätigung mit den neuen Werten neu.</dd></div>
+              <div><dt>Dateiänderungen eines Containers</dt><dd>Der Tab <b>Änderungen</b> listet die Dateien, die ein Container hinzugefügt, geändert oder gelöscht hat, als Liste oder Baum. <b>Als Image committen…</b> bietet Repository, Tag, Nachricht, Autor und eine Pause-Option.</dd></div>
               <div><dt>Integriertes Exec-Terminal</dt><dd>Vollständige Terminalemulation in jedem laufenden Container, lokal oder remote – mit Farbthemen (System, Solarized, Dracula, Nord).</dd></div>
               <div><dt>Dateibrowser mit Drag &amp; Drop</dt><dd>Durchsuche das Dateisystem eines Containers, bewege Dateien hinein und heraus und lege ganze Ordner direkt aus dem Finder ab – auf Docker- und apple/container-Hosts gleichermaßen.</dd></div>
               <div><dt>Im Browser öffnen &amp; weiterleiten</dt><dd>Ein Klick öffnet einen veröffentlichten Port. SSH-Ports werden automatisch zu <code>localhost</code> getunnelt – und ist der Port belegt, wählt Gantry einen freien, den du ändern kannst.</dd></div>
@@ -369,9 +406,17 @@
               <div><dt>Schlüsselbund-Geheimnisse in der Umgebung</dt><dd>Bewahre Passwörter und Tokens im Schlüsselbund von macOS auf (<b>Einstellungen → Geheimnisse</b>) und verwende sie als Umgebungsvariablen in „Neuer Container“ und „Schnellstart“. Das Formular zeigt <code>keychain:NAME</code>, nie den Wert, und Gantry liest den Wert erst, wenn es den Container erstellt. Compose-Export, Rezepte und „Als Befehl kopieren“ schreiben den Namen, nicht den Wert.</dd></div>
               <div><dt>Viele auf einmal bearbeiten</dt><dd>Wähle mehrere Container, Images, Volumes oder Netzwerke aus und starte, stoppe, starte neu oder entferne sie in einem Schritt, mit Fortschrittsanzeige und einem Ergebnis für jedes Objekt.</dd></div>
               <div><dt>Statistiken in Echtzeit</dt><dd>CPU, Arbeitsspeicher, Netzwerk- &amp; Festplatten-I/O live als Diagramm, gemessen im Sekundentakt.</dd></div>
+              <div><dt>Netzwerkpakete und Verluste</dt><dd>Der Tab Statistiken zeigt Paketraten, verworfene Pakete und Fehler für jede Richtung, und Ressourcennutzung kann nach Paketen und Verlusten sortieren. Gantry zeigt sie, wenn der Host sie meldet: Docker tut das, apple/container 1.7.1 meldet nur Bytes.</dd></div>
+              <div><dt>Checkpoints (experimentell)</dt><dd>Auf einem Docker-Host mit experimentellen Funktionen und CRIU erstellt, stellt wieder her und löscht der Tab <b>Checkpoints</b> eines Containers Checkpoints, wie <code>docker checkpoint</code>. Andere Hosts zeigen den Tab nicht.</dd></div>
               <div><dt>Container auf einer externen Festplatte</dt><dd>Verschiebe alle apple/container-Daten auf eine externe Festplatte, lege Volumes auf einer Festplatte deiner Wahl ab und erhalte eine klare Warnung, wenn diese Festplatte nicht angeschlossen ist. <a href="../containers-on-external-drive/">Zur Anleitung</a></dd></div>
             </dl>
             <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/stats-800.webp 800w, ../../assets/stats-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/stats.png" alt="Live-Statistiken eines Containers: Diagramme für CPU, Arbeitsspeicher, Netzwerk- und Festplatten-I/O" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 1</span><b>Live-Statistiken.</b> CPU, Arbeitsspeicher, Netzwerk- &amp; Festplatten-I/O, jede Sekunde gemessen.</figcaption></figure>
+            <div class="figs">
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/domains-800.webp 800w, ../../assets/shots/0.31.0/domains-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/domains.png" alt="Gantry-Containerdetail von web mit dem Link Lokale Domain http://web.gantry.localhost" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 2</span><b>Lokale Domain.</b> Der Container web öffnet unter http://web.gantry.localhost.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/undo-800.webp 800w, ../../assets/shots/0.31.0/undo-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/undo.png" alt="Gantry-Containerliste mit der Meldung Removed worker und einer Taste Widerrufen" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 3</span><b>Widerrufen.</b> Das Entfernen läuft nach 6 Sekunden. Bis dahin behalten Widerrufen oder ⌘Z den Container.</figcaption></figure>
+            </div>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/devcontainer-run-800.webp 800w, ../../assets/shots/0.31.0/devcontainer-run-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/devcontainer-run.png" alt="Gantry-Fenster Dev-Container öffnen nach dem Start, mit der Ausgabe von pip install und Dev-Container läuft" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 4</span><b>Dev-Container.</b> Die Lebenszyklusbefehle liefen auf apple/container. Terminal öffnen öffnet eine Shell im Arbeitsordner.</figcaption></figure>
+            <ul class="links"><li><a href="../dev-containers-apple-container/">Dev-Container mit Apple container auf dem Mac: devcontainer.json ohne Docker</a></li></ul>
           </div>
         </div>
       </div>
@@ -384,11 +429,32 @@
           <div class="sec-main">
             <dl class="items">
               <div><dt>Images bauen &amp; pullen</dt><dd>Zieh ein Dockerfile auf das Fenster, um mit Live-Log zu bauen, oder pulle per Referenz mit Fortschritt pro Layer. Taggen, bereinigen und die Layer-Historie lesen. Ein Badge markiert Images, die für eine andere CPU-Architektur als die des Hosts gebaut wurden.</dd></div>
+              <div><dt>Images suchen</dt><dd>Durchsuchen Sie Docker Hub und andere Registries, sehen Sie die Tags eines Images und laden Sie eines.</dd></div>
+              <div><dt>Image-Updates</dt><dd>Gantry prüft die Registry und markiert Images und Container, für deren Tag es ein neueres Image gibt.</dd></div>
               <div><dt>Build-Verlauf</dt><dd>Jeder Host hat einen Bereich <b>Builds</b>: die Builds mit ihren Schritten, Cache-Treffern und ihrem Log. Gantry behält die Builds, die es startet, mit den Namen der Build-Argumente, aber ohne ihre Werte. Auf Docker-Hosts liest es auch <code>docker buildx history</code> (buildx 0.23.0 oder neuer). apple/container führt keinen Build-Verlauf, dort siehst du also die Builds, die Gantry gestartet hat.</dd></div>
               <div><dt>Images mit Trivy oder Grype prüfen</dt><dd>Wähle <b>Auf Schwachstellen prüfen…</b> bei einem Image. Gantry führt das Trivy (0.50.0 oder neuer) oder Grype (0.74.0 oder neuer) aus, das du installiert hast, zum Beispiel mit Homebrew, und gruppiert die Funde von Kritisch bis Unbekannt. <b>SBOM exportieren</b> schreibt CycloneDX oder, mit Trivy, SPDX. Das funktioniert auf apple/container, lokalem Docker und Docker über SSH; dort prüft Gantry die Registry-Kopie eines getaggten Images.</dd></div>
               <div><dt>Private Registrys</dt><dd>Pulls nutzen das <code>docker login</code>, das du schon ausgeführt hast – Gantry holt die Anmeldedaten aus <code>~/.docker/config.json</code>, Credential-Helper und dem Schlüsselbund, beim Erstellen, beim Schnellstart und bei Compose gleichermaßen.</dd></div>
               <div><dt>Speicherplatz freigeben</dt><dd>Ein Bereich zeigt, was Platz belegt – verwaiste Images, gestoppte Container, ungenutzte Volumes, Build-Cache – mit Größen, und bereinigt einzeln oder alles auf einmal. Auf apple/container führt er außerdem „Festplatte trimmen“ aus.</dd></div>
+              <div><dt>Modelle von Docker Model Runner</dt><dd>Auf einem Docker-Host mit Docker Model Runner listet der Bereich <b>Modelle</b> die lokalen KI-Modelle. Laden Sie ein Modell mit Fortschritt, sehen Sie Größe, Format und Endpunkt, senden Sie einen Testprompt und entfernen Sie es.</dd></div>
             </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="sec" id="volumes">
+      <div class="wrap">
+        <div class="sec-head"><div><h2>Volumes</h2></div><p>Volume-Daten sichern, klonen und kopieren, auch auf einen anderen Host.</p></div>
+        <div class="sec-body">
+          <ul class="rail"><li>docker volume create</li><li>container volume</li><li>tar -czf</li></ul>
+          <div class="sec-main">
+            <dl class="items">
+              <div><dt>Volume-Sicherungen nach Zeitplan</dt><dd>Wählen Sie <b>Nach Zeitplan sichern…</b> bei einem Volume. Wählen Sie einen Ordner (auch auf einem externen Laufwerk), täglich oder wöchentlich, eine Uhrzeit und die Zahl der Kopien, die bleiben. Solange Gantry läuft, schreibt es zu dieser Zeit ein tar-Archiv, löscht die ältesten Kopien und holt eine verpasste Sicherung beim nächsten Start nach. Das funktioniert auf apple/container und auf Docker-Hosts, lokal und über SSH.</dd></div>
+              <div><dt>Volumes klonen, exportieren, importieren und kopieren</dt><dd><b>Klonen…</b> erstellt eine Kopie auf demselben Host. <b>Als .tar.gz exportieren…</b> und <b>Aus Archiv importieren…</b> schreiben und lesen Archive. <b>Auf anderen Host kopieren…</b> streamt ein Volume von einem Host zum anderen, etwa von Docker über SSH zu apple/container, ohne Datei auf Ihrem Mac. Jede Kopie zeigt ihren Fortschritt in Aktivität und in der Menüleiste, mit Abbrechen. Eine fehlgeschlagene Kopie entfernt das halbe Volume.</dd></div>
+            </dl>
+            <div class="figs">
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/volume-menu-800.webp 800w, ../../assets/shots/0.31.0/volume-menu-1600.webp 1230w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/volume-menu.png" alt="Gantry-Volume-Menü mit Klonen, Als .tar.gz exportieren, Auf anderen Host kopieren und Nach Zeitplan sichern" width="1230" height="1478" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 5</span><b>Volume-Menü.</b> Klonen, exportieren, importieren, auf einen anderen Host kopieren und nach Zeitplan sichern.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/backup-sheet-800.webp 800w, ../../assets/shots/0.31.0/backup-sheet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/backup-sheet.png" alt="Gantry-Fenster zur Sicherung von db-data nach Zeitplan mit Ordner, Wiederholen täglich, Uhrzeit 03:00 und 7 Kopien behalten" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 6</span><b>Sicherungsplan.</b> Ein Ordner, täglich oder wöchentlich, eine Uhrzeit und die Zahl der Kopien, die bleiben.</figcaption></figure>
+            </div>
           </div>
         </div>
       </div>
@@ -417,7 +483,7 @@
               <div><dt>Kubernetes-Browser</dt><dd>Durchsuche Pods, Deployments, StatefulSets, DaemonSets, Services, Ingresses, ConfigMaps, Secrets, Nodes und Ereignisse in jedem Kubeconfig-Kontext. Verfolge Pod-Logs, öffne eine Shell, leite einen Port weiter, skaliere, starte ein Rollout neu und wende YAML an. Gantry spricht selbst mit der Kubernetes-API, ein mit <code>container cluster create</code> erstellter Cluster lässt sich also ohne weitere Installation durchsuchen: kein <code>kubectl</code>.</dd></div>
               <div><dt>Kubernetes-Cluster</dt><dd>Erstelle mit <code>container cluster</code> einen Kubernetes-Cluster: Lege die Größe der Control Plane und der Worker getrennt fest, wähle das CNI und sieh die Nodes, die Kubernetes-Version und den Kubeconfig-Kontext. Cluster-Nodes sind gegen versehentliches Stoppen und Löschen gesperrt. <a href="../apple-container-kubernetes/">Mehr erfahren</a></dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/kubernetes-browser-800.webp 800w, ../../assets/shots/0.27.0/kubernetes-browser-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/kubernetes-browser.png" alt="Gantry-Kubernetes-Browser mit Pods, Logs und Portweiterleitungen" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 2</span><b>Kubernetes-Browser.</b> Pods, Logs, Shell und Portweiterleitungen für jeden Kontext.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/kubernetes-browser-800.webp 800w, ../../assets/shots/0.27.0/kubernetes-browser-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/kubernetes-browser.png" alt="Gantry-Kubernetes-Browser mit Pods, Logs und Portweiterleitungen" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 7</span><b>Kubernetes-Browser.</b> Pods, Logs, Shell und Portweiterleitungen für jeden Kontext.</figcaption></figure>
             <ul class="links"><li><a href="../apple-container-kubernetes/">Kubernetes auf apple/container</a></li><li><a href="../apple-container-kubernetes/#terminal">Kubernetes auf dem Mac</a></li></ul>
           </div>
         </div>
@@ -433,12 +499,15 @@
               <div><dt>Ein Dashboard für jeden Host</dt><dd>Lokaler Daemon, SSH-Flotte und apple/container auf einem Bildschirm – Live-Sparklines für CPU und Arbeitsspeicher, Aufschlüsselung nach Container-Status und Probleme, die dich direkt zum Verursacher führen.</dd></div>
               <div><dt>Remote-Hosts über SSH</dt><dd>Tunnelt genau wie <code>docker -H ssh://</code> über <code>dial-stdio</code> – ProxyJump-Bastion-Hosts, Authentifizierung mit mehreren Schlüsseln, automatische Neuverbindung. Auf dem Server ist nichts zu installieren, Secrets liegen im Schlüsselbund. Import mit einem Klick aus <code>~/.ssh/config</code> und <code>docker context ls</code>.</dd></div>
               <div><dt>Ressourcennutzung für alle Hosts</dt><dd>Eine sortierbare Tabelle der laufenden Container auf jedem verbundenen Host: Host, Name, Image, CPU, Arbeitsspeicher, Netzwerk-I/O, Festplatten-I/O und Laufzeit. Filtere nach Name, Image oder Host oder zeige nur einen Host. Doppelklicke auf eine Zeile, um den Container zu öffnen. Die Tabelle nutzt die Messwerte, die Gantry ohnehin alle 5 Sekunden erfasst, und öffnet daher keine neuen Statistik-Streams. Öffne sie in der Seitenleiste, mit <span class="kbd">⌘K</span> oder mit <code>gantry://open/usage</code>.</dd></div>
+              <div><dt>Von Docker Desktop oder OrbStack umziehen</dt><dd><b>Ablage ▸ Von Docker Desktop oder OrbStack umziehen…</b> findet Docker Desktop, OrbStack, Colima und Rancher Desktop an ihren Apps, Sockets und Docker-Kontexten, auch wenn sie nicht laufen. Der Assistent fügt jede Engine als Host hinzu, kopiert die gewählten Images und Volumes auf einen apple/container-Host und listet Ihre Compose-Projekte. An der Quelle stoppt oder entfernt er nichts.</dd></div>
             </dl>
             <div class="figs">
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/fleet-800.webp 800w, ../../assets/fleet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/fleet.png" alt="Flotten-Dashboard mit einem apple/container-Host und einem Docker-Host, ihrer CPU, ihrem Arbeitsspeicher und ihren Top-Containern" width="1856" height="1190" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 3</span><b>Flotten-Dashboard.</b> Jeder Host, seine Last und seine Top-Container auf einem Bildschirm.</figcaption></figure>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/overview-800.webp 800w, ../../assets/overview-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/overview.png" alt="Host-Übersicht mit Anzeigen für CPU und Arbeitsspeicher und der Docker-Speichernutzung" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 4</span><b>Host-Übersicht.</b> Anzeigen, Speichernutzung, Daemon-Infos.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/fleet-800.webp 800w, ../../assets/fleet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/fleet.png" alt="Flotten-Dashboard mit einem apple/container-Host und einem Docker-Host, ihrer CPU, ihrem Arbeitsspeicher und ihren Top-Containern" width="1856" height="1190" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 8</span><b>Flotten-Dashboard.</b> Jeder Host, seine Last und seine Top-Container auf einem Bildschirm.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/overview-800.webp 800w, ../../assets/overview-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/overview.png" alt="Host-Übersicht mit Anzeigen für CPU und Arbeitsspeicher und der Docker-Speichernutzung" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 9</span><b>Host-Übersicht.</b> Anzeigen, Speichernutzung, Daemon-Infos.</figcaption></figure>
             </div>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/fleet-activity-800.webp 800w, ../../assets/shots/0.29.0/fleet-activity-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/fleet-activity.png" alt="Tabelle „Ressourcennutzung“ mit den laufenden Containern eines apple/container-Hosts und eines Docker-Hosts, nach CPU sortiert" width="1856" height="580" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 5</span><b>Ressourcennutzung.</b> Alle laufenden Container aller Hosts, nach CPU sortiert.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/fleet-activity-800.webp 800w, ../../assets/shots/0.29.0/fleet-activity-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/fleet-activity.png" alt="Tabelle „Ressourcennutzung“ mit den laufenden Containern eines apple/container-Hosts und eines Docker-Hosts, nach CPU sortiert" width="1856" height="580" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 10</span><b>Ressourcennutzung.</b> Alle laufenden Container aller Hosts, nach CPU sortiert.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="Gantry-Assistent Von Docker Desktop oder OrbStack umziehen, Schritt Hosts, mit Docker Desktop und OrbStack, gefunden über App, Socket und Docker-Kontext" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 11</span><b>Von Docker Desktop oder OrbStack umziehen.</b> Schritt 1 fügt die gefundenen Engines als Hosts hinzu.</figcaption></figure>
+            <ul class="links"><li><a href="../docker-desktop-to-apple-container/#assistant">Von Docker Desktop</a></li></ul>
           </div>
         </div>
       </div>
@@ -455,8 +524,9 @@
               <div><dt>Mitteilungen bei Fehlern</dt><dd>Eine native Mitteilung, wenn ein Container auf einem beliebigen Host abstürzt, keinen Arbeitsspeicher mehr hat oder fehlerhaft wird. Ein Klick führt direkt zum Container – Stopps, die du selbst auslöst, bleiben stumm.</dd></div>
               <div><dt>Fehler erklären mit Apple Intelligence</dt><dd>Wähle <b>Fehler erklären…</b> bei einem abgestürzten Container oder einem fehlgeschlagenen Vorgang. Gantry sendet aktuelle Logs und Details ohne Umgebungswerte und ohne Text, der nach Geheimnissen aussieht, an das Modell auf dem Gerät und zeigt die wahrscheinliche Ursache, die Belege und die nächsten Schritte. Lange Logs können an Private Cloud Compute gehen (macOS 27). Das Fenster zeigt genau, was gesendet wurde.</dd></div>
               <div><dt>Bildschirmfotos in „Fehler erklären“</dt><dd>Lege in „Fehler erklären“ bis zu 3 Bilder ab, setze sie ein oder füge sie hinzu, zum Beispiel ein Bildschirmfoto einer Fehlerseite. Die Bilder bleiben auf diesem Mac: Nur das Modell auf dem Gerät liest sie (macOS 27), nie Private Cloud Compute.</dd></div>
+              <div><dt>Diagnosebericht</dt><dd><b>Hilfe ▸ Diagnosebericht erstellen…</b> sammelt die Versionen von App und Hosts, die Verbindungsprüfungen und das aktuelle Log in einer ZIP-Datei. Sie sehen jede Datei vor dem Sichern an. Host-Namen bleiben draußen, außer Sie nehmen sie auf, und IP-Adressen können Sie maskieren. <b>Problem melden…</b> öffnet ein GitHub-Issue mit der Zusammenfassung.</dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/explain-failure-800.webp 800w, ../../assets/shots/0.27.0/explain-failure-1600.webp 1292w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/explain-failure.png" alt="Fenster „Fehler erklären“ mit der wahrscheinlichen Ursache und den nächsten Schritten" width="1292" height="1332" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 6</span><b>Fehler erklären.</b> Die wahrscheinliche Ursache, die Belege und die nächsten Schritte.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/explain-failure-800.webp 800w, ../../assets/shots/0.27.0/explain-failure-1600.webp 1292w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/explain-failure.png" alt="Fenster „Fehler erklären“ mit der wahrscheinlichen Ursache und den nächsten Schritten" width="1292" height="1332" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 12</span><b>Fehler erklären.</b> Die wahrscheinliche Ursache, die Belege und die nächsten Schritte.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -473,8 +543,9 @@
               <div><dt>Befehlspalette</dt><dd>Drücke <span class="kbd">⌘K</span> und tippe los. Eine Suche umfasst Container, Compose-Projekte, Images, Volumes, Netzwerke, Maschinen, Cluster und Hosts, mit Aktionen wie „Starten“, „Logs anzeigen“ und „Shell öffnen“.</dd></div>
               <div><dt>Touch ID für destruktive Aktionen</dt><dd>Auf Wunsch fragt Gantry nach Touch ID – oder deinem Anmeldepasswort –, bevor ein Container entfernt oder ein Host gelöscht wird. Secrets liegen ohnehin im Schlüsselbund.</dd></div>
               <div><dt>Terminal-Themes</dt><dd>Gib der eingebetteten Shell das Theme System, Solarized Dark, Dracula oder Nord – mit kompletter Vordergrund-, Hintergrund- und 16-Farben-ANSI-Palette, live angewendet.</dd></div>
+              <div><dt>Liquid Glass unter macOS 27</dt><dd>Gantry ist mit dem SDK von macOS 27 gebaut. Schwebende Panels und Leisten nutzen Liquid Glass, die Symbolleisten behalten in einem schmalen Fenster die wichtigsten Tasten, und die App beachtet „Transparenz reduzieren“ und „Kontrast erhöhen“.</dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/menu-bar-progress-1600.webp 640w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/menu-bar-progress.png" alt="Menüleisten-Panel mit zwei laufenden Image-Pulls, ihren Layern, Bytes und Abbrechen-Tasten" width="640" height="460" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 7</span><b>Aktivität in der Menüleiste.</b> Layer, Bytes, Zeit und Abbrechen für jeden Pull.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/menu-bar-progress-1600.webp 640w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/menu-bar-progress.png" alt="Menüleisten-Panel mit zwei laufenden Image-Pulls, ihren Layern, Bytes und Abbrechen-Tasten" width="640" height="460" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 13</span><b>Aktivität in der Menüleiste.</b> Layer, Bytes, Zeit und Abbrechen für jeden Pull.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -512,6 +583,7 @@
               <li><a href="../docker-desktop-to-apple-container/">Von Docker Desktop</a></li>
               <li><a href="../containers-on-external-drive/">Externe Festplatte</a></li>
               <li><a href="../docker-run-to-container/">Aus docker run</a></li>
+              <li><a href="../dev-containers-apple-container/">Dev-Container</a></li>
             </ul>
           </div>
         </div>
@@ -532,9 +604,11 @@
               </div>
             </div>
             <dl class="items">
+              <div><dt>Gantry fragen</dt><dd>Schreiben Sie eine Anfrage in die Palette <span class="kbd">⌘K</span>, etwa „starte web und api neu“ oder „warum startet db neu“. Apple Intelligence auf Ihrem Mac liest die Host-Daten und antwortet mit den genutzten Quellen. Eine Änderung kommt als Plan, der erst nach einem Klick auf <b>Ausführen</b> läuft, und ein Entfernen fragt nach. Nichts geht an einen Server.</dd></div>
               <div><dt>Als Prompt kopieren</dt><dd>Drück <span class="kbd">⌥⌘P</span> bei einem beliebigen Container, und Gantry legt einen fertigen Debugging-Prompt in deine Zwischenablage – den Host und wie er erreichbar ist, die MCP-<code>host_id</code> und die Tools, den vollständigen Zustand des Containers und eine zum Symptom passende Aufgabe.</dd></div>
               <div><dt>MCP-Tools für Agenten</dt><dd>Der mitgelieferte MCP-Server gibt Agenten denselben Zugriff: Container, Maschinen, Cluster und die <code>apple_*</code>-Systemtools für Dienste, Builder, Registrys, Eigenschaften, Logs und Kernel.</dd></div>
             </dl>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/ask-800.webp 800w, ../../assets/shots/0.31.0/ask-1600.webp 1504w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/ask.png" alt="Fenster Gantry fragen mit der Anfrage restart web and api, der Antwort, einem Plan Neustart web, api mit Verwerfen und Ausführen und den Quellen" width="1504" height="1344" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Abb. 14</span><b>Gantry fragen.</b> Das Modell auf dem Gerät schlägt einen Plan vor. Nichts läuft, bevor Sie auf Ausführen klicken.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -603,7 +677,7 @@
             </details>
             <details class="faq-item">
               <summary>Ist Gantry eine Alternative zu Docker Desktop, OrbStack oder Podman Desktop?</summary>
-              <p>Als GUI: ja. Gantry ist eine kostenlose, native macOS-App zum Verwalten von Containern, Images, Volumes, Netzwerken, Logs und Statistiken. Es ist ein Client, keine Engine: Gantry nutzt den Docker-Daemon, den du schon betreibst (Docker Desktop, OrbStack, Colima), oder Apples <a href="#apple">container</a>-Tool und ergänzt eine Ansicht über mehrere Hosts, SSH-Hosts und einen MCP-Server. Siehe den <a href="../compare/">Vergleich</a>.</p>
+              <p>Als GUI: ja. Gantry ist eine kostenlose, native macOS-App zum Verwalten von Containern, Images, Volumes, Netzwerken, Logs und Statistiken. Es ist ein Client, keine Engine: Gantry nutzt den Docker-Daemon, den du schon betreibst (Docker Desktop, OrbStack, Colima), oder Apples <a href="#apple">container</a>-Tool und ergänzt eine Ansicht über mehrere Hosts, SSH-Hosts und einen MCP-Server. Siehe den <a href="../compare/">Vergleich</a>. Für den Umstieg fügt <b>Ablage ▸ Von Docker Desktop oder OrbStack umziehen…</b> die alte Engine als Host hinzu und kopiert ihre Images und Volumes.</p>
             </details>
             <details class="faq-item">
               <summary>Ist Gantry kostenlos?</summary>
@@ -645,6 +719,22 @@
               <summary>Können KI-Agenten Gantry steuern?</summary>
               <p>Ja. Gantry enthält einen <a href="#agents">MCP-Server</a> und macOS App Intents. So erreichen Claude, Kurzbefehle, Siri und Skripte auf jedem Host, auch auf SSH-Hosts, dasselbe wie die GUI: Container, Images, Volumes, Netzwerke, Compose, apple/container-Maschinen, Kubernetes-Cluster, die <code>apple_*</code>-Systemwerkzeuge (Dienste, Builder, Registrys, Eigenschaften, Logs, Kernel) und Port-Freigabe. Ab macOS 26 fragt <b>Fehler erklären…</b> außerdem Apple Intelligence, warum ein Container ausgefallen ist. Füge den MCP-Server mit <code>claude mcp add gantry -- /Applications/Gantry.app/Contents/Resources/gantry-mcp</code> hinzu.</p>
             </details>
+            <details class="faq-item">
+              <summary>Wie ziehe ich von Docker Desktop oder OrbStack zu Gantry um?</summary>
+              <p>Wählen Sie <b>Ablage ▸ Von Docker Desktop oder OrbStack umziehen…</b>. Gantry findet Docker Desktop, OrbStack, Colima und Rancher Desktop, fügt jede Engine als Host hinzu, kopiert die gewählten Images und Volumes auf einen apple/container-Host und listet Ihre Compose-Projekte. An der Quelle ändert sich nichts, Sie können das alte Werkzeug also behalten, während Sie umsteigen. Siehe <a href="../docker-desktop-to-apple-container/">Von Docker Desktop zu Apple container umziehen</a>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Unterstützt Gantry Dev-Container (devcontainer.json)?</summary>
+              <p>Ja. Wählen Sie <b>Ablage ▸ Dev-Container öffnen…</b> oder ziehen Sie den Projektordner auf das Fenster. Gantry liest <code>devcontainer.json</code>, lädt oder baut das Image, bindet den Ordner ein, veröffentlicht die Ports und führt die Lebenszyklusbefehle auf apple/container oder dem lokalen Docker aus. Einstellungen, die Gantry nicht nutzt, etwa <code>features</code>, zeigt es an. Siehe <a href="../dev-containers-apple-container/">Dev-Container mit apple/container</a>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Was sendet „Gantry fragen“, und kann es meine Container ändern?</summary>
+              <p>„Gantry fragen“ nutzt nur das Modell von Apple Intelligence auf dem Gerät, Ihre Frage und die Host-Daten bleiben also auf Ihrem Mac. Für die Antwort liest es Listen, Logs und Einstellungen. Eine Änderung, etwa ein Neustart oder ein Entfernen, kommt als Plan, der erst nach einem Klick auf <b>Ausführen</b> läuft; ein Entfernen fragt zusätzlich nach. Ist Apple Intelligence aus, sagt Gantry das und tut nichts.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Kann ich einen Container mit seinem Namen im Browser öffnen?</summary>
+              <p>Ja. Schalten Sie <b>Einstellungen ▸ Domains</b> ein. Jeder laufende Container mit einem HTTP-Port öffnet unter <code>http://&lt;name&gt;.gantry.localhost</code>, ein Compose-Dienst unter <code>http://&lt;service&gt;-&lt;project&gt;.gantry.localhost</code>. Den Port legt das Label <code>gantry.http-port</code> fest. HTTPS ist optional und nutzt ein lokales Zertifikat, das Sie im macOS-Dialog bestätigen.</p>
+            </details>
           </div>
         </div>
       </div>
@@ -668,6 +758,7 @@
         <a href="../docker-desktop-to-apple-container/">Von Docker Desktop</a>
         <a href="../containers-on-external-drive/">Externe Festplatte</a>
         <a href="../docker-run-to-container/">Aus docker run</a>
+        <a href="../dev-containers-apple-container/">Dev-Container</a>
         <a href="../../llms.txt">llms.txt</a>
         <a href="../#install">Installation</a>
       </nav>

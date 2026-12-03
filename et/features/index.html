@@ -195,7 +195,7 @@
             "name": "Kas Gantry on Docker Desktopi, OrbStacki või Podman Desktopi alternatiiv?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "GUI osas jah. Gantry on tasuta natiivne macOS-i rakendus konteinerite, tõmmiste, köidete, võrkude, logide ja statistika haldamiseks. See on klient, mitte mootor: see kasutab Dockeri deemonit, mis teil juba töötab (Docker Desktop, OrbStack, Colima), või Apple'i container-tööriista ning lisab mitme hosti vaate, SSH-hostid ja MCP-serveri. Vt võrdlust."
+              "text": "GUI osas jah. Gantry on tasuta natiivne macOS-i rakendus konteinerite, tõmmiste, köidete, võrkude, logide ja statistika haldamiseks. See on klient, mitte mootor: see kasutab Dockeri deemonit, mis teil juba töötab (Docker Desktop, OrbStack, Colima), või Apple'i container-tööriista ning lisab mitme hosti vaate, SSH-hostid ja MCP-serveri. Vt võrdlust. Üleminekuks lisab Fail ▸ Koli üle Docker Desktopist või OrbStackist… vana mootori hostina ning kopeerib selle tõmmised ja köited."
             }
           },
           {
@@ -276,6 +276,38 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Jah. Gantryga on kaasas MCP-server ja macOS-i App Intents, nii et Claude, Otseteed, Siri ja skriptid saavad igas hostis, ka SSH-hostides, sama ulatuse nagu GUI: konteinerid, tõmmised, köited, võrgud, Compose, apple/containeri masinad, Kubernetese klastrid, apple_* süsteemitööriistad (teenused, koostaja, registrid, atribuudid, logid, tuum) ja pordi jagamine. macOS 26-s ja uuemates küsib Selgita tõrget… ka Apple Intelligence'ilt, miks konteiner nurjus. Lisage MCP-server käsuga claude mcp add gantry -- /Applications/Gantry.app/Contents/Resources/gantry-mcp."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kuidas minna Docker Desktopist või OrbStackist üle Gantryle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Valige Fail ▸ Koli üle Docker Desktopist või OrbStackist…. Gantry leiab Docker Desktopi, OrbStacki, Colima ja Rancher Desktopi, lisab iga mootori hostina, kopeerib valitud tõmmised ja köited apple/containeri hostile ning näitab teie Compose'i projekte. Allikas ei muutu midagi, nii et vana tööriista võite ülemineku ajal alles jätta. Vaadake Üleminek Docker Desktopist Apple containerile."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kas Gantry toetab arenduskonteinereid (devcontainer.json)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Jah. Valige Fail ▸ Ava arenduskonteiner… või lohistage projekti kaust aknale. Gantry loeb faili devcontainer.json, tõmbab või koostab tõmmise, haagib kausta, avaldab pordid ja käivitab elutsükli käsud apple/containeris või kohalikus Dockeris. Sätted, mida see ei kasuta, näiteks features, näitab see ära. Vaadake Arenduskonteinerid apple/containeriga."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Mida Küsi Gantrylt saadab ja kas see võib mu konteinereid muuta?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Küsi Gantrylt kasutab ainult Apple Intelligence'i seadmes töötavat mudelit, nii et teie küsimus ja hosti andmed jäävad teie Maci. Vastamiseks loeb see loendeid, logisid ja sätteid. Muudatus, näiteks taaskäivitus või eemaldamine, tuleb plaanina, mis käivitub alles pärast klõpsu nupul Käivita; eemaldamine küsib lisaks kinnitust. Kui Apple Intelligence on välja lülitatud, ütleb Gantry seda ega tee midagi."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kas saan konteineri brauseris nime järgi avada?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Jah. Lülitage sisse Seaded ▸ Domeenid. Iga töötav HTTP-pordiga konteiner avaneb aadressil http://<name>.gantry.localhost ja Compose'i teenus aadressil http://<service>-<project>.gantry.localhost. Pordi määrab silt gantry.http-port. HTTPS on valikuline ja kasutab kohalikku sertifikaati, mille kinnitate macOS-i dialoogis."
             }
           }
         ]
@@ -362,6 +394,11 @@
           <div class="sec-main">
             <dl class="items">
               <div><dt>Kleepige <code>docker run</code></dt><dd>Kleepige käsk <code>docker run</code>, <code>podman run</code> või <code>container run</code> ja Gantry täidab vormi Uus konteiner ning loetleb lipud, mida see kasutada ei saa. Kopeerige mis tahes konteiner tagasi käsuna või salvestage see retseptina. <a href="../docker-run-to-container/">Kuidas see töötab</a></dd></div>
+              <div><dt>Arenduskonteinerid</dt><dd><b>Fail ▸ Ava arenduskonteiner…</b> (<span class="kbd">⇧⌘O</span>) või lohistatud kaust loeb faili <code>devcontainer.json</code>. Gantry tõmbab või koostab tõmmise, haagib kausta asukohta <code>/workspaces/&lt;name&gt;</code>, avaldab pordid ja käivitab elutsükli käsud apple/containeris või kohalikus Dockeris. Seejärel avage terminal, Dockeri puhul ka VS Code. Vaadake <a href="../dev-containers-apple-container/">Arenduskonteinerid apple/containeriga</a>.</dd></div>
+              <div><dt>Konteinerid aadressil name.gantry.localhost</dt><dd>Lülitage sisse <b>Seaded ▸ Domeenid</b> ja iga töötav HTTP-pordiga konteiner avaneb aadressil <code>http://web.gantry.localhost</code>, Compose'i teenus aadressil <code>http://web-shop.gantry.localhost</code>. Gantry puhverserver edastab päringud, ka WebSocketid. Valikuline HTTPS kasutab kohalikku sertifikaati, mida usaldate macOS-i dialoogis. See töötab apple/containeri, kohaliku Dockeri ja SSH pordisuunamistega.</dd></div>
+              <div><dt>Eemaldamise tagasivõtmine</dt><dd>Kui eemaldate peatatud konteineri, kasutamata tõmmise, köite või võrgu, ootab Gantry 6 sekundit ja näitab nuppu <b>Võta tagasi</b>. Klõpsake seda või vajutage <span class="kbd">⌘Z</span>, et üksus alles jääks. Eemaldamine, mis võib andmeid kaotada, näiteks töötava konteineri või haagitud köite oma, küsib endiselt kõigepealt. Lülitage see välja valikuga <b>Luba pärast eemaldamist tagasivõtmine</b> seadetes.</dd></div>
+              <div><dt>Konteineri protsessori ja mälu muutmine</dt><dd><b>Muuda ressursse…</b> muudab konteineri protsessorit, mälu ja taaskäivituse reeglit. Dockeris saab töötav konteiner uued väärtused. apple/containeris loob Gantry pärast teie kinnitust konteineri uute väärtustega uuesti.</dd></div>
+              <div><dt>Konteineri failimuudatused</dt><dd>Vahekaart <b>Muudatused</b> näitab faile, mille konteiner lisas, muutis või kustutas, loendi või puuna. <b>Salvesta tõmmisena…</b> pakub hoidlat, silti, sõnumit, autorit ja peatamise valikut.</dd></div>
               <div><dt>Sisseehitatud exec-terminal</dt><dd>Täielik terminaliemulatsioon igasse töötavasse konteinerisse, kohalikku või kaugesse – värviteemadega (System, Solarized, Dracula, Nord).</dd></div>
               <div><dt>Failibrauser lohistamisega</dt><dd>Sirvige konteineri failisüsteemi, liigutage faile sisse ja välja ning lohistage terveid kaustu otse Finderist – nii Dockeri kui ka apple/containeri hostides.</dd></div>
               <div><dt>Ava brauseris &amp; suuna edasi</dt><dd>Üks klõps avab avaldatud pordi. SSH-hostide pordid tunneldatakse automaatselt aadressile <code>localhost</code> – ja kui port on hõivatud, valib Gantry vaba pordi, mida saate muuta.</dd></div>
@@ -369,9 +406,17 @@
               <div><dt>Võtmerõnga saladused keskkonnas</dt><dd>Hoidke paroole ja pääsutõendeid macOS-i võtmerõngas (<b>Seaded → Saladused</b>) ja kasutage neid keskkonnamuutujatena vormides Uus konteiner ja Kiirkäivitus. Vorm näitab <code>keychain:NAME</code>, mitte väärtust, ja Gantry loeb väärtuse alles konteineri loomisel. Compose'i eksport, retseptid ja Kopeeri käsuna kirjutavad nime, mitte väärtust.</dd></div>
               <div><dt>Toimingud mitmega korraga</dt><dd>Valige mitu konteinerit, tõmmist, köidet või võrku ning käivitage, peatage, taaskäivitage või eemaldage need ühe sammuga, koos edenemise ja iga üksuse aruandega.</dd></div>
               <div><dt>Statistika reaalajas</dt><dd>CPU, mälu, võrk &amp; ketta I/O reaalajas graafikutena, mõõdetuna iga sekundi järel.</dd></div>
+              <div><dt>Võrgupaketid ja kaod</dt><dd>Vahekaart Statistika näitab pakettide kiirust, kaotatud pakette ja vigu kummaski suunas ning Ressursikasutus saab sortida pakettide ja kadude järgi. Gantry näitab neid, kui host neist teatab: Docker teatab, apple/container 1.7.1 teatab ainult baite.</dd></div>
+              <div><dt>Kontrollpunktid (eksperimentaalne)</dt><dd>Eksperimentaalsete funktsioonide ja CRIU-ga Dockeri hostis loob, taastab ja kustutab konteineri vahekaart <b>Kontrollpunktid</b> kontrollpunkte, nagu <code>docker checkpoint</code>. Teised hostid vahekaarti ei näita.</dd></div>
               <div><dt>Konteinerid välisel kettal</dt><dd>Teisaldage kõik apple/containeri andmed välisele kettale, hoidke köiteid enda valitud kettal ja saage selge hoiatus, kui see ketas pole ühendatud. <a href="../containers-on-external-drive/">Loe juhendit</a></dd></div>
             </dl>
             <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/stats-800.webp 800w, ../../assets/stats-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/stats.png" alt="Konteineri reaalajas statistika: CPU, mälu, võrgu ja ketta I/O graafikud" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 1</span><b>Statistika reaalajas.</b> CPU, mälu, võrk &amp; ketta I/O, mõõdetuna igal sekundil.</figcaption></figure>
+            <div class="figs">
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/domains-800.webp 800w, ../../assets/shots/0.31.0/domains-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/domains.png" alt="Konteineri web üksikasjad Gantrys lingiga Kohalik domeen http://web.gantry.localhost" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 2</span><b>Kohalik domeen.</b> Konteiner web avaneb aadressil http://web.gantry.localhost.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/undo-800.webp 800w, ../../assets/shots/0.31.0/undo-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/undo.png" alt="Gantry konteinerite loend teatega Removed worker ja nupuga Võta tagasi" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 3</span><b>Võta tagasi.</b> Eemaldamine toimub 6 sekundi pärast. Seni hoiavad Võta tagasi või ⌘Z konteineri alles.</figcaption></figure>
+            </div>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/devcontainer-run-800.webp 800w, ../../assets/shots/0.31.0/devcontainer-run-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/devcontainer-run.png" alt="Gantry leht Ava arenduskonteiner pärast käivitust, pip installi väljundi ja teatega Arenduskonteiner töötab" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 4</span><b>Arenduskonteiner.</b> Elutsükli käsud töötasid apple/containeris. Ava terminal avab käsukesta töökaustas.</figcaption></figure>
+            <ul class="links"><li><a href="../dev-containers-apple-container/">Arenduskonteinerid Apple containeriga Macis: devcontainer.json ilma Dockerita</a></li></ul>
           </div>
         </div>
       </div>
@@ -384,11 +429,32 @@
           <div class="sec-main">
             <dl class="items">
               <div><dt>Koosta &amp; tõmba tõmmiseid</dt><dd>Lohistage Dockerfile aknasse, et koostada see reaalajas logiga, või tõmmake viite järgi ja jälgige iga kihi edenemist. Lisage silte, puhastage ja vaadake kihtide ajalugu. Märk tähistab tõmmiseid, mis on koostatud hostist erinevale protsessoriarhitektuurile.</dd></div>
+              <div><dt>Tõmmiste otsing</dt><dd>Otsige Docker Hubist ja teistest registritest, vaadake tõmmise silte ja tõmmake üks.</dd></div>
+              <div><dt>Tõmmiste uuendused</dt><dd>Gantry kontrollib registrit ja märgib tõmmised ja konteinerid, mille sildile on uuem tõmmis.</dd></div>
               <div><dt>Koostamiste ajalugu</dt><dd>Igal hostil on jaotis <b>Koostamised</b>: koostamised sammude, vahemälutabamuste ja logiga. Gantry säilitab enda käivitatud koostamised koos koostamisargumentide nimedega, kuid ilma nende väärtusteta. Dockeri hostides loeb see ka käsu <code>docker buildx history</code> andmeid (buildx 0.23.0 või uuem). apple/container koostamiste ajalugu ei säilita, nii et seal näete Gantry käivitatud koostamisi.</dd></div>
               <div><dt>Tõmmiste skannimine Trivy või Grype'iga</dt><dd>Valige tõmmisel <b>Skanni turvaauke…</b>. Gantry käivitab teie installitud Trivy (0.50.0 või uuem) või Grype'i (0.74.0 või uuem), näiteks Homebrew' kaudu installitu, ja rühmitab leiud taseme järgi kriitilisest kuni teadmatuni. <b>Ekspordi SBOM</b> kirjutab CycloneDX-i või Trivyga SPDX-i. See töötab apple/containeris, kohalikus Dockeris ja SSH kaudu Dockeris; SSH kaudu skannib Gantry sildiga tõmmise registris olevat koopiat.</dd></div>
               <div><dt>Privaatsed registrid</dt><dd>Tõmbamine kasutab <code>docker login</code>-i, mille olete juba teinud – Gantry leiab mandaadid failist <code>~/.docker/config.json</code>, mandaadiabilistest ja võtmerõngast nii loomisel, Kiirkäivituses kui ka Compose'is.</dd></div>
               <div><dt>Vabasta ruumi</dt><dd>Üks paneel näitab, mis võtab ruumi – rippuvad tõmmised, peatatud konteinerid, kasutamata köited, koostamise vahemälu – koos suurustega ning puhastab neid ükshaaval või kõiki korraga. apple/containeris käivitab see ka käsu Kärbi ketast.</dd></div>
+              <div><dt>Docker Model Runneri mudelid</dt><dd>Docker Model Runneriga Dockeri hostis näitab jaotis <b>Mudelid</b> kohalikke tehisintellekti mudeleid. Tõmmake mudel koos edenemisega, vaadake suurust, vormingut ja lõpp-punkti, saatke testviip ja eemaldage mudel.</dd></div>
             </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="sec" id="volumes">
+      <div class="wrap">
+        <div class="sec-head"><div><h2>Köited</h2></div><p>Köidete andmete varundamine, kloonimine ja kopeerimine, ka teisele hostile.</p></div>
+        <div class="sec-body">
+          <ul class="rail"><li>docker volume create</li><li>container volume</li><li>tar -czf</li></ul>
+          <div class="sec-main">
+            <dl class="items">
+              <div><dt>Köidete ajastatud varukoopiad</dt><dd>Valige köite juures <b>Varunda ajakava järgi…</b>. Valige kaust (ka välisel kettal), iga päev või iga nädal, kellaaeg ja säilitatavate koopiate arv. Kui Gantry töötab, kirjutab see sel ajal tar-arhiivi, kustutab vanimad koopiad ja teeb vahelejäänud varukoopia järgmisel käivitusel. See töötab apple/containeris ja Dockeri hostides, kohalikult ja SSH kaudu.</dd></div>
+              <div><dt>Köidete kloonimine, eksport, import ja kopeerimine</dt><dd><b>Klooni…</b> teeb koopia samas hostis. <b>Ekspordi .tar.gz-failina…</b> ja <b>Impordi arhiivist…</b> kirjutavad ja loevad arhiive. <b>Kopeeri teisele hostile…</b> voogedastab köite ühest hostist teise, näiteks Dockerist SSH kaudu apple/containerisse, ilma failita teie Macis. Iga koopia näitab edenemist vaates Tegevused ja menüüribal, koos tühistamisega. Ebaõnnestunud koopia eemaldab poolika köite.</dd></div>
+            </dl>
+            <div class="figs">
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/volume-menu-800.webp 800w, ../../assets/shots/0.31.0/volume-menu-1600.webp 1230w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/volume-menu.png" alt="Köite menüü Gantrys valikutega Klooni, Ekspordi .tar.gz-failina, Kopeeri teisele hostile ja Varunda ajakava järgi" width="1230" height="1478" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 5</span><b>Köite menüü.</b> Kloonimine, eksport, import, kopeerimine teisele hostile ja varundamine ajakava järgi.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/backup-sheet-800.webp 800w, ../../assets/shots/0.31.0/backup-sheet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/backup-sheet.png" alt="Gantry leht db-data ajastatud varukoopia jaoks kausta, igapäevase korduse, kellaaja 03:00 ja 7 säilitatava koopiaga" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 6</span><b>Varundusajakava.</b> Kaust, iga päev või iga nädal, kellaaeg ja säilitatavate koopiate arv.</figcaption></figure>
+            </div>
           </div>
         </div>
       </div>
@@ -417,7 +483,7 @@
               <div><dt>Kubernetese brauser</dt><dd>Sirvige mis tahes kubeconfigi konteksti podisid, Deploymente, StatefulSete, DaemonSete, teenuseid, Ingresse, ConfigMape, saladusi, sõlmi ja sündmusi. Jälgige podi logisid, avage shell, suunake porti, skaleerige, taaskäivitage juurutus ja rakendage YAML. Gantry suhtleb Kubernetese API-ga ise, seega on käsuga <code>container cluster create</code> loodud klaster kohe sirvimiseks valmis, ilma et peaksite midagi muud installima: <code>kubectl</code>-i pole vaja.</dd></div>
               <div><dt>Kubernetese klastrid</dt><dd>Looge Kubernetese klaster käsuga <code>container cluster</code>: määrake juhttasandi ja töösõlmede suurus eraldi, valige CNI ning vaadake sõlmi, Kubernetese versiooni ja kubeconfigi konteksti. Klastri sõlmed on kaitstud juhusliku peatamise ja kustutamise eest. <a href="../apple-container-kubernetes/">Loe lähemalt</a></dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/kubernetes-browser-800.webp 800w, ../../assets/shots/0.27.0/kubernetes-browser-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/kubernetes-browser.png" alt="Gantry Kubernetese brauser podide, logide ja pordisuunamistega" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 2</span><b>Kubernetese brauser.</b> Iga konteksti podid, logid, shell ja pordisuunamised.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/kubernetes-browser-800.webp 800w, ../../assets/shots/0.27.0/kubernetes-browser-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/kubernetes-browser.png" alt="Gantry Kubernetese brauser podide, logide ja pordisuunamistega" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 7</span><b>Kubernetese brauser.</b> Iga konteksti podid, logid, shell ja pordisuunamised.</figcaption></figure>
             <ul class="links"><li><a href="../apple-container-kubernetes/">Kubernetes apple/containeris</a></li><li><a href="../apple-container-kubernetes/#terminal">Kubernetes Macis</a></li></ul>
           </div>
         </div>
@@ -433,12 +499,15 @@
               <div><dt>Üks juhtpaneel kõigile hostidele</dt><dd>Kohalik deemon, SSH-hostid ja apple/container ühel ekraanil – reaalajas CPU ja mälu minigraafikud, konteinerite olekute jaotus ja seisundiprobleemid, millelt pääseb otse süüdlaseni.</dd></div>
               <div><dt>Kaughostid SSH kaudu</dt><dd>Tunneldab täpselt nagu <code>docker -H ssh://</code>, kasutades <code>dial-stdio</code>-t – ProxyJumpi vahehostid, mitme võtmega autentimine, automaatne taasühendamine. Serverisse pole vaja midagi installida, saladused on võtmerõngas. Ühe klõpsuga import failist <code>~/.ssh/config</code> ja käsust <code>docker context ls</code>.</dd></div>
               <div><dt>Kõigi hostide ressursikasutus</dt><dd>Üks sorditav tabel iga ühendatud hosti töötavate konteineritega: host, nimi, tõmmis, CPU, mälu, võrgu I/O, ketta I/O ja tööaeg. Filtreerige nime, tõmmise või hosti järgi või näidake ühte hosti. Konteineri avamiseks topeltklõpsake rida. Tabel kasutab näidiseid, mida Gantry niikuinii iga 5 sekundi järel võtab, nii et see ei ava uusi statistikavooge. Avage see külgribalt, klahvidega <span class="kbd">⌘K</span> või lingiga <code>gantry://open/usage</code>.</dd></div>
+              <div><dt>Üleminek Docker Desktopist või OrbStackist</dt><dd><b>Fail ▸ Koli üle Docker Desktopist või OrbStackist…</b> leiab Docker Desktopi, OrbStacki, Colima ja Rancher Desktopi nende rakenduste, soklite ja Dockeri kontekstide järgi, ka siis, kui need ei tööta. Abiline lisab iga mootori hostina, kopeerib valitud tõmmised ja köited apple/containeri hostile ning näitab Compose'i projekte. Allikas ei peata ega eemalda see midagi.</dd></div>
             </dl>
             <div class="figs">
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/fleet-800.webp 800w, ../../assets/fleet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/fleet.png" alt="Hostide juhtpaneel apple/containeri hosti ja Dockeri hostiga, nende CPU, mälu ja enim koormavad konteinerid" width="1856" height="1190" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 3</span><b>Hostide juhtpaneel.</b> Iga host, selle koormus ja enim koormavad konteinerid ühel ekraanil.</figcaption></figure>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/overview-800.webp 800w, ../../assets/overview-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/overview.png" alt="Hosti ülevaade CPU ja mälu näidikute ning Dockeri kettakasutusega" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 4</span><b>Hosti ülevaade.</b> Näidikud, kettakasutus, deemoni andmed.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/fleet-800.webp 800w, ../../assets/fleet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/fleet.png" alt="Hostide juhtpaneel apple/containeri hosti ja Dockeri hostiga, nende CPU, mälu ja enim koormavad konteinerid" width="1856" height="1190" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 8</span><b>Hostide juhtpaneel.</b> Iga host, selle koormus ja enim koormavad konteinerid ühel ekraanil.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/overview-800.webp 800w, ../../assets/overview-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/overview.png" alt="Hosti ülevaade CPU ja mälu näidikute ning Dockeri kettakasutusega" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 9</span><b>Hosti ülevaade.</b> Näidikud, kettakasutus, deemoni andmed.</figcaption></figure>
             </div>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/fleet-activity-800.webp 800w, ../../assets/shots/0.29.0/fleet-activity-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/fleet-activity.png" alt="Ressursikasutuse tabel apple/containeri hosti ja Dockeri hosti töötavate konteineritega, sorditud CPU järgi" width="1856" height="580" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 5</span><b>Ressursikasutus.</b> Kõigi hostide kõik töötavad konteinerid, sorditud CPU järgi.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/fleet-activity-800.webp 800w, ../../assets/shots/0.29.0/fleet-activity-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/fleet-activity.png" alt="Ressursikasutuse tabel apple/containeri hosti ja Dockeri hosti töötavate konteineritega, sorditud CPU järgi" width="1856" height="580" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 10</span><b>Ressursikasutus.</b> Kõigi hostide kõik töötavad konteinerid, sorditud CPU järgi.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="Gantry abiline Koli üle Docker Desktopist või OrbStackist, samm Hostid, kus Docker Desktop ja OrbStack on leitud rakenduse, sokli ja Dockeri konteksti järgi" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 11</span><b>Koli üle Docker Desktopist või OrbStackist.</b> 1. samm lisab Gantry leitud mootorid hostidena.</figcaption></figure>
+            <ul class="links"><li><a href="../docker-desktop-to-apple-container/#assistant">Docker Desktopilt</a></li></ul>
           </div>
         </div>
       </div>
@@ -455,8 +524,9 @@
               <div><dt>Tõrketeavitused</dt><dd>Natiivne teavitus, kui konteiner mõnes hostis jookseb kokku, mälu saab otsa või see muutub mitteterveks. Klõpsake teavitusel ja jõuate otse konteinerini – teie enda tehtud peatamised teavitust ei tekita.</dd></div>
               <div><dt>Selgita tõrget Apple Intelligence'i abil</dt><dd>Valige kokku jooksnud konteineril või nurjunud toimingul <b>Selgita tõrget…</b>. Gantry saadab viimased logid ja andmed seadmesisesele mudelile, eemaldades keskkonnamuutujate väärtused ja saladustena näiva teksti, ning näitab tõenäolist põhjust, tõendeid ja järgmisi samme. Pikad logid võivad minna Private Cloud Compute'i (macOS 27). Paneel näitab täpselt, mida saadeti.</dd></div>
               <div><dt>Ekraanipildid funktsioonis Selgita tõrget</dt><dd>Lohistage, kleepige või lisage funktsiooni Selgita tõrget kuni 3 pilti, näiteks vealehe ekraanipilt. Pildid jäävad sellesse Maci: neid loeb ainult seadmesisene mudel (macOS 27), mitte kunagi Private Cloud Compute.</dd></div>
+              <div><dt>Diagnostikaaruanne</dt><dd><b>Abi ▸ Loo diagnostikaaruanne…</b> kogub rakenduse ja hostide versioonid, ühenduse kontrollid ja värske logi zip-faili. Vaadake enne salvestamist iga fail üle. Hostide nimed jäävad välja, kui te neid ei lisa, ja IP-aadressid saab peita. <b>Teata probleemist…</b> avab GitHubi issue kokkuvõttega.</dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/explain-failure-800.webp 800w, ../../assets/shots/0.27.0/explain-failure-1600.webp 1292w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/explain-failure.png" alt="Paneel Selgita tõrget tõenäolise põhjuse ja järgmiste sammudega" width="1292" height="1332" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 6</span><b>Selgita tõrget.</b> Tõenäoline põhjus, tõendid ja järgmised sammud.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/explain-failure-800.webp 800w, ../../assets/shots/0.27.0/explain-failure-1600.webp 1292w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/explain-failure.png" alt="Paneel Selgita tõrget tõenäolise põhjuse ja järgmiste sammudega" width="1292" height="1332" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 12</span><b>Selgita tõrget.</b> Tõenäoline põhjus, tõendid ja järgmised sammud.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -473,8 +543,9 @@
               <div><dt>Käsupalett</dt><dd>Vajutage <span class="kbd">⌘K</span> ja tippige. Üks otsing katab konteinerid, Compose'i projektid, tõmmised, köited, võrgud, masinad, klastrid ja hostid ning pakub toiminguid, nagu Käivita, Näita logisid ja Ava shell.</dd></div>
               <div><dt>Touch ID hävitavatele toimingutele</dt><dd>Lülitage see sisse ja Gantry küsib enne konteineri eemaldamist või hosti kustutamist Touch ID-d – või teie sisselogimisparooli. Saladused on niigi võtmerõngas.</dd></div>
               <div><dt>Terminali teemad</dt><dd>Valige sisseehitatud shellile teema System, Solarized Dark, Dracula või Nord – täielik esiplaani-, tausta- ja 16-värviline ANSI-palett, rakendub kohe.</dd></div>
+              <div><dt>Liquid Glass macOS 27-s</dt><dd>Gantry on koostatud macOS 27 SDK-ga. Hõljuvad paneelid ja ribad kasutavad Liquid Glassi, tööriistaribad hoiavad kitsas aknas peamised nupud alles ning rakendus järgib sätteid Vähenda läbipaistvust ja Suurenda kontrasti.</dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/menu-bar-progress-1600.webp 640w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/menu-bar-progress.png" alt="Menüüriba paneel kahe käimasoleva tõmmise tõmbamisega, nende kihtide, baitide ja nuppudega Tühista" width="640" height="460" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 7</span><b>Tegevused menüüribal.</b> Iga tõmbamise kihid, baidid, aeg ja tühistamine.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/menu-bar-progress-1600.webp 640w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/menu-bar-progress.png" alt="Menüüriba paneel kahe käimasoleva tõmmise tõmbamisega, nende kihtide, baitide ja nuppudega Tühista" width="640" height="460" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 13</span><b>Tegevused menüüribal.</b> Iga tõmbamise kihid, baidid, aeg ja tühistamine.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -512,6 +583,7 @@
               <li><a href="../docker-desktop-to-apple-container/">Docker Desktopilt</a></li>
               <li><a href="../containers-on-external-drive/">Väline ketas</a></li>
               <li><a href="../docker-run-to-container/">docker run käsust</a></li>
+              <li><a href="../dev-containers-apple-container/">Arenduskonteinerid</a></li>
             </ul>
           </div>
         </div>
@@ -532,9 +604,11 @@
               </div>
             </div>
             <dl class="items">
+              <div><dt>Küsi Gantrylt</dt><dd>Kirjutage päring paletti <span class="kbd">⌘K</span>, näiteks „taaskäivita web ja api” või „miks db taaskäivitub”. Apple Intelligence teie Macis loeb hosti andmed ja vastab koos kasutatud allikatega. Muudatus tuleb plaanina, mis käivitub alles pärast klõpsu nupul <b>Käivita</b>, ja eemaldamine küsib kinnitust. Midagi ei saadeta serverisse.</dd></div>
               <div><dt>Kopeeri viibana</dt><dd>Vajutage mis tahes konteineril <span class="kbd">⌥⌘P</span> ja Gantry paneb lõikelauale kasutusvalmis silumisviiba – host ja kuidas sellega ühendust saada, MCP <code>host_id</code> ja tööriistad, konteineri täielik olek ning sümptomile vastav ülesanne.</dd></div>
               <div><dt>MCP-tööriistad agentidele</dt><dd>Kaasasolev MCP-server annab agentidele sama ulatuse: konteinerid, masinad, klastrid ja <code>apple_*</code> süsteemitööriistad teenuste, koostaja, registrite, atribuutide, logide ja tuumade jaoks.</dd></div>
             </dl>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/ask-800.webp 800w, ../../assets/shots/0.31.0/ask-1600.webp 1504w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/ask.png" alt="Aken Küsi Gantrylt päringuga restart web and api, vastusega, plaaniga taaskäivitada web, api nuppudega Loobu ja Käivita ning allikatega" width="1504" height="1344" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Joon. 14</span><b>Küsi Gantrylt.</b> Seadme mudel pakub plaani. Midagi ei käivitu enne, kui klõpsate nupul Käivita.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -603,7 +677,7 @@
             </details>
             <details class="faq-item">
               <summary>Kas Gantry on Docker Desktopi, OrbStacki või Podman Desktopi alternatiiv?</summary>
-              <p>GUI osas jah. Gantry on tasuta natiivne macOS-i rakendus konteinerite, tõmmiste, köidete, võrkude, logide ja statistika haldamiseks. See on klient, mitte mootor: see kasutab Dockeri deemonit, mis teil juba töötab (Docker Desktop, OrbStack, Colima), või Apple'i <a href="#apple">container</a>-tööriista ning lisab mitme hosti vaate, SSH-hostid ja MCP-serveri. Vt <a href="../compare/">võrdlust</a>.</p>
+              <p>GUI osas jah. Gantry on tasuta natiivne macOS-i rakendus konteinerite, tõmmiste, köidete, võrkude, logide ja statistika haldamiseks. See on klient, mitte mootor: see kasutab Dockeri deemonit, mis teil juba töötab (Docker Desktop, OrbStack, Colima), või Apple'i <a href="#apple">container</a>-tööriista ning lisab mitme hosti vaate, SSH-hostid ja MCP-serveri. Vt <a href="../compare/">võrdlust</a>. Üleminekuks lisab <b>Fail ▸ Koli üle Docker Desktopist või OrbStackist…</b> vana mootori hostina ning kopeerib selle tõmmised ja köited.</p>
             </details>
             <details class="faq-item">
               <summary>Kas Gantry on tasuta?</summary>
@@ -645,6 +719,22 @@
               <summary>Kas AI-agendid saavad Gantryt juhtida?</summary>
               <p>Jah. Gantryga on kaasas <a href="#agents">MCP-server</a> ja macOS-i App Intents, nii et Claude, Otseteed, Siri ja skriptid saavad igas hostis, ka SSH-hostides, sama ulatuse nagu GUI: konteinerid, tõmmised, köited, võrgud, Compose, apple/containeri masinad, Kubernetese klastrid, <code>apple_*</code> süsteemitööriistad (teenused, koostaja, registrid, atribuudid, logid, tuum) ja pordi jagamine. macOS 26-s ja uuemates küsib <b>Selgita tõrget…</b> ka Apple Intelligence'ilt, miks konteiner nurjus. Lisage MCP-server käsuga <code>claude mcp add gantry -- /Applications/Gantry.app/Contents/Resources/gantry-mcp</code>.</p>
             </details>
+            <details class="faq-item">
+              <summary>Kuidas minna Docker Desktopist või OrbStackist üle Gantryle?</summary>
+              <p>Valige <b>Fail ▸ Koli üle Docker Desktopist või OrbStackist…</b>. Gantry leiab Docker Desktopi, OrbStacki, Colima ja Rancher Desktopi, lisab iga mootori hostina, kopeerib valitud tõmmised ja köited apple/containeri hostile ning näitab teie Compose'i projekte. Allikas ei muutu midagi, nii et vana tööriista võite ülemineku ajal alles jätta. Vaadake <a href="../docker-desktop-to-apple-container/">Üleminek Docker Desktopist Apple containerile</a>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Kas Gantry toetab arenduskonteinereid (devcontainer.json)?</summary>
+              <p>Jah. Valige <b>Fail ▸ Ava arenduskonteiner…</b> või lohistage projekti kaust aknale. Gantry loeb faili <code>devcontainer.json</code>, tõmbab või koostab tõmmise, haagib kausta, avaldab pordid ja käivitab elutsükli käsud apple/containeris või kohalikus Dockeris. Sätted, mida see ei kasuta, näiteks <code>features</code>, näitab see ära. Vaadake <a href="../dev-containers-apple-container/">Arenduskonteinerid apple/containeriga</a>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Mida Küsi Gantrylt saadab ja kas see võib mu konteinereid muuta?</summary>
+              <p>Küsi Gantrylt kasutab ainult Apple Intelligence'i seadmes töötavat mudelit, nii et teie küsimus ja hosti andmed jäävad teie Maci. Vastamiseks loeb see loendeid, logisid ja sätteid. Muudatus, näiteks taaskäivitus või eemaldamine, tuleb plaanina, mis käivitub alles pärast klõpsu nupul <b>Käivita</b>; eemaldamine küsib lisaks kinnitust. Kui Apple Intelligence on välja lülitatud, ütleb Gantry seda ega tee midagi.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Kas saan konteineri brauseris nime järgi avada?</summary>
+              <p>Jah. Lülitage sisse <b>Seaded ▸ Domeenid</b>. Iga töötav HTTP-pordiga konteiner avaneb aadressil <code>http://&lt;name&gt;.gantry.localhost</code> ja Compose'i teenus aadressil <code>http://&lt;service&gt;-&lt;project&gt;.gantry.localhost</code>. Pordi määrab silt <code>gantry.http-port</code>. HTTPS on valikuline ja kasutab kohalikku sertifikaati, mille kinnitate macOS-i dialoogis.</p>
+            </details>
           </div>
         </div>
       </div>
@@ -668,6 +758,7 @@
         <a href="../docker-desktop-to-apple-container/">Docker Desktopilt</a>
         <a href="../containers-on-external-drive/">Väline ketas</a>
         <a href="../docker-run-to-container/">docker run käsust</a>
+        <a href="../dev-containers-apple-container/">Arenduskonteinerid</a>
         <a href="../../llms.txt">llms.txt</a>
         <a href="../#install">Installimine</a>
       </nav>

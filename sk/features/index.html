@@ -195,7 +195,7 @@
             "name": "Je Gantry alternatíva k Docker Desktop, OrbStack alebo Podman Desktop?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Ako GUI áno. Gantry je bezplatná natívna aplikácia pre macOS na správu kontajnerov, obrazov, zväzkov, sietí, logov a štatistík. Je to klient, nie engine: používa démona Dockeru, ktorého už máte spusteného (Docker Desktop, OrbStack, Colima), alebo nástroj container od Apple a pridáva pohľad na viac hostiteľov, hostiteľov SSH a server MCP. Pozrite si porovnanie."
+              "text": "Ako GUI áno. Gantry je bezplatná natívna aplikácia pre macOS na správu kontajnerov, obrazov, zväzkov, sietí, logov a štatistík. Je to klient, nie engine: používa démona Dockeru, ktorého už máte spusteného (Docker Desktop, OrbStack, Colima), alebo nástroj container od Apple a pridáva pohľad na viac hostiteľov, hostiteľov SSH a server MCP. Pozrite si porovnanie. Na prechod pridá Súbor ▸ Prejsť z Docker Desktop alebo OrbStack… starý engine ako hostiteľa a skopíruje jeho obrazy a zväzky."
             }
           },
           {
@@ -276,6 +276,38 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Áno. Gantry obsahuje server MCP a App Intents pre macOS, takže Claude, Skratky, Siri a skripty majú na každom hostiteľovi vrátane hostiteľov SSH rovnaké možnosti ako GUI: kontajnery, obrazy, zväzky, siete, Compose, stroje apple/container, klastre Kubernetes, systémové nástroje apple_* (služby, builder, registre, vlastnosti, logy, jadro) a zdieľanie portov. V macOS 26 a novšom sa Vysvetliť zlyhanie… navyše pýta Apple Intelligence, prečo kontajner zlyhal. Server MCP pridáte príkazom claude mcp add gantry -- /Applications/Gantry.app/Contents/Resources/gantry-mcp."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ako prejdem z Docker Desktop alebo OrbStack na Gantry?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Zvoľte Súbor ▸ Prejsť z Docker Desktop alebo OrbStack…. Gantry nájde Docker Desktop, OrbStack, Colima a Rancher Desktop, pridá každý engine ako hostiteľa, skopíruje vybrané obrazy a zväzky na hostiteľa apple/container a vypíše vaše projekty Compose. V zdroji sa nič nezmení, takže starý nástroj môžete počas prechodu ponechať. Pozrite Prechod z Docker Desktop na Apple container."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Podporuje Gantry vývojové kontajnery (devcontainer.json)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Áno. Zvoľte Súbor ▸ Otvoriť vývojový kontajner… alebo pretiahnite priečinok projektu do okna. Gantry prečíta devcontainer.json, stiahne alebo zostaví obraz, pripojí priečinok, publikuje porty a spustí príkazy životného cyklu na apple/container alebo lokálnom Dockeri. Nastavenia, ktoré nepoužíva, napríklad features, vypíše. Pozrite Vývojové kontajnery s apple/container."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Čo posiela Opýtať sa Gantry a môže meniť moje kontajnery?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Opýtať sa Gantry používa len model Apple Intelligence v zariadení, takže otázka aj dáta hostiteľa zostanú na vašom Macu. Na odpoveď číta zoznamy, logy a nastavenia. Zmena, napríklad reštart alebo odstránenie, príde ako plán, ktorý beží až po kliknutí na Spustiť; odstránenie sa navyše pýta na potvrdenie. Keď je Apple Intelligence vypnutá, Gantry to povie a nič neurobí."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Môžem otvoriť kontajner v prehliadači podľa názvu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Áno. Zapnite Nastavenia ▸ Domény. Každý bežiaci kontajner s portom HTTP sa otvorí na http://<name>.gantry.localhost a služba Compose na http://<service>-<project>.gantry.localhost. Port určíte štítkom gantry.http-port. HTTPS je voliteľné a používa lokálny certifikát, ktorý schválite v dialógu macOS."
             }
           }
         ]
@@ -362,6 +394,11 @@
           <div class="sec-main">
             <dl class="items">
               <div><dt>Vložte <code>docker run</code></dt><dd>Vložte príkaz <code>docker run</code>, <code>podman run</code> alebo <code>container run</code> a Gantry vyplní formulár Nový kontajner a vypíše príznaky, ktoré nemôže použiť. Ľubovoľný kontajner môžete skopírovať späť ako príkaz alebo ho uložiť ako recept. <a href="../docker-run-to-container/">Ako to funguje</a></dd></div>
+              <div><dt>Vývojové kontajnery</dt><dd><b>Súbor ▸ Otvoriť vývojový kontajner…</b> (<span class="kbd">⇧⌘O</span>) alebo pretiahnutý priečinok prečíta <code>devcontainer.json</code>. Gantry stiahne alebo zostaví obraz, pripojí priečinok do <code>/workspaces/&lt;name&gt;</code>, publikuje porty a spustí príkazy životného cyklu na apple/container alebo lokálnom Dockeri. Potom otvorte terminál, alebo VS Code pri Dockeri. Pozrite <a href="../dev-containers-apple-container/">Vývojové kontajnery s apple/container</a>.</dd></div>
+              <div><dt>Kontajnery na name.gantry.localhost</dt><dd>Zapnite <b>Nastavenia ▸ Domény</b> a každý bežiaci kontajner s portom HTTP sa otvorí na <code>http://web.gantry.localhost</code>, služba Compose na <code>http://web-shop.gantry.localhost</code>. Proxy v Gantry preposiela požiadavky, aj WebSockety. Voliteľné HTTPS používa lokálny certifikát, ktorému dôverujete v dialógu macOS. Funguje to pre apple/container, lokálny Docker a presmerovania portov cez SSH.</dd></div>
+              <div><dt>Odvolanie odstránenia</dt><dd>Keď odstránite zastavený kontajner, nepoužívaný obraz, zväzok alebo sieť, Gantry počká 6 sekúnd a ukáže <b>Odvolať</b>. Kliknite alebo stlačte <span class="kbd">⌘Z</span> a položka zostane. Odstránenie, ktoré môže stratiť dáta, napríklad bežiaceho kontajnera alebo pripojeného zväzku, sa stále najprv pýta. Vypnete to voľbou <b>Povoliť odvolanie po odstránení</b> v Nastaveniach.</dd></div>
+              <div><dt>Zmena CPU a pamäte kontajnera</dt><dd><b>Upraviť prostriedky…</b> mení CPU, pamäť a pravidlo reštartu kontajnera. Na Dockeri dostane bežiaci kontajner nové hodnoty. Na apple/container Gantry po vašom potvrdení vytvorí kontajner znova s novými hodnotami.</dd></div>
+              <div><dt>Zmeny súborov kontajnera</dt><dd>Karta <b>Zmeny</b> vypíše súbory, ktoré kontajner pridal, zmenil alebo zmazal, ako zoznam alebo strom. <b>Uložiť ako obraz…</b> ponúka repozitár, tag, správu, autora a voľbu pozastavenia.</dd></div>
               <div><dt>Vstavaný terminál exec</dt><dd>Plnohodnotná emulácia terminálu v akomkoľvek spustenom kontajneri, lokálnom aj vzdialenom – s farebnými motívmi (System, Solarized, Dracula, Nord).</dd></div>
               <div><dt>Prehliadač súborov s presúvaním myšou</dt><dd>Prechádzajte súborový systém kontajnera, presúvajte súbory dnu aj von a vkladajte celé priečinky priamo z Findera – na hostiteľoch Docker aj apple/container.</dd></div>
               <div><dt>Otvorenie v prehliadači a presmerovanie</dt><dd>Jedno kliknutie otvorí publikovaný port. Porty cez SSH sa automaticky tunelujú na <code>localhost</code> – a ak je port obsadený, Gantry vyberie voľný, ktorý môžete zmeniť.</dd></div>
@@ -369,9 +406,17 @@
               <div><dt>Tajné údaje z Kľúčenky v prostredí</dt><dd>Heslá a tokeny uložte do Kľúčenky macOS (<b>Nastavenia → Tajné údaje</b>) a používajte ich ako premenné prostredia v hárkoch Nový kontajner a Rýchle spustenie. Formulár zobrazuje <code>keychain:NAME</code>, nikdy hodnotu, a Gantry hodnotu načíta až pri vytváraní kontajnera. Export Compose, recepty a Kopírovať ako príkaz zapisujú názov, nie hodnotu.</dd></div>
               <div><dt>Viac naraz</dt><dd>Vyberte niekoľko kontajnerov, obrazov, zväzkov alebo sietí a spustite, zastavte, reštartujte alebo odstráňte ich jedným krokom, s priebehom a výsledkom pri každej položke.</dd></div>
               <div><dt>Štatistiky v reálnom čase</dt><dd>CPU, pamäť, sieť a diskové I/O v živých grafoch so vzorkovaním každú sekundu.</dd></div>
+              <div><dt>Sieťové pakety a straty</dt><dd>Karta Štatistiky ukazuje rýchlosť paketov, zahodené pakety a chyby v každom smere a Využitie prostriedkov vie triediť podľa paketov a strát. Gantry ich ukazuje, keď ich hostiteľ hlási: Docker áno, apple/container 1.7.1 hlási len bajty.</dd></div>
+              <div><dt>Kontrolné body (experimentálne)</dt><dd>Na hostiteľovi Docker s experimentálnymi funkciami a CRIU karta <b>Kontrolné body</b> kontajnera vytvára, obnovuje a maže kontrolné body, ako <code>docker checkpoint</code>. Iní hostitelia kartu neukazujú.</dd></div>
               <div><dt>Kontajnery na externom disku</dt><dd>Presuňte všetky dáta apple/container na externý disk, majte zväzky na disku podľa vlastného výberu, a keď tento disk nie je pripojený, dostanete jasné upozornenie. <a href="../containers-on-external-drive/">Prečítajte si návod</a></dd></div>
             </dl>
             <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/stats-800.webp 800w, ../../assets/stats-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/stats.png" alt="Živé štatistiky kontajnera: grafy CPU, pamäte, siete a diskových I/O" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 1</span><b>Živé štatistiky.</b> CPU, pamäť, sieť a diskové I/O, vzorkované každú sekundu.</figcaption></figure>
+            <div class="figs">
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/domains-800.webp 800w, ../../assets/shots/0.31.0/domains-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/domains.png" alt="Detail kontajnera web v Gantry s odkazom Lokálna doména http://web.gantry.localhost" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 2</span><b>Lokálna doména.</b> Kontajner web sa otvorí na http://web.gantry.localhost.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/undo-800.webp 800w, ../../assets/shots/0.31.0/undo-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/undo.png" alt="Zoznam kontajnerov v Gantry so správou Removed worker a tlačidlom Odvolať" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 3</span><b>Odvolať.</b> Odstránenie prebehne po 6 sekundách. Dovtedy Odvolať alebo ⌘Z kontajner ponechá.</figcaption></figure>
+            </div>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/devcontainer-run-800.webp 800w, ../../assets/shots/0.31.0/devcontainer-run-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/devcontainer-run.png" alt="Hárok Gantry Otvoriť vývojový kontajner po spustení, s výstupom pip install a hlásením Vývojový kontajner beží" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 4</span><b>Vývojový kontajner.</b> Príkazy životného cyklu prebehli na apple/container. Otvoriť terminál otvorí shell v pracovnom priečinku.</figcaption></figure>
+            <ul class="links"><li><a href="../dev-containers-apple-container/">Vývojové kontajnery s Apple container na Macu: devcontainer.json bez Dockera</a></li></ul>
           </div>
         </div>
       </div>
@@ -384,11 +429,32 @@
           <div class="sec-main">
             <dl class="items">
               <div><dt>Zostavenie a sťahovanie obrazov</dt><dd>Pretiahnite Dockerfile do okna a zostavte obraz so živým logom, alebo stiahnite obraz podľa referencie s priebehom pre každú vrstvu. Označujte tagmi, čistite a čítajte históriu vrstiev. Štítok označí obrazy zostavené pre inú architektúru CPU, než má hostiteľ.</dd></div>
+              <div><dt>Hľadanie obrazov</dt><dd>Hľadajte v Docker Hub a ďalších registroch, pozrite si tagy obrazu a jeden stiahnite.</dd></div>
+              <div><dt>Aktualizácie obrazov</dt><dd>Gantry kontroluje register a označí obrazy a kontajnery, ktorých tag má novší obraz.</dd></div>
               <div><dt>História zostavení</dt><dd>Každý hostiteľ má sekciu <b>Zostavenia</b>: zostavenia s ich krokmi, zásahmi vyrovnávacej pamäte a logom. Gantry uchováva zostavenia, ktoré sama spúšťa, s názvami argumentov zostavenia, ale bez ich hodnôt. Na hostiteľoch Docker číta aj <code>docker buildx history</code> (buildx 0.23.0 alebo novší). apple/container históriu zostavení neuchováva, takže tam vidíte zostavenia, ktoré spustila Gantry.</dd></div>
               <div><dt>Kontrola obrazov pomocou Trivy alebo Grype</dt><dd>Pri obraze zvoľte <b>Skontrolovať zraniteľnosti…</b>. Gantry spustí Trivy (0.50.0 alebo novší) alebo Grype (0.74.0 alebo novší), ktorý ste nainštalovali, napríklad cez Homebrew, a zoskupí nálezy od kritických po neznáme. <b>Exportovať SBOM</b> zapíše CycloneDX, alebo s Trivy SPDX. Funguje na apple/container, lokálnom Dockeri aj Dockeri cez SSH, kde Gantry kontroluje kópiu otagovaného obrazu v registri.</dd></div>
               <div><dt>Súkromné registre</dt><dd>Sťahovanie využíva <code>docker login</code>, ktorý ste už spustili – Gantry načíta prihlasovacie údaje z <code>~/.docker/config.json</code>, credential helperov a Kľúčenky, pri vytváraní kontajnera, v Rýchlom spustení aj v Compose.</dd></div>
               <div><dt>Uvoľnite miesto</dt><dd>Jeden panel ukáže, čo zaberá miesto – neoznačené obrazy, zastavené kontajnery, nepoužívané zväzky, vyrovnávaciu pamäť zostavení – aj s veľkosťami, a vyčistí každú položku zvlášť alebo všetko naraz. Na apple/container spustí aj TRIM disku.</dd></div>
+              <div><dt>Modely Docker Model Runner</dt><dd>Na hostiteľovi Docker s Docker Model Runner ukazuje sekcia <b>Modely</b> lokálne modely AI. Stiahnite model s priebehom, pozrite si veľkosť, formát a koncový bod, pošlite testovací prompt a model odstráňte.</dd></div>
             </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="sec" id="volumes">
+      <div class="wrap">
+        <div class="sec-head"><div><h2>Zväzky</h2></div><p>Zálohovanie, klonovanie a kopírovanie dát zväzkov, aj na iného hostiteľa.</p></div>
+        <div class="sec-body">
+          <ul class="rail"><li>docker volume create</li><li>container volume</li><li>tar -czf</li></ul>
+          <div class="sec-main">
+            <dl class="items">
+              <div><dt>Zálohy zväzkov podľa plánu</dt><dd>Pri zväzku zvoľte <b>Zálohovať podľa plánu…</b>. Vyberte priečinok (aj na externom disku), denne alebo týždenne, čas a počet uchovaných kópií. Kým Gantry beží, zapíše v tom čase archív tar, zmaže najstaršie kópie a zmeškanú zálohu urobí pri ďalšom spustení. Funguje to na apple/container aj na hostiteľoch Docker, lokálne aj cez SSH.</dd></div>
+              <div><dt>Klonovanie, export, import a kopírovanie zväzkov</dt><dd><b>Klonovať…</b> vytvorí kópiu na tom istom hostiteľovi. <b>Exportovať ako .tar.gz…</b> a <b>Importovať z archívu…</b> zapisujú a čítajú archívy. <b>Kopírovať na iného hostiteľa…</b> prenesie zväzok prúdom z jedného hostiteľa na druhého, napríklad z Dockera cez SSH na apple/container, bez súboru na vašom Macu. Každá kópia ukazuje priebeh v Aktivite a na lište ponúk, s možnosťou zrušiť. Neúspešná kópia odstráni nedokončený zväzok.</dd></div>
+            </dl>
+            <div class="figs">
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/volume-menu-800.webp 800w, ../../assets/shots/0.31.0/volume-menu-1600.webp 1230w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/volume-menu.png" alt="Ponuka zväzku v Gantry s Klonovať, Exportovať ako .tar.gz, Kopírovať na iného hostiteľa a Zálohovať podľa plánu" width="1230" height="1478" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 5</span><b>Ponuka zväzku.</b> Klonovať, exportovať, importovať, kopírovať na iného hostiteľa a zálohovať podľa plánu.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/backup-sheet-800.webp 800w, ../../assets/shots/0.31.0/backup-sheet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/backup-sheet.png" alt="Hárok Gantry pre zálohu db-data podľa plánu s priečinkom, denným opakovaním, časom 03:00 a 7 uchovanými kópiami" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 6</span><b>Plán zálohy.</b> Priečinok, denne alebo týždenne, čas a počet uchovaných kópií.</figcaption></figure>
+            </div>
           </div>
         </div>
       </div>
@@ -417,7 +483,7 @@
               <div><dt>Prehliadač Kubernetes</dt><dd>Prehliadajte pody, deploymenty, StatefulSety, DaemonSety, služby, ingressy, ConfigMapy, secrety, uzly a udalosti ľubovoľného kontextu kubeconfig. Sledujte logy podov, otvorte shell, presmerujte port, škálujte, reštartujte nasadenie a použite YAML. Gantry komunikuje s Kubernetes API sama, takže klaster vytvorený príkazom <code>container cluster create</code> môžete prehliadať hneď, bez inštalácie čohokoľvek ďalšieho: bez <code>kubectl</code>.</dd></div>
               <div><dt>Klastre Kubernetes</dt><dd>Vytvorte klaster Kubernetes pomocou <code>container cluster</code>: nastavte veľkosť riadiacej roviny a pracovných uzlov zvlášť, zvoľte CNI a sledujte uzly, verziu Kubernetes a kontext kubeconfig. Uzly klastra sú chránené pred nechceným zastavením a vymazaním. <a href="../apple-container-kubernetes/">Viac</a></dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/kubernetes-browser-800.webp 800w, ../../assets/shots/0.27.0/kubernetes-browser-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/kubernetes-browser.png" alt="Prehliadač Kubernetes v Gantry s podmi, logmi a presmerovaniami portov" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 2</span><b>Prehliadač Kubernetes.</b> Pody, logy, shell a presmerovania portov pre ľubovoľný kontext.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/kubernetes-browser-800.webp 800w, ../../assets/shots/0.27.0/kubernetes-browser-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/kubernetes-browser.png" alt="Prehliadač Kubernetes v Gantry s podmi, logmi a presmerovaniami portov" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 7</span><b>Prehliadač Kubernetes.</b> Pody, logy, shell a presmerovania portov pre ľubovoľný kontext.</figcaption></figure>
             <ul class="links"><li><a href="../apple-container-kubernetes/">Kubernetes na apple/container</a></li><li><a href="../apple-container-kubernetes/#terminal">Kubernetes na Macu</a></li></ul>
           </div>
         </div>
@@ -433,12 +499,15 @@
               <div><dt>Jeden prehľad pre všetkých hostiteľov</dt><dd>Lokálny démon, flotila SSH a apple/container na jednej obrazovke – živé grafy CPU a pamäte, rozdelenie kontajnerov podľa stavu a problémy so zdravím, ktoré vás dovedú rovno k vinníkovi.</dd></div>
               <div><dt>Vzdialení hostitelia cez SSH</dt><dd>Tunelovanie presne ako <code>docker -H ssh://</code> cez <code>dial-stdio</code> – bastióny ProxyJump, overovanie viacerými kľúčmi, automatické opätovné pripojenie. Na serveri nič neinštalujete, tajné údaje sú v Kľúčenke. Import jedným kliknutím z <code>~/.ssh/config</code> a <code>docker context ls</code>.</dd></div>
               <div><dt>Využitie prostriedkov pre všetkých hostiteľov</dt><dd>Jedna zoraditeľná tabuľka spustených kontajnerov na každom pripojenom hostiteľovi: hostiteľ, názov, obraz, CPU, pamäť, sieťové I/O, diskové I/O a doba behu. Filtrujte podľa názvu, obrazu alebo hostiteľa, alebo zobrazte len jedného hostiteľa. Dvojitým kliknutím na riadok otvoríte kontajner. Tabuľka používa vzorky, ktoré Gantry už odoberá každých 5 sekúnd, takže neotvára žiadne nové prúdy štatistík. Otvorte ju z bočného panela, pomocou <span class="kbd">⌘K</span> alebo cez <code>gantry://open/usage</code>.</dd></div>
+              <div><dt>Prechod z Docker Desktop alebo OrbStack</dt><dd><b>Súbor ▸ Prejsť z Docker Desktop alebo OrbStack…</b> nájde Docker Desktop, OrbStack, Colima a Rancher Desktop podľa ich aplikácií, socketov a kontextov Dockera, aj keď nebežia. Sprievodca pridá každý engine ako hostiteľa, skopíruje vybrané obrazy a zväzky na hostiteľa apple/container a vypíše vaše projekty Compose. V zdroji nič nezastaví ani neodstráni.</dd></div>
             </dl>
             <div class="figs">
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/fleet-800.webp 800w, ../../assets/fleet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/fleet.png" alt="Prehľad flotily s hostiteľom apple/container a hostiteľom Docker, ich CPU, pamäťou a najvyťaženejšími kontajnermi" width="1856" height="1190" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 3</span><b>Prehľad flotily.</b> Každý hostiteľ, jeho záťaž a najvyťaženejšie kontajnery na jednej obrazovke.</figcaption></figure>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/overview-800.webp 800w, ../../assets/overview-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/overview.png" alt="Prehľad hostiteľa s ukazovateľmi CPU a pamäte a využitím disku Dockerom" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 4</span><b>Prehľad hostiteľa.</b> Ukazovatele, využitie disku, údaje o démonovi.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/fleet-800.webp 800w, ../../assets/fleet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/fleet.png" alt="Prehľad flotily s hostiteľom apple/container a hostiteľom Docker, ich CPU, pamäťou a najvyťaženejšími kontajnermi" width="1856" height="1190" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 8</span><b>Prehľad flotily.</b> Každý hostiteľ, jeho záťaž a najvyťaženejšie kontajnery na jednej obrazovke.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/overview-800.webp 800w, ../../assets/overview-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/overview.png" alt="Prehľad hostiteľa s ukazovateľmi CPU a pamäte a využitím disku Dockerom" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 9</span><b>Prehľad hostiteľa.</b> Ukazovatele, využitie disku, údaje o démonovi.</figcaption></figure>
             </div>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/fleet-activity-800.webp 800w, ../../assets/shots/0.29.0/fleet-activity-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/fleet-activity.png" alt="Tabuľka Využitie prostriedkov so spustenými kontajnermi hostiteľa apple/container a hostiteľa Docker, zoradená podľa CPU" width="1856" height="580" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 5</span><b>Využitie prostriedkov.</b> Všetky spustené kontajnery všetkých hostiteľov, zoradené podľa CPU.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/fleet-activity-800.webp 800w, ../../assets/shots/0.29.0/fleet-activity-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/fleet-activity.png" alt="Tabuľka Využitie prostriedkov so spustenými kontajnermi hostiteľa apple/container a hostiteľa Docker, zoradená podľa CPU" width="1856" height="580" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 10</span><b>Využitie prostriedkov.</b> Všetky spustené kontajnery všetkých hostiteľov, zoradené podľa CPU.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="Sprievodca Gantry Prejsť z Docker Desktop alebo OrbStack, krok Hostitelia, s Docker Desktop a OrbStack nájdenými podľa aplikácie, socketu a kontextu Dockera" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 11</span><b>Prejsť z Docker Desktop alebo OrbStack.</b> Krok 1 pridá enginy, ktoré Gantry našiel, ako hostiteľov.</figcaption></figure>
+            <ul class="links"><li><a href="../docker-desktop-to-apple-container/#assistant">Z Docker Desktop</a></li></ul>
           </div>
         </div>
       </div>
@@ -455,8 +524,9 @@
               <div><dt>Hlásenia o zlyhaní</dt><dd>Natívne hlásenie, keď kontajner na ktoromkoľvek hostiteľovi spadne, minie pamäť alebo sa stane nezdravým. Kliknutím prejdete rovno na kontajner – zastavenia, ktoré spustíte sami, sa nehlásia.</dd></div>
               <div><dt>Vysvetliť zlyhanie s Apple Intelligence</dt><dd>Pri spadnutom kontajneri alebo neúspešnej operácii zvoľte <b>Vysvetliť zlyhanie…</b>. Gantry pošle nedávne logy a podrobnosti, bez hodnôt premenných prostredia a textu, ktorý vyzerá ako tajný údaj, modelu v zariadení a zobrazí pravdepodobnú príčinu, dôkazy a ďalšie kroky. Dlhé logy môžu ísť do Private Cloud Compute (macOS 27). Panel ukazuje presne, čo sa odoslalo.</dd></div>
               <div><dt>Snímky obrazovky vo Vysvetliť zlyhanie</dt><dd>Do Vysvetliť zlyhanie presuňte, vložte alebo pridajte až 3 obrázky, napríklad snímku obrazovky chybovej stránky. Obrázky zostanú v tomto Macu: číta ich len model v zariadení (macOS 27), nikdy Private Cloud Compute.</dd></div>
+              <div><dt>Diagnostický report</dt><dd><b>Pomocník ▸ Vytvoriť diagnostický report…</b> zhromaždí verzie aplikácie a hostiteľov, kontroly pripojenia a nedávny log do súboru zip. Pred uložením si pozrite každý súbor. Názvy hostiteľov v ňom nie sú, ak ich nepridáte, a IP adresy môžete zamaskovať. <b>Nahlásiť problém…</b> otvorí issue na GitHube so súhrnom.</dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/explain-failure-800.webp 800w, ../../assets/shots/0.27.0/explain-failure-1600.webp 1292w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/explain-failure.png" alt="Panel Vysvetliť zlyhanie s pravdepodobnou príčinou a ďalšími krokmi" width="1292" height="1332" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 6</span><b>Vysvetliť zlyhanie.</b> Pravdepodobná príčina, dôkazy a ďalšie kroky.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/explain-failure-800.webp 800w, ../../assets/shots/0.27.0/explain-failure-1600.webp 1292w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/explain-failure.png" alt="Panel Vysvetliť zlyhanie s pravdepodobnou príčinou a ďalšími krokmi" width="1292" height="1332" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 12</span><b>Vysvetliť zlyhanie.</b> Pravdepodobná príčina, dôkazy a ďalšie kroky.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -473,8 +543,9 @@
               <div><dt>Paleta príkazov</dt><dd>Stlačte <span class="kbd">⌘K</span> a píšte. Jedno vyhľadávanie pokrýva kontajnery, projekty Compose, obrazy, zväzky, siete, stroje, klastre a hostiteľov, s akciami ako Spustiť, Zobraziť logy a Otvoriť shell.</dd></div>
               <div><dt>Touch ID pri deštruktívnych akciách</dt><dd>Zapnite si to a Gantry si pred odstránením kontajnera alebo vymazaním hostiteľa vyžiada Touch ID – alebo prihlasovacie heslo. Tajné údaje sú už aj tak v Kľúčenke.</dd></div>
               <div><dt>Motívy terminálu</dt><dd>Oblečte vstavaný shell do motívu System, Solarized Dark, Dracula alebo Nord – kompletná paleta popredia, pozadia a 16 farieb ANSI, použitá okamžite.</dd></div>
+              <div><dt>Liquid Glass v macOS 27</dt><dd>Gantry je zostavený s SDK macOS 27. Plávajúce panely a lišty používajú Liquid Glass, panely nástrojov držia hlavné tlačidlá aj v úzkom okne a aplikácia rešpektuje Znížiť priehľadnosť a Zvýšiť kontrast.</dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/menu-bar-progress-1600.webp 640w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/menu-bar-progress.png" alt="Panel na lište menu s dvoma prebiehajúcimi sťahovaniami obrazov, ich vrstvami, bajtmi a tlačidlami Zrušiť" width="640" height="460" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 7</span><b>Aktivita na lište menu.</b> Vrstvy, bajty, čas a Zrušiť pri každom sťahovaní.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/menu-bar-progress-1600.webp 640w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/menu-bar-progress.png" alt="Panel na lište menu s dvoma prebiehajúcimi sťahovaniami obrazov, ich vrstvami, bajtmi a tlačidlami Zrušiť" width="640" height="460" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 13</span><b>Aktivita na lište menu.</b> Vrstvy, bajty, čas a Zrušiť pri každom sťahovaní.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -512,6 +583,7 @@
               <li><a href="../docker-desktop-to-apple-container/">Z Docker Desktop</a></li>
               <li><a href="../containers-on-external-drive/">Externý disk</a></li>
               <li><a href="../docker-run-to-container/">Z docker run</a></li>
+              <li><a href="../dev-containers-apple-container/">Vývojové kontajnery</a></li>
             </ul>
           </div>
         </div>
@@ -532,9 +604,11 @@
               </div>
             </div>
             <dl class="items">
+              <div><dt>Opýtať sa Gantry</dt><dd>Napíšte požiadavku do palety <span class="kbd">⌘K</span>, napríklad „reštartuj web a api“ alebo „prečo sa db reštartuje“. Apple Intelligence na vašom Macu prečíta dáta hostiteľa a odpovie s použitými zdrojmi. Zmena príde ako plán, ktorý beží až po kliknutí na <b>Spustiť</b>, a odstránenie sa pýta na potvrdenie. Nič nejde na server.</dd></div>
               <div><dt>Kopírovať ako prompt</dt><dd>Stlačte <span class="kbd">⌥⌘P</span> pri ľubovoľnom kontajneri a Gantry vám do schránky vloží prompt na ladenie pripravený na vloženie – hostiteľa a spôsob, ako sa k nemu dostať, MCP <code>host_id</code> a nástroje, úplný stav kontajnera a úlohu zodpovedajúcu príznaku.</dd></div>
               <div><dt>Nástroje MCP pre agentov</dt><dd>Vstavaný server MCP dáva agentom rovnaké možnosti: kontajnery, stroje, klastre a systémové nástroje <code>apple_*</code> pre služby, builder, registre, vlastnosti, logy a jadrá.</dd></div>
             </dl>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/ask-800.webp 800w, ../../assets/shots/0.31.0/ask-1600.webp 1504w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/ask.png" alt="Okno Opýtať sa Gantry s požiadavkou restart web and api, odpoveďou, plánom Reštartovať web, api s tlačidlami Zahodiť a Spustiť a zdrojmi" width="1504" height="1344" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Obr. 14</span><b>Opýtať sa Gantry.</b> Model v zariadení navrhne plán. Nič nebeží, kým nekliknete na Spustiť.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -603,7 +677,7 @@
             </details>
             <details class="faq-item">
               <summary>Je Gantry alternatíva k Docker Desktop, OrbStack alebo Podman Desktop?</summary>
-              <p>Ako GUI áno. Gantry je bezplatná natívna aplikácia pre macOS na správu kontajnerov, obrazov, zväzkov, sietí, logov a štatistík. Je to klient, nie engine: používa démona Dockeru, ktorého už máte spusteného (Docker Desktop, OrbStack, Colima), alebo nástroj <a href="#apple">container</a> od Apple a pridáva pohľad na viac hostiteľov, hostiteľov SSH a server MCP. Pozrite si <a href="../compare/">porovnanie</a>.</p>
+              <p>Ako GUI áno. Gantry je bezplatná natívna aplikácia pre macOS na správu kontajnerov, obrazov, zväzkov, sietí, logov a štatistík. Je to klient, nie engine: používa démona Dockeru, ktorého už máte spusteného (Docker Desktop, OrbStack, Colima), alebo nástroj <a href="#apple">container</a> od Apple a pridáva pohľad na viac hostiteľov, hostiteľov SSH a server MCP. Pozrite si <a href="../compare/">porovnanie</a>. Na prechod pridá <b>Súbor ▸ Prejsť z Docker Desktop alebo OrbStack…</b> starý engine ako hostiteľa a skopíruje jeho obrazy a zväzky.</p>
             </details>
             <details class="faq-item">
               <summary>Je Gantry zadarmo?</summary>
@@ -645,6 +719,22 @@
               <summary>Môžu Gantry ovládať AI agenti?</summary>
               <p>Áno. Gantry obsahuje <a href="#agents">server MCP</a> a App Intents pre macOS, takže Claude, Skratky, Siri a skripty majú na každom hostiteľovi vrátane hostiteľov SSH rovnaké možnosti ako GUI: kontajnery, obrazy, zväzky, siete, Compose, stroje apple/container, klastre Kubernetes, systémové nástroje <code>apple_*</code> (služby, builder, registre, vlastnosti, logy, jadro) a zdieľanie portov. V macOS 26 a novšom sa <b>Vysvetliť zlyhanie…</b> navyše pýta Apple Intelligence, prečo kontajner zlyhal. Server MCP pridáte príkazom <code>claude mcp add gantry -- /Applications/Gantry.app/Contents/Resources/gantry-mcp</code>.</p>
             </details>
+            <details class="faq-item">
+              <summary>Ako prejdem z Docker Desktop alebo OrbStack na Gantry?</summary>
+              <p>Zvoľte <b>Súbor ▸ Prejsť z Docker Desktop alebo OrbStack…</b>. Gantry nájde Docker Desktop, OrbStack, Colima a Rancher Desktop, pridá každý engine ako hostiteľa, skopíruje vybrané obrazy a zväzky na hostiteľa apple/container a vypíše vaše projekty Compose. V zdroji sa nič nezmení, takže starý nástroj môžete počas prechodu ponechať. Pozrite <a href="../docker-desktop-to-apple-container/">Prechod z Docker Desktop na Apple container</a>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Podporuje Gantry vývojové kontajnery (devcontainer.json)?</summary>
+              <p>Áno. Zvoľte <b>Súbor ▸ Otvoriť vývojový kontajner…</b> alebo pretiahnite priečinok projektu do okna. Gantry prečíta <code>devcontainer.json</code>, stiahne alebo zostaví obraz, pripojí priečinok, publikuje porty a spustí príkazy životného cyklu na apple/container alebo lokálnom Dockeri. Nastavenia, ktoré nepoužíva, napríklad <code>features</code>, vypíše. Pozrite <a href="../dev-containers-apple-container/">Vývojové kontajnery s apple/container</a>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Čo posiela Opýtať sa Gantry a môže meniť moje kontajnery?</summary>
+              <p>Opýtať sa Gantry používa len model Apple Intelligence v zariadení, takže otázka aj dáta hostiteľa zostanú na vašom Macu. Na odpoveď číta zoznamy, logy a nastavenia. Zmena, napríklad reštart alebo odstránenie, príde ako plán, ktorý beží až po kliknutí na <b>Spustiť</b>; odstránenie sa navyše pýta na potvrdenie. Keď je Apple Intelligence vypnutá, Gantry to povie a nič neurobí.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Môžem otvoriť kontajner v prehliadači podľa názvu?</summary>
+              <p>Áno. Zapnite <b>Nastavenia ▸ Domény</b>. Každý bežiaci kontajner s portom HTTP sa otvorí na <code>http://&lt;name&gt;.gantry.localhost</code> a služba Compose na <code>http://&lt;service&gt;-&lt;project&gt;.gantry.localhost</code>. Port určíte štítkom <code>gantry.http-port</code>. HTTPS je voliteľné a používa lokálny certifikát, ktorý schválite v dialógu macOS.</p>
+            </details>
           </div>
         </div>
       </div>
@@ -668,6 +758,7 @@
         <a href="../docker-desktop-to-apple-container/">Z Docker Desktop</a>
         <a href="../containers-on-external-drive/">Externý disk</a>
         <a href="../docker-run-to-container/">Z docker run</a>
+        <a href="../dev-containers-apple-container/">Vývojové kontajnery</a>
         <a href="../../llms.txt">llms.txt</a>
         <a href="../#install">Inštalácia</a>
       </nav>

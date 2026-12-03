@@ -147,7 +147,7 @@
         "applicationSubCategory": "Gestionarea containerelor",
         "operatingSystem": "macOS 26",
         "processorRequirements": "Apple silicon sau Intel (gazdele apple/container necesită Apple silicon)",
-        "softwareVersion": "0.29.0",
+        "softwareVersion": "0.31.0",
         "inLanguage": [
           "en",
           "zh-Hans",
@@ -225,7 +225,18 @@
           "Insigne pentru arhitecturi diferite pe imagini și containere",
           "Partajarea unui port de container printr-un Cloudflare Tunnel",
           "Server MCP și App Intents (Scurtături, Siri) pentru agenți AI",
-          "Interfață în 28 de limbi"
+          "Interfață în 28 de limbi",
+          "Backupuri programate ale volumelor, cu numărul de copii păstrate",
+          "Clonarea, exportul, importul și copierea volumelor între gazde",
+          "Mutare de pe Docker Desktop, OrbStack, Colima sau Rancher Desktop: gazde, imagini, volume și proiecte Compose",
+          "Anularea eliminării unui container, al unei imagini, al unui volum sau al unei rețele",
+          "Containere la name.gantry.localhost printr-un proxy local, cu HTTPS opțional",
+          "Containere de dezvoltare din devcontainer.json pe apple/container sau Docker",
+          "Întreabă Gantry: cereri în limbaj obișnuit cu modelul de pe dispozitiv; planurile rulează doar după un clic pe Rulează",
+          "Modele Docker Model Runner, puncte de control experimentale și contoare de pachete de rețea",
+          "Modificarea CPU, a memoriei și a politicii de repornire ale unui container",
+          "Actualizări de imagini, modificările de fișiere ale unui container și căutarea imaginilor",
+          "Raport de diagnosticare pentru raportarea erorilor"
         ],
         "offers": {
           "@type": "Offer",
@@ -333,7 +344,7 @@
             "name": "Este Gantry o alternativă la Docker Desktop, OrbStack sau Podman Desktop?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Ca GUI, da. Gantry este o aplicație nativă macOS gratuită pentru gestionarea containerelor, imaginilor, volumelor, rețelelor, jurnalelor și statisticilor. Este un client, nu un motor: folosește daemonul Docker pe care îl rulați deja (Docker Desktop, OrbStack, Colima) sau instrumentul container de la Apple și adaugă o vizualizare pentru mai multe gazde, gazde SSH și un server MCP. Consultați comparația."
+              "text": "Ca GUI, da. Gantry este o aplicație nativă macOS gratuită pentru gestionarea containerelor, imaginilor, volumelor, rețelelor, jurnalelor și statisticilor. Este un client, nu un motor: folosește daemonul Docker pe care îl rulați deja (Docker Desktop, OrbStack, Colima) sau instrumentul container de la Apple și adaugă o vizualizare pentru mai multe gazde, gazde SSH și un server MCP. Consultați comparația. Pentru trecere, Fișier ▸ Mută de pe Docker Desktop sau OrbStack… adaugă vechiul motor ca gazdă și îi copiază imaginile și volumele."
             }
           },
           {
@@ -448,7 +459,7 @@
           </g>
         </svg>
         </div>
-        <p class="plate">Gantry 0.29.0 · <b>macOS 26+</b> · Apple silicon și Intel · Licență <b>MIT</b> · 28 de limbi · Server MCP inclus</p>
+        <p class="plate">Gantry 0.31.0 · <b>macOS 26+</b> · Apple silicon și Intel · Licență <b>MIT</b> · 28 de limbi · Server MCP inclus</p>
             <figure class="guide-shot"><picture><source type="image/webp" srcset="../assets/shots/0.27.0/dashboard-800.webp 800w, ../assets/shots/0.27.0/dashboard-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../assets/shots/0.27.0/dashboard.png" alt="Panoul Gantry reproiectat, cu grafice în timp real pentru CPU, memorie, rețea și disc" width="3104" height="1986" fetchpriority="high" decoding="async"></picture><figcaption><span class="fig-n">Fig. 1</span><b>Panou de bord.</b> Fiecare gazdă cu grafice în timp real pentru CPU, memorie, rețea și disc, containerele cele mai active și activitatea recentă.</figcaption></figure>
       </div>
     </section>
@@ -486,6 +497,7 @@
             <ul class="areas">
               <li><a href="features/#containers"><b>Containere</b></a><span>Creați, rulați, deschideți și modificați containere pe fiecare gazdă.</span><code>container run · docker exec -it</code></li>
               <li><a href="features/#images"><b>Imagini și builduri</b></a><span>Descărcați, construiți, scanați și eliminați imagini.</span><code>docker build · trivy image</code></li>
+              <li><a href="features/#volumes"><b>Volume</b></a><span>Backup, clonare și copiere a datelor volumelor, inclusiv pe altă gazdă.</span><code>docker volume · container volume</code></li>
               <li><a href="features/#compose"><b>Compose</b></a><span>Rulați un <code>docker-compose.yml</code> pe Docker sau pe apple/container și creați unul din containerele care rulează.</span><code>docker compose up -d</code></li>
               <li><a href="features/#kubernetes"><b>Kubernetes</b></a><span>Răsfoiți fiecare context kubeconfig sau creați un cluster cu apple/container.</span><code>kubectl logs -f</code></li>
               <li><a href="features/#fleet"><b>Gazde și flotă</b></a><span>Acest Mac, gazdele Docker prin SSH și apple/container pe un singur panou de bord.</span><code>docker -H ssh://user@host</code></li>
@@ -515,6 +527,7 @@
               <li><a href="apple-container-kubernetes/">Kubernetes pe apple/container</a></li>
               <li><a href="compare/">Gantry vs Docker Desktop, OrbStack și Podman Desktop</a></li>
               <li><a href="docker-desktop-to-apple-container/">De la Docker Desktop</a></li>
+              <li><a href="dev-containers-apple-container/">Containere de dezvoltare</a></li>
             </ul>
           </div>
         </div>
@@ -527,6 +540,7 @@
           <div></div>
           <div class="sec-main">
             <ul class="releases">
+              <li><span class="ver">0.31.0 · 0.30.0</span><div><b>Plecați de pe Docker Desktop și protejați-vă volumele</b><span class="p">Gantry 0.30.0 și 0.31.0 aduc backupuri programate ale volumelor, copierea volumelor între gazde, un asistent pentru trecerea de pe Docker Desktop sau OrbStack, anularea după eliminare, nume locale ca <code>web.gantry.localhost</code>, containere de dezvoltare și Întreabă Gantry cu modelul de pe dispozitiv. Puteți și modifica CPU și memoria unui container, vedea imaginile mai noi, vedea modificările de fișiere ale unui container și căuta în registre.</span></div></li>
               <li><span class="ver">0.29.0 · 0.28.0</span><div><b>Toată flota într-un singur tabel și imagini mai sigure</b><span class="p">Gantry 0.28.0 și 0.29.0 adaugă un singur tabel de activitate pentru toate gazdele, un istoric al build-urilor, scanarea imaginilor cu Trivy sau Grype, secrete din portchei pentru mediul containerului și exportul în Compose. Puteți exporta jurnalele cu filtrul dvs., puteți da funcției „Explică eșecul” o captură de ecran și puteți urmări descărcările, build-urile și rulările Compose în bara de meniu.</span></div></li>
               <li><span class="ver">0.27.0</span><div><b>Kubernetes, Apple Intelligence și restul macOS</b><span class="p">Gantry 0.27.0 adaugă un browser Kubernetes, explică containerele eșuate cu Apple Intelligence și funcționează cu Spotlight, Siri, widgeturi și Centrul de control. Acceptă apple/container 1.7.1 și are un design nou, conform Human Interface Guidelines de la Apple.</span></div></li>
             </ul>
@@ -581,7 +595,7 @@
             </details>
             <details class="faq-item">
               <summary>Este Gantry o alternativă la Docker Desktop, OrbStack sau Podman Desktop?</summary>
-              <p>Ca GUI, da. Gantry este o aplicație nativă macOS gratuită pentru gestionarea containerelor, imaginilor, volumelor, rețelelor, jurnalelor și statisticilor. Este un client, nu un motor: folosește daemonul Docker pe care îl rulați deja (Docker Desktop, OrbStack, Colima) sau instrumentul <a href="#apple">container</a> de la Apple și adaugă o vizualizare pentru mai multe gazde, gazde SSH și un server MCP. Consultați <a href="compare/">comparația</a>.</p>
+              <p>Ca GUI, da. Gantry este o aplicație nativă macOS gratuită pentru gestionarea containerelor, imaginilor, volumelor, rețelelor, jurnalelor și statisticilor. Este un client, nu un motor: folosește daemonul Docker pe care îl rulați deja (Docker Desktop, OrbStack, Colima) sau instrumentul <a href="#apple">container</a> de la Apple și adaugă o vizualizare pentru mai multe gazde, gazde SSH și un server MCP. Consultați <a href="compare/">comparația</a>. Pentru trecere, <b>Fișier ▸ Mută de pe Docker Desktop sau OrbStack…</b> adaugă vechiul motor ca gazdă și îi copiază imaginile și volumele.</p>
             </details>
             <details class="faq-item">
               <summary>Cum instalez Gantry?</summary>
@@ -615,6 +629,7 @@
         <a href="docker-desktop-to-apple-container/">De la Docker Desktop</a>
         <a href="containers-on-external-drive/">Disc extern</a>
         <a href="docker-run-to-container/">Din docker run</a>
+        <a href="dev-containers-apple-container/">Containere de dezvoltare</a>
         <a href="../llms.txt">llms.txt</a>
         <a href="#install">Instalare</a>
       </nav>

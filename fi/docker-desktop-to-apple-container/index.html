@@ -47,7 +47,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Gantryn kojelauta, jossa Docker- ja apple/container-isäntiä">
-  <meta property="article:modified_time" content="2026-11-23">
+  <meta property="article:modified_time" content="2026-12-03">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Siirtyminen Docker Desktopista Apple containeriin: komennot, Compose, taltiot ja puutteet">
   <meta name="twitter:description" content="Vaihda Docker Desktopista Applen container-työkaluun Macilla: mikä docker-komento vastaa mitäkin container-komentoa, miten levykuvat, taltiot ja Compose-tiedostot siirretään ja mitä vielä puuttuu.">
@@ -68,7 +68,7 @@
       "description": "Vaihda Docker Desktopista Applen container-työkaluun Macilla: mikä docker-komento vastaa mitäkin container-komentoa, miten levykuvat, taltiot ja Compose-tiedostot siirretään ja mitä vielä puuttuu.",
       "url": "https://getgantry.github.io/fi/docker-desktop-to-apple-container/",
       "inLanguage": "fi",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-03",
       "image": "https://getgantry.github.io/assets/dashboard.png",
       "author": {
         "@type": "Organization",
@@ -157,6 +157,14 @@
             "@type": "Answer",
             "text": "On. apple/container on avointa lähdekoodia Apache 2.0 -lisenssillä, ja Gantryllä on MIT-lisenssi. Molemmat ovat ilmaisia kaikenkokoisille yrityksille."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Voiko Gantry kopioida levykuvani ja taltioni Docker Desktopista Apple containeriin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kyllä. Arkisto ▸ Siirry Docker Desktopista tai OrbStackista… kopioi tagatut levykuvat ja valitut taltiot Docker-moottorista apple/container-isännälle, yksi toiminto kustakin, ja edistyminen näkyy Toiminnassa. Lähde pysyy ennallaan."
+          }
         }
       ]
     },
@@ -182,41 +190,48 @@
         {
           "@type": "HowToStep",
           "position": 3,
+          "name": "Anna Gantryn tehdä siirto",
+          "text": "Gantry 0.31:ssä on avustaja siirtoa varten. Se lukee vanhan moottorin ja kopioi apple/containeriin. Lähteessä se ei pysäytä, muuta eikä poista mitään.",
+          "url": "https://getgantry.github.io/fi/docker-desktop-to-apple-container/#assistant"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
           "name": "Tuo levykuvasi",
           "text": "Rekisterissä olevat levykuvat: nouda ne uudelleen komennolla container image pull. Vain Dockerissa olevat paikalliset levykuvat: tallenna ne arkistoon ja lataa se. container image load lukee OCI-arkistoja, ja uudet Docker-versiot kirjoittavat komennolla docker save OCI-asettelun. Jos lataus epäonnistuu, lähetä levykuva rekisteriin ja nouda se sieltä.",
           "url": "https://getgantry.github.io/fi/docker-desktop-to-apple-container/#images"
         },
         {
           "@type": "HowToStep",
-          "position": 4,
+          "position": 5,
           "name": "Siirrä nimetyt taltiot",
           "text": "Docker säilyttää taltioiden tiedot virtuaalikoneessaan. Kopioi jokainen taltio tar-tiedostoon lyhytikäisellä kontilla ja pura se sitten uuteen apple/container-taltioon:",
           "url": "https://getgantry.github.io/fi/docker-desktop-to-apple-container/#volumes"
         },
         {
           "@type": "HowToStep",
-          "position": 5,
+          "position": 6,
           "name": "Compose-tiedostot",
           "text": "container-CLI:ssä ei ole compose-komentoa. Avaa docker-compose.yml sen sijaan Gantryssa (Finder, Arkisto ▸ Avaa Compose-tiedosto… tai vetämällä ja pudottamalla). Gantry koostaa build:-palvelut, luo projektin verkon ja nimetyt taltiot ja käynnistää palvelut depends_on-järjestyksessä. Palvelut tavoittavat toisensa palvelunimellä verkon DNS-aliasten kautta.",
           "url": "https://getgantry.github.io/fi/docker-desktop-to-apple-container/#compose"
         },
         {
           "@type": "HowToStep",
-          "position": 6,
+          "position": 7,
           "name": "Verkot ja portit",
           "text": "-p 8080:80 julkaisee portin osoitteessa localhost, kuten Dockerissa. Jokaisella kontilla on myös oma IP-osoite. Luo paikallinen DNS-verkkotunnus komennolla sudo container system dns create test ja aja kontit valinnalla --dns-domain test: ne saavat nimiä kuten web.test. container network create luo käyttäjän verkkoja; samassa verkossa olevat kontit tavoittavat toisensa. Tiloja --network host, none ja container: ei ole.",
           "url": "https://getgantry.github.io/fi/docker-desktop-to-apple-container/#networks"
         },
         {
           "@type": "HowToStep",
-          "position": 7,
+          "position": 8,
           "name": "Mitä puuttuu",
-          "text": "Ei Docker Engine API:a. Työkalut, jotka käyttävät socketia /var/run/docker.sock, kuten Testcontainers, Docker SDK:t tai Dev Containers, eivät näe apple/containeria. Ei uudelleenkäynnistyskäytäntöjä. --restart ei ole käytettävissä; kontti ei käynnisty uudelleen itsestään. Ei Composea CLI:ssä. Gantry ajaa Compose-tiedostoja: katso Compose-tiedostot. Ei Docker Desktopin laajennuksia. Vain kokonaisia CPU:ita: --cpus 0.5 ei toimi. Kubernetes toimii toisin: käytä komentoa container cluster, katso Kubernetes Macilla.",
+          "text": "Ei Docker Engine -rajapintaa. Työkalut, jotka puhuvat /var/run/docker.sock-socketille, kuten Testcontainers tai Dockerin SDK:t, eivät näe apple/containeria. Ei myöskään VS Coden Dev Containers -laajennus, mutta Gantry ajaa devcontainer.json-tiedoston: katso Kehityskontit apple/containerilla. Ei uudelleenkäynnistyskäytäntöjä. --restart ei ole käytettävissä; kontti ei käynnisty uudelleen itsestään. Ei Composea CLI:ssä. Gantry ajaa Compose-tiedostoja: katso Compose-tiedostot. Ei Docker Desktopin laajennuksia. Vain kokonaisia CPU:ita: --cpus 0.5 ei toimi. Kubernetes toimii toisin: käytä komentoa container cluster, katso Kubernetes Macilla.",
           "url": "https://getgantry.github.io/fi/docker-desktop-to-apple-container/#missing"
         },
         {
           "@type": "HowToStep",
-          "position": 8,
+          "position": 9,
           "name": "Pidä molemmat vaihdon ajan",
           "text": "Gantry hallitsee apple/containeria ja mitä tahansa Docker-moottoria (Docker Desktop, OrbStack, Colima tai Docker SSH:n kautta) yhdessä sivupalkissa. Siirrä yksi projekti kerrallaan ja pidä Docker työkaluille, jotka tarvitsevat sen API:a. Kun et enää tarvitse sitä, voit poistaa Docker Desktopin.",
           "url": "https://getgantry.github.io/fi/docker-desktop-to-apple-container/#both"
@@ -281,7 +296,7 @@
 <p class="page-lead">Applen <code>container</code>-työkalu ajaa samoja OCI-levykuvia kuin Docker, joten suurin osa työstäsi siirtyy muutamalla komentomuutoksella. Tämä opas rinnastaa Dockerin ja <code>container</code>-työkalun, siirtää levykuvat ja taltiot ja luettelee puutteet, jotka sinun kannattaa tietää ennen vaihtoa.</p>
 
 <div class="tldr">
-<p><strong>Lyhyesti.</strong> Asenna allekirjoitettu <code>container</code>-paketti, korvaa <code>docker</code> sanalla <code>container</code> ajossa, koonnissa, lokeissa, exec-komennoissa ja levykuvissa, kopioi nimetyt taltiot tar-tiedostolla ja avaa <code>docker-compose.yml</code> Gantryssa, koska CLI:ssä ei ole <code>compose</code>-komentoa. Voit pitää Docker Desktopin asennettuna kokeilun ajan.</p>
+<p><strong>Lyhyesti.</strong> Asenna allekirjoitettu <code>container</code>-paketti, korvaa <code>docker</code> sanalla <code>container</code> ajossa, koonnissa, lokeissa, exec-komennoissa ja levykuvissa, kopioi nimetyt taltiot tar-tiedostolla ja avaa <code>docker-compose.yml</code> Gantryssa, koska CLI:ssä ei ole <code>compose</code>-komentoa. Voit pitää Docker Desktopin asennettuna kokeilun ajan. Gantry 0.31 voi hoitaa isännät, levykuvat ja taltiot puolestasi: <strong>Arkisto ▸ Siirry Docker Desktopista tai OrbStackista…</strong>.</p>
 </div>
 
 <h2 id="why">Mikä muuttuu</h2>
@@ -316,6 +331,17 @@
 </tbody>
 </table></div>
 <p>Useimmat <code>run</code>-komennon valinnat ovat samat: <code>-d</code>, <code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--name</code>, <code>--rm</code>, <code>-it</code>, <code>-w</code>, <code>--entrypoint</code>, <code>--cpus</code> ja <code>-m</code>. Pitkän komennon voi muuntaa sijoittamalla sen Gantryyn: katso <a href="../docker-run-to-container/">Kontin luonti docker run -komennosta</a>.</p>
+
+<h2 id="assistant">Anna Gantryn tehdä siirto</h2>
+<p>Gantry 0.31:ssä on avustaja siirtoa varten. Se lukee vanhan moottorin ja kopioi apple/containeriin. Lähteessä se ei pysäytä, muuta eikä poista mitään.</p>
+<ol>
+  <li>Valitse <strong>Arkisto ▸ Siirry Docker Desktopista tai OrbStackista…</strong> tai napsauta koontinäytön tervetulokorttia.</li>
+  <li><strong>Isännät.</strong> Gantry näyttää Docker Desktopin, OrbStackin, Coliman ja Rancher Desktopin ja sen, mitä se löysi: appin, socketin ja Docker-kontekstin. Valitse <strong>Lisää isännät</strong>. Konteksti, joka on jo isäntä, näkyy jo lisättynä.</li>
+  <li><strong>Levykuvat ja taltiot.</strong> Valitse lähteeksi Docker-isäntä ja kohteeksi apple/container-isäntä ja sitten tagatut levykuvat ja taltiot. Jokainen kopio ajetaan Toiminnassa, ja sen edistyminen näkyy. Levykuvaa, joka on jo kohteessa, ei ole valittu.</li>
+  <li><strong>Compose-projektit.</strong> Gantry näyttää projektit palveluineen ja kansioineen. Avaa jokainen <code>docker-compose.yml</code> apple/container-isännällä, katso <a href="#compose">Compose-tiedostot</a>.</li>
+</ol>
+<figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="Gantryn avustaja Siirry Docker Desktopista tai OrbStackista, vaihe Isännät, jossa Docker Desktop ja OrbStack löytyivät appin, socketin ja Docker-kontekstin perusteella" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><b>Siirry Docker Desktopista tai OrbStackista.</b> Vaihe 1 lisää Gantryn löytämät moottorit isänniksi.</figcaption></figure>
+<div class="callout callout-note"><span class="callout-tag">Huomautus</span><div>Kopiointi vaatii, että vanha moottori on käynnissä. <code>amd64</code>-levykuva näyttää arkkitehtuurinsa, koska se toimii Apple siliconilla emuloituna. Alla olevat komennot tekevät samat vaiheet käsin.</div></div>
 
 <h2 id="images">Tuo levykuvasi</h2>
 <p>Rekisterissä olevat levykuvat: nouda ne uudelleen komennolla <code>container image pull</code>. Vain Dockerissa olevat paikalliset levykuvat: tallenna ne arkistoon ja lataa se. <code>container image load</code> lukee OCI-arkistoja, ja uudet Docker-versiot kirjoittavat komennolla <code>docker save</code> OCI-asettelun. Jos lataus epäonnistuu, lähetä levykuva rekisteriin ja nouda se sieltä.</p>
@@ -354,7 +380,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 
 <h2 id="missing">Mitä puuttuu</h2>
 <ul>
-  <li><strong>Ei Docker Engine API:a.</strong> Työkalut, jotka käyttävät socketia <code>/var/run/docker.sock</code>, kuten Testcontainers, Docker SDK:t tai Dev Containers, eivät näe apple/containeria.</li>
+  <li><strong>Ei Docker Engine -rajapintaa.</strong> Työkalut, jotka puhuvat <code>/var/run/docker.sock</code>-socketille, kuten Testcontainers tai Dockerin SDK:t, eivät näe apple/containeria. Ei myöskään VS Coden Dev Containers -laajennus, mutta Gantry ajaa <code>devcontainer.json</code>-tiedoston: katso <a href="../dev-containers-apple-container/">Kehityskontit apple/containerilla</a>.</li>
   <li><strong>Ei uudelleenkäynnistyskäytäntöjä.</strong> <code>--restart</code> ei ole käytettävissä; kontti ei käynnisty uudelleen itsestään.</li>
   <li><strong>Ei Composea CLI:ssä.</strong> Gantry ajaa Compose-tiedostoja: katso <a href="#compose">Compose-tiedostot</a>.</li>
   <li><strong>Ei Docker Desktopin laajennuksia.</strong></li>
@@ -370,6 +396,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
   <li><a href="../containers-on-external-drive/">Kontit ja taltiot ulkoisella levyllä Macissa</a></li>
   <li><a href="../docker-run-to-container/">Kontin luonti docker run -komennosta Macilla (docker run container runiksi)</a></li>
   <li><a href="../scan-container-images-mac/">Konttien levykuvien haavoittuvuusskannaus Macilla Trivyllä ja Grypellä</a></li>
+  <li><a href="../dev-containers-apple-container/">Kehityskontit Apple containerilla Macissa: devcontainer.json ilman Dockeria</a></li>
   <li><a href="../apple-container/">Apple container -GUI Macille: kattava apple/container-opas</a></li>
   <li><a href="../apple-container-kubernetes/">Kubernetes Apple containerilla: GUI container clusterille ja Kubernetes-selain</a></li>
   <li><a href="../compare/">Gantry vs. Docker Desktop vs. OrbStack vs. Podman Desktop Macilla (2026)</a></li>
@@ -382,9 +409,10 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 <details class="faq-item"><summary>Toimiiko docker compose Apple containerilla?</summary><p>Ei CLI:stä: komentoa <code>container compose</code> ei ole. Gantry lukee <code>docker-compose.yml</code>-tiedoston ja ajaa palvelut puolestasi apple/containerilla.</p></details>
 <details class="faq-item"><summary>Voiko Docker Desktopia ja Apple containeria käyttää samaan aikaan?</summary><p>Kyllä. Ne eivät jaa levykuvia eivätkä taltioita, mutta ne voivat toimia rinnakkain. Gantry näyttää molemmat yhdessä ikkunassa.</p></details>
 <details class="faq-item"><summary>Onko Apple container ilmainen kaupalliseen käyttöön?</summary><p>On. apple/container on avointa lähdekoodia Apache 2.0 -lisenssillä, ja Gantryllä on MIT-lisenssi. Molemmat ovat ilmaisia kaikenkokoisille yrityksille.</p></details>
+<details class="faq-item"><summary>Voiko Gantry kopioida levykuvani ja taltioni Docker Desktopista Apple containeriin?</summary><p>Kyllä. <strong>Arkisto ▸ Siirry Docker Desktopista tai OrbStackista…</strong> kopioi tagatut levykuvat ja valitut taltiot Docker-moottorista apple/container-isännälle, yksi toiminto kustakin, ja edistyminen näkyy Toiminnassa. Lähde pysyy ennallaan.</p></details>
 </div>
 
-<p class="updated">Päivitetty viimeksi 2026-11-23.</p>
+<p class="updated">Päivitetty viimeksi 2026-12-03.</p>
     </article>
     <footer class="docs-foot">
       <a href="../">Etusivu</a>

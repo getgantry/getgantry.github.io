@@ -47,7 +47,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Gantry serverių parko skydelis su Docker ir apple/container serveriais">
-  <meta property="article:modified_time" content="2026-11-23">
+  <meta property="article:modified_time" content="2026-12-03">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Perėjimas nuo Docker Desktop prie Apple container: komandos, Compose, tomai ir trūkumai">
   <meta name="twitter:description" content="Kaip Mac kompiuteryje pereiti nuo Docker Desktop prie Apple container: docker ir container komandų atitikmenys, atvaizdų, tomų ir Compose failų perkėlimas ir ko dar trūksta.">
@@ -68,7 +68,7 @@
       "description": "Kaip Mac kompiuteryje pereiti nuo Docker Desktop prie Apple container: docker ir container komandų atitikmenys, atvaizdų, tomų ir Compose failų perkėlimas ir ko dar trūksta.",
       "url": "https://getgantry.github.io/lt/docker-desktop-to-apple-container/",
       "inLanguage": "lt",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-03",
       "image": "https://getgantry.github.io/assets/dashboard.png",
       "author": {
         "@type": "Organization",
@@ -157,6 +157,14 @@
             "@type": "Answer",
             "text": "Taip. apple/container yra atvirojo kodo su Apache 2.0 licencija, o Gantry – su MIT licencija. Abu nemokami bet kokio dydžio įmonėms."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Ar Gantry gali nukopijuoti mano atvaizdus ir tomus iš Docker Desktop į Apple container?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Taip. Failas ▸ Pereiti iš Docker Desktop arba OrbStack… nukopijuoja pažymėtus atvaizdus ir pasirinktus tomus iš Docker variklio į apple/container serverį, po vieną operaciją kiekvienam, su eiga skiltyje Veikla. Šaltinis lieka nepakitęs."
+          }
         }
       ]
     },
@@ -182,41 +190,48 @@
         {
           "@type": "HowToStep",
           "position": 3,
+          "name": "Leiskite perėjimą atlikti Gantry",
+          "text": "Gantry 0.31 turi perėjimo vedlį. Jis perskaito seną variklį ir kopijuoja į apple/container. Šaltinyje jis nieko nesustabdo, nekeičia ir nepašalina.",
+          "url": "https://getgantry.github.io/lt/docker-desktop-to-apple-container/#assistant"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
           "name": "Atvaizdų perkėlimas",
           "text": "Atvaizdus iš registro atsisiųskite iš naujo su container image pull. Vietinius atvaizdus, kurie yra tik Docker, įrašykite į archyvą ir jį įkelkite. container image load skaito OCI archyvus, o naujos Docker versijos su docker save įrašo OCI struktūrą. Jei įkelti nepavyksta, nusiųskite atvaizdą į registrą ir atsisiųskite jį.",
           "url": "https://getgantry.github.io/lt/docker-desktop-to-apple-container/#images"
         },
         {
           "@type": "HowToStep",
-          "position": 4,
+          "position": 5,
           "name": "Vardinių tomų perkėlimas",
           "text": "Docker tomų duomenis laiko savo virtualiojoje mašinoje. Laikinu konteineriu nukopijuokite kiekvieną tomą į tar failą, tada išpakuokite jį į naują apple/container tomą:",
           "url": "https://getgantry.github.io/lt/docker-desktop-to-apple-container/#volumes"
         },
         {
           "@type": "HowToStep",
-          "position": 5,
+          "position": 6,
           "name": "Compose failai",
           "text": "container CLI neturi komandos compose. Vietoj to atidarykite docker-compose.yml Gantry programoje (per Finder, Failas ▸ Atidaryti Compose failą… arba nuvilkę failą). Gantry sukuria build: paslaugų atvaizdus, projekto tinklą ir vardinius tomus ir paleidžia paslaugas depends_on tvarka. Paslaugos pasiekia viena kitą pagal paslaugos vardą per tinklo DNS slapyvardžius.",
           "url": "https://getgantry.github.io/lt/docker-desktop-to-apple-container/#compose"
         },
         {
           "@type": "HowToStep",
-          "position": 6,
+          "position": 7,
           "name": "Tinklai ir prievadai",
           "text": "-p 8080:80 paskelbia prievadą localhost adresu, kaip ir Docker. Kiekvienas konteineris taip pat turi savo IP adresą. Sukurkite vietinį DNS domeną komanda sudo container system dns create test ir paleiskite konteinerius su --dns-domain test: jie gaus tokius vardus kaip web.test. container network create kuria naudotojo tinklus; to paties tinklo konteineriai pasiekia vienas kitą. Nėra režimų --network host, none ar container:.",
           "url": "https://getgantry.github.io/lt/docker-desktop-to-apple-container/#networks"
         },
         {
           "@type": "HowToStep",
-          "position": 7,
+          "position": 8,
           "name": "Ko trūksta",
-          "text": "Nėra Docker Engine API. Įrankiai, kurie jungiasi prie /var/run/docker.sock, pavyzdžiui, Testcontainers, Docker SDK ar Dev Containers, apple/container nemato. Nėra paleidimo iš naujo politikų. --restart nepasiekiama; konteineris pats savaime iš naujo nepasileidžia. CLI neturi Compose. Compose failus vykdo Gantry: žr. Compose failai. Nėra Docker Desktop plėtinių. Tik sveiki CPU: --cpus 0.5 neveikia. Kubernetes veikia kitaip: naudokite container cluster, žr. Kubernetes paleidimas Mac kompiuteryje.",
+          "text": "Nėra Docker Engine API. Įrankiai, kurie kalba su /var/run/docker.sock, pavyzdžiui Testcontainers ar Docker SDK, nemato apple/container. Nemato ir VS Code plėtinys Dev Containers, bet Gantry vykdo devcontainer.json: žr. Kūrimo konteineriai su apple/container. Nėra paleidimo iš naujo politikų. --restart nepasiekiama; konteineris pats savaime iš naujo nepasileidžia. CLI neturi Compose. Compose failus vykdo Gantry: žr. Compose failai. Nėra Docker Desktop plėtinių. Tik sveiki CPU: --cpus 0.5 neveikia. Kubernetes veikia kitaip: naudokite container cluster, žr. Kubernetes paleidimas Mac kompiuteryje.",
           "url": "https://getgantry.github.io/lt/docker-desktop-to-apple-container/#missing"
         },
         {
           "@type": "HowToStep",
-          "position": 8,
+          "position": 9,
           "name": "Pereinamuoju laikotarpiu naudokite abu",
           "text": "Gantry vienoje šoninėje juostoje valdo apple/container ir bet kurį Docker variklį (Docker Desktop, OrbStack, Colima arba Docker per SSH). Perkelkite po vieną projektą ir palikite Docker įrankiams, kuriems reikia jo API. Kai jo nebereikės, Docker Desktop galėsite pašalinti.",
           "url": "https://getgantry.github.io/lt/docker-desktop-to-apple-container/#both"
@@ -281,7 +296,7 @@
 <p class="page-lead">Apple <code>container</code> įrankis vykdo tuos pačius OCI atvaizdus kaip Docker, todėl didžioji jūsų darbo dalis persikelia pakeitus kelias komandas. Šiame vadove pateikti Docker ir <code>container</code> atitikmenys, aprašytas atvaizdų ir tomų perkėlimas ir išvardyti trūkumai, apie kuriuos verta žinoti prieš pereinant.</p>
 
 <div class="tldr">
-<p><strong>Trumpai.</strong> Įdiekite pasirašytą <code>container</code> paketą, komandose run, build, logs, exec ir images pakeiskite <code>docker</code> į <code>container</code>, vardinius tomus nukopijuokite per tar failą, o <code>docker-compose.yml</code> atidarykite Gantry, nes CLI neturi <code>compose</code>. Kol bandote, Docker Desktop galite palikti įdiegtą.</p>
+<p><strong>Trumpai.</strong> Įdiekite pasirašytą <code>container</code> paketą, komandose run, build, logs, exec ir images pakeiskite <code>docker</code> į <code>container</code>, vardinius tomus nukopijuokite per tar failą, o <code>docker-compose.yml</code> atidarykite Gantry, nes CLI neturi <code>compose</code>. Kol bandote, Docker Desktop galite palikti įdiegtą. Gantry 0.31 gali už jus perkelti serverius, atvaizdus ir tomus: <strong>Failas ▸ Pereiti iš Docker Desktop arba OrbStack…</strong>.</p>
 </div>
 
 <h2 id="why">Kas pasikeičia</h2>
@@ -316,6 +331,17 @@
 </tbody>
 </table></div>
 <p>Dauguma <code>run</code> vėliavėlių yra tokios pačios: <code>-d</code>, <code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--name</code>, <code>--rm</code>, <code>-it</code>, <code>-w</code>, <code>--entrypoint</code>, <code>--cpus</code> ir <code>-m</code>. Norėdami konvertuoti ilgą komandą, įklijuokite ją į Gantry: žr. <a href="../docker-run-to-container/">Konteinerio kūrimas iš docker run komandos</a>.</p>
+
+<h2 id="assistant">Leiskite perėjimą atlikti Gantry</h2>
+<p>Gantry 0.31 turi perėjimo vedlį. Jis perskaito seną variklį ir kopijuoja į apple/container. Šaltinyje jis nieko nesustabdo, nekeičia ir nepašalina.</p>
+<ol>
+  <li>Pasirinkite <strong>Failas ▸ Pereiti iš Docker Desktop arba OrbStack…</strong> arba spustelėkite pasveikinimo kortelę skydelyje.</li>
+  <li><strong>Serveriai.</strong> Gantry parodo Docker Desktop, OrbStack, Colima ir Rancher Desktop su tuo, ką rado: programa, lizdu ir Docker kontekstu. Spustelėkite <strong>Pridėti serverius</strong>. Kontekstas, kuris jau yra serveris, rodomas kaip jau pridėtas.</li>
+  <li><strong>Atvaizdai ir tomai.</strong> Pasirinkite Docker serverį kaip šaltinį ir apple/container serverį kaip paskirtį, tada pažymėtus atvaizdus ir tomus. Kiekviena kopija vykdoma skiltyje Veikla su savo eiga. Atvaizdas, kuris jau yra paskirtyje, nepažymėtas.</li>
+  <li><strong>Compose projektai.</strong> Gantry parodo projektus su jų paslaugomis ir aplankais. Atidarykite kiekvieną <code>docker-compose.yml</code> apple/container serveryje, žr. <a href="#compose">Compose failai</a>.</li>
+</ol>
+<figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="Gantry vedlys Pereiti iš Docker Desktop arba OrbStack, žingsnis Serveriai, su Docker Desktop ir OrbStack, rastais pagal programą, lizdą ir Docker kontekstą" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><b>Pereiti iš Docker Desktop arba OrbStack.</b> 1 žingsnis prideda Gantry rastus variklius kaip serverius.</figcaption></figure>
+<div class="callout callout-note"><span class="callout-tag">Pastaba</span><div>Kopijavimui senas variklis turi veikti. <code>amd64</code> atvaizdas rodo savo architektūrą, nes Apple silicon jis veikia emuliacijoje. Toliau pateiktos komandos atlieka tuos pačius veiksmus rankiniu būdu.</div></div>
 
 <h2 id="images">Atvaizdų perkėlimas</h2>
 <p>Atvaizdus iš registro atsisiųskite iš naujo su <code>container image pull</code>. Vietinius atvaizdus, kurie yra tik Docker, įrašykite į archyvą ir jį įkelkite. <code>container image load</code> skaito OCI archyvus, o naujos Docker versijos su <code>docker save</code> įrašo OCI struktūrą. Jei įkelti nepavyksta, nusiųskite atvaizdą į registrą ir atsisiųskite jį.</p>
@@ -354,7 +380,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 
 <h2 id="missing">Ko trūksta</h2>
 <ul>
-  <li><strong>Nėra Docker Engine API.</strong> Įrankiai, kurie jungiasi prie <code>/var/run/docker.sock</code>, pavyzdžiui, Testcontainers, Docker SDK ar Dev Containers, apple/container nemato.</li>
+  <li><strong>Nėra Docker Engine API.</strong> Įrankiai, kurie kalba su <code>/var/run/docker.sock</code>, pavyzdžiui Testcontainers ar Docker SDK, nemato apple/container. Nemato ir VS Code plėtinys Dev Containers, bet Gantry vykdo <code>devcontainer.json</code>: žr. <a href="../dev-containers-apple-container/">Kūrimo konteineriai su apple/container</a>.</li>
   <li><strong>Nėra paleidimo iš naujo politikų.</strong> <code>--restart</code> nepasiekiama; konteineris pats savaime iš naujo nepasileidžia.</li>
   <li><strong>CLI neturi Compose.</strong> Compose failus vykdo Gantry: žr. <a href="#compose">Compose failai</a>.</li>
   <li><strong>Nėra Docker Desktop plėtinių.</strong></li>
@@ -370,6 +396,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
   <li><a href="../containers-on-external-drive/">Konteinerių ir tomų laikymas išoriniame diske Mac kompiuteryje</a></li>
   <li><a href="../docker-run-to-container/">Konteinerio kūrimas iš docker run komandos Mac kompiuteryje (docker run į container run)</a></li>
   <li><a href="../scan-container-images-mac/">Konteinerių atvaizdų pažeidžiamumų paieška Mac kompiuteryje su Trivy ir Grype</a></li>
+  <li><a href="../dev-containers-apple-container/">Kūrimo konteineriai su Apple container Mac kompiuteryje: devcontainer.json be Docker</a></li>
   <li><a href="../apple-container/">Apple container GUI, skirta Mac: išsamus apple/container vadovas</a></li>
   <li><a href="../apple-container-kubernetes/">Kubernetes su Apple container: container cluster GUI ir Kubernetes naršyklė</a></li>
   <li><a href="../compare/">Gantry, Docker Desktop, OrbStack ir Podman Desktop palyginimas Mac kompiuteryje (2026)</a></li>
@@ -382,9 +409,10 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 <details class="faq-item"><summary>Ar docker compose veikia su Apple container?</summary><p>Iš CLI – ne: komandos <code>container compose</code> nėra. Gantry nuskaito <code>docker-compose.yml</code> ir paleidžia paslaugas apple/container aplinkoje už jus.</p></details>
 <details class="faq-item"><summary>Ar galima naudoti Docker Desktop ir Apple container vienu metu?</summary><p>Taip. Jie nesidalija atvaizdais ar tomais, bet gali veikti greta. Gantry abu rodo viename lange.</p></details>
 <details class="faq-item"><summary>Ar Apple container nemokamas komerciniam naudojimui?</summary><p>Taip. apple/container yra atvirojo kodo su Apache 2.0 licencija, o Gantry – su MIT licencija. Abu nemokami bet kokio dydžio įmonėms.</p></details>
+<details class="faq-item"><summary>Ar Gantry gali nukopijuoti mano atvaizdus ir tomus iš Docker Desktop į Apple container?</summary><p>Taip. <strong>Failas ▸ Pereiti iš Docker Desktop arba OrbStack…</strong> nukopijuoja pažymėtus atvaizdus ir pasirinktus tomus iš Docker variklio į apple/container serverį, po vieną operaciją kiekvienam, su eiga skiltyje Veikla. Šaltinis lieka nepakitęs.</p></details>
 </div>
 
-<p class="updated">Atnaujinta 2026-11-23.</p>
+<p class="updated">Atnaujinta 2026-12-03.</p>
     </article>
     <footer class="docs-foot">
       <a href="../">Pradžia</a>

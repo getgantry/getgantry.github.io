@@ -47,7 +47,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Gantry resursdatoru parka informācijas panelis ar Docker un apple/container resursdatoriem">
-  <meta property="article:modified_time" content="2026-11-23">
+  <meta property="article:modified_time" content="2026-12-03">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pāreja no Docker Desktop uz Apple container: komandas, Compose, sējumi un trūkumi">
   <meta name="twitter:description" content="Pāreja no Docker Desktop uz Apple container Mac datorā: kura docker komanda atbilst kurai container komandai, kā pārcelt attēlus, sējumus un Compose failus un kas vēl trūkst.">
@@ -68,7 +68,7 @@
       "description": "Pāreja no Docker Desktop uz Apple container Mac datorā: kura docker komanda atbilst kurai container komandai, kā pārcelt attēlus, sējumus un Compose failus un kas vēl trūkst.",
       "url": "https://getgantry.github.io/lv/docker-desktop-to-apple-container/",
       "inLanguage": "lv",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-03",
       "image": "https://getgantry.github.io/assets/dashboard.png",
       "author": {
         "@type": "Organization",
@@ -157,6 +157,14 @@
             "@type": "Answer",
             "text": "Jā. apple/container ir atvērtā koda rīks ar Apache 2.0 licenci, un Gantry ir licencēta ar MIT licenci. Abi ir bezmaksas jebkura lieluma uzņēmumiem."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Vai Gantry var nokopēt manus attēlus un sējumus no Docker Desktop uz Apple container?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jā. Fails ▸ Pāriet no Docker Desktop vai OrbStack… nokopē tagotos attēlus un izvēlētos sējumus no Docker dzinēja uz apple/container resursdatoru, pa vienai operācijai katram, ar progresu sadaļā Darbības. Avots paliek nemainīts."
+          }
         }
       ]
     },
@@ -182,41 +190,48 @@
         {
           "@type": "HowToStep",
           "position": 3,
+          "name": "Ļaujiet pāreju veikt Gantry",
+          "text": "Gantry 0.31 ir pārejas vednis. Tas nolasa veco dzinēju un kopē uz apple/container. Avotā tas neko neaptur, nemaina un nenoņem.",
+          "url": "https://getgantry.github.io/lv/docker-desktop-to-apple-container/#assistant"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
           "name": "Attēlu pārcelšana",
           "text": "Attēli no reģistra: lejupielādējiet tos vēlreiz ar container image pull. Lokālie attēli, kas ir tikai Docker: saglabājiet tos arhīvā un ielādējiet to. container image load nolasa OCI arhīvus, un jaunākās Docker versijas ar docker save raksta OCI izkārtojumu. Ja ielāde neizdodas, augšupielādējiet attēlu reģistrā un lejupielādējiet to.",
           "url": "https://getgantry.github.io/lv/docker-desktop-to-apple-container/#images"
         },
         {
           "@type": "HowToStep",
-          "position": 4,
+          "position": 5,
           "name": "Nosaukto sējumu pārcelšana",
           "text": "Docker glabā sējumu datus savā virtuālajā mašīnā. Nokopējiet katru sējumu tar failā ar īslaicīgu konteineru un pēc tam izpakojiet to jaunā apple/container sējumā:",
           "url": "https://getgantry.github.io/lv/docker-desktop-to-apple-container/#volumes"
         },
         {
           "@type": "HowToStep",
-          "position": 5,
+          "position": 6,
           "name": "Compose faili",
           "text": "container CLI nav komandas compose. Tā vietā atveriet docker-compose.yml lietotnē Gantry (no Finder, ar Fails ▸ Atvērt Compose failu… vai ar vilkšanu un nomešanu). Gantry būvē build: pakalpojumus, izveido projekta tīklu un nosauktos sējumus un startē pakalpojumus depends_on secībā. Pakalpojumi sasniedz cits citu pēc pakalpojuma nosaukuma caur tīkla DNS aizstājvārdiem.",
           "url": "https://getgantry.github.io/lv/docker-desktop-to-apple-container/#compose"
         },
         {
           "@type": "HowToStep",
-          "position": 6,
+          "position": 7,
           "name": "Tīkli un porti",
           "text": "-p 8080:80 publicē portu adresē localhost tāpat kā Docker. Katram konteineram ir arī sava IP adrese. Izveidojiet lokālu DNS domēnu ar sudo container system dns create test un palaidiet konteinerus ar --dns-domain test: tie saņem tādus nosaukumus kā web.test. container network create izveido lietotāja tīklus; konteineri vienā tīklā sasniedz cits citu. Nav režīmu --network host, none vai container:.",
           "url": "https://getgantry.github.io/lv/docker-desktop-to-apple-container/#networks"
         },
         {
           "@type": "HowToStep",
-          "position": 7,
+          "position": 8,
           "name": "Kas trūkst",
-          "text": "Nav Docker Engine API. Rīki, kas sazinās ar /var/run/docker.sock, piemēram, Testcontainers, Docker SDK vai Dev Containers, neredz apple/container. Nav restartēšanas politiku. --restart nav pieejams; konteiners pats no jauna nestartē. CLI nav Compose. Compose failus palaiž Gantry: skatiet Compose faili. Nav Docker Desktop paplašinājumu. Tikai veseli CPU: --cpus 0.5 nedarbojas. Kubernetes darbojas citādi: izmantojiet container cluster, skatiet Kubernetes palaišana Mac datorā.",
+          "text": "Nav Docker Engine API. Rīki, kas sazinās ar /var/run/docker.sock, piemēram, Testcontainers vai Docker SDK, apple/container neredz. Arī VS Code paplašinājums Dev Containers ne, bet Gantry izpilda devcontainer.json: skatiet Izstrādes konteineri ar apple/container. Nav restartēšanas politiku. --restart nav pieejams; konteiners pats no jauna nestartē. CLI nav Compose. Compose failus palaiž Gantry: skatiet Compose faili. Nav Docker Desktop paplašinājumu. Tikai veseli CPU: --cpus 0.5 nedarbojas. Kubernetes darbojas citādi: izmantojiet container cluster, skatiet Kubernetes palaišana Mac datorā.",
           "url": "https://getgantry.github.io/lv/docker-desktop-to-apple-container/#missing"
         },
         {
           "@type": "HowToStep",
-          "position": 8,
+          "position": 9,
           "name": "Pārejas laikā paturiet abus",
           "text": "Gantry vienā sānjoslā pārvalda apple/container un jebkuru Docker dzinēju (Docker Desktop, OrbStack, Colima vai Docker caur SSH). Pārceliet pa vienam projektam un paturiet Docker rīkiem, kam vajadzīgs tā API. Kad Docker Desktop vairs nav vajadzīgs, varat to noņemt.",
           "url": "https://getgantry.github.io/lv/docker-desktop-to-apple-container/#both"
@@ -281,7 +296,7 @@
 <p class="page-lead">Apple rīks <code>container</code> palaiž tos pašus OCI attēlus kā Docker, tāpēc lielāko daļu darba var pārcelt, nomainot dažas komandas. Šis ceļvedis parāda Docker komandu atbilstību <code>container</code> komandām, pārceļ attēlus un sējumus un uzskaita trūkumus, kas jāzina pirms pārejas.</p>
 
 <div class="tldr">
-<p><strong>Īsumā.</strong> Instalējiet parakstīto <code>container</code> pakotni, komandās run, build, logs, exec un attēlu komandās aizstājiet <code>docker</code> ar <code>container</code>, nokopējiet nosauktos sējumus ar tar failu un atveriet savu <code>docker-compose.yml</code> lietotnē Gantry, jo CLI nav <code>compose</code>. Izmēģināšanas laikā Docker Desktop var palikt instalēts.</p>
+<p><strong>Īsumā.</strong> Instalējiet parakstīto <code>container</code> pakotni, komandās run, build, logs, exec un attēlu komandās aizstājiet <code>docker</code> ar <code>container</code>, nokopējiet nosauktos sējumus ar tar failu un atveriet savu <code>docker-compose.yml</code> lietotnē Gantry, jo CLI nav <code>compose</code>. Izmēģināšanas laikā Docker Desktop var palikt instalēts. Gantry 0.31 var jūsu vietā pārcelt resursdatorus, attēlus un sējumus: <strong>Fails ▸ Pāriet no Docker Desktop vai OrbStack…</strong>.</p>
 </div>
 
 <h2 id="why">Kas mainās</h2>
@@ -316,6 +331,17 @@
 </tbody>
 </table></div>
 <p>Lielākā daļa <code>run</code> karodziņu ir tādi paši: <code>-d</code>, <code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--name</code>, <code>--rm</code>, <code>-it</code>, <code>-w</code>, <code>--entrypoint</code>, <code>--cpus</code> un <code>-m</code>. Lai pārveidotu garu komandu, ielīmējiet to lietotnē Gantry: skatiet <a href="../docker-run-to-container/">Konteinera izveide no docker run komandas</a>.</p>
+
+<h2 id="assistant">Ļaujiet pāreju veikt Gantry</h2>
+<p>Gantry 0.31 ir pārejas vednis. Tas nolasa veco dzinēju un kopē uz apple/container. Avotā tas neko neaptur, nemaina un nenoņem.</p>
+<ol>
+  <li>Izvēlieties <strong>Fails ▸ Pāriet no Docker Desktop vai OrbStack…</strong> vai noklikšķiniet uz sveiciena kartītes panelī.</li>
+  <li><strong>Resursdatori.</strong> Gantry parāda Docker Desktop, OrbStack, Colima un Rancher Desktop ar to, ko atrada: lietotni, ligzdu un Docker kontekstu. Noklikšķiniet uz <strong>Pievienot resursdatorus</strong>. Konteksts, kas jau ir resursdators, parādās kā jau pievienots.</li>
+  <li><strong>Attēli un sējumi.</strong> Izvēlieties Docker resursdatoru kā avotu un apple/container resursdatoru kā mērķi, pēc tam tagotos attēlus un sējumus. Katra kopija darbojas sadaļā Darbības ar savu progresu. Attēls, kas jau ir mērķī, nav atlasīts.</li>
+  <li><strong>Compose projekti.</strong> Gantry parāda projektus ar to pakalpojumiem un mapēm. Atveriet katru <code>docker-compose.yml</code> apple/container resursdatorā, skatiet <a href="#compose">Compose faili</a>.</li>
+</ol>
+<figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="Gantry vednis Pāriet no Docker Desktop vai OrbStack, solis Resursdatori, ar Docker Desktop un OrbStack, kas atrasti pēc lietotnes, ligzdas un Docker konteksta" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><b>Pāriet no Docker Desktop vai OrbStack.</b> 1. solis pievieno Gantry atrastos dzinējus kā resursdatorus.</figcaption></figure>
+<div class="callout callout-note"><span class="callout-tag">Piezīme</span><div>Kopēšanai vecajam dzinējam jādarbojas. <code>amd64</code> attēls rāda savu arhitektūru, jo uz Apple silicon tas darbojas emulācijā. Tālāk norādītās komandas veic tās pašas darbības manuāli.</div></div>
 
 <h2 id="images">Attēlu pārcelšana</h2>
 <p>Attēli no reģistra: lejupielādējiet tos vēlreiz ar <code>container image pull</code>. Lokālie attēli, kas ir tikai Docker: saglabājiet tos arhīvā un ielādējiet to. <code>container image load</code> nolasa OCI arhīvus, un jaunākās Docker versijas ar <code>docker save</code> raksta OCI izkārtojumu. Ja ielāde neizdodas, augšupielādējiet attēlu reģistrā un lejupielādējiet to.</p>
@@ -354,7 +380,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 
 <h2 id="missing">Kas trūkst</h2>
 <ul>
-  <li><strong>Nav Docker Engine API.</strong> Rīki, kas sazinās ar <code>/var/run/docker.sock</code>, piemēram, Testcontainers, Docker SDK vai Dev Containers, neredz apple/container.</li>
+  <li><strong>Nav Docker Engine API.</strong> Rīki, kas sazinās ar <code>/var/run/docker.sock</code>, piemēram, Testcontainers vai Docker SDK, apple/container neredz. Arī VS Code paplašinājums Dev Containers ne, bet Gantry izpilda <code>devcontainer.json</code>: skatiet <a href="../dev-containers-apple-container/">Izstrādes konteineri ar apple/container</a>.</li>
   <li><strong>Nav restartēšanas politiku.</strong> <code>--restart</code> nav pieejams; konteiners pats no jauna nestartē.</li>
   <li><strong>CLI nav Compose.</strong> Compose failus palaiž Gantry: skatiet <a href="#compose">Compose faili</a>.</li>
   <li><strong>Nav Docker Desktop paplašinājumu.</strong></li>
@@ -370,6 +396,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
   <li><a href="../containers-on-external-drive/">Konteineru un sējumu glabāšana ārējā diskā Mac datorā</a></li>
   <li><a href="../docker-run-to-container/">Konteinera izveide no docker run komandas Mac datorā (docker run uz container run)</a></li>
   <li><a href="../scan-container-images-mac/">Konteineru attēlu ievainojamību skenēšana Mac datorā ar Trivy un Grype</a></li>
+  <li><a href="../dev-containers-apple-container/">Izstrādes konteineri ar Apple container Mac datorā: devcontainer.json bez Docker</a></li>
   <li><a href="../apple-container/">Apple container GUI Mac datoram: pilns apple/container ceļvedis</a></li>
   <li><a href="../apple-container-kubernetes/">Kubernetes ar Apple container: container cluster GUI un Kubernetes pārlūks</a></li>
   <li><a href="../compare/">Gantry, Docker Desktop, OrbStack un Podman Desktop salīdzinājums Mac datorā (2026)</a></li>
@@ -382,9 +409,10 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 <details class="faq-item"><summary>Vai docker compose darbojas ar Apple container?</summary><p>No CLI – nē: nav komandas <code>container compose</code>. Gantry nolasa <code>docker-compose.yml</code> un palaiž pakalpojumus apple/container vidē jūsu vietā.</p></details>
 <details class="faq-item"><summary>Vai Docker Desktop un Apple container var izmantot vienlaikus?</summary><p>Jā. Tiem nav kopīgu attēlu un sējumu, bet tie var darboties līdzās. Gantry rāda abus vienā logā.</p></details>
 <details class="faq-item"><summary>Vai Apple container ir bezmaksas komerciālai lietošanai?</summary><p>Jā. apple/container ir atvērtā koda rīks ar Apache 2.0 licenci, un Gantry ir licencēta ar MIT licenci. Abi ir bezmaksas jebkura lieluma uzņēmumiem.</p></details>
+<details class="faq-item"><summary>Vai Gantry var nokopēt manus attēlus un sējumus no Docker Desktop uz Apple container?</summary><p>Jā. <strong>Fails ▸ Pāriet no Docker Desktop vai OrbStack…</strong> nokopē tagotos attēlus un izvēlētos sējumus no Docker dzinēja uz apple/container resursdatoru, pa vienai operācijai katram, ar progresu sadaļā Darbības. Avots paliek nemainīts.</p></details>
 </div>
 
-<p class="updated">Atjaunināts 2026-11-23.</p>
+<p class="updated">Atjaunināts 2026-12-03.</p>
     </article>
     <footer class="docs-foot">
       <a href="../">Sākums</a>

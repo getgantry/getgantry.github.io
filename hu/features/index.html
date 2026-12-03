@@ -195,7 +195,7 @@
             "name": "Alternatívája a Gantry a Docker Desktopnak, az OrbStacknek vagy a Podman Desktopnak?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "GUI-ként igen. A Gantry ingyenes natív macOS-app konténerek, image-ek, kötetek, hálózatok, naplók és statisztikák kezelésére. Kliens, nem motor: a már futó Docker-démont (Docker Desktop, OrbStack, Colima) vagy az Apple container eszközét használja, és többgazdagépes nézetet, SSH-gazdagépeket és MCP-szervert ad hozzá. Lásd az összevetést."
+              "text": "GUI-ként igen. A Gantry ingyenes natív macOS-app konténerek, image-ek, kötetek, hálózatok, naplók és statisztikák kezelésére. Kliens, nem motor: a már futó Docker-démont (Docker Desktop, OrbStack, Colima) vagy az Apple container eszközét használja, és többgazdagépes nézetet, SSH-gazdagépeket és MCP-szervert ad hozzá. Lásd az összevetést. Az áttéréshez a Fájl ▸ Áttérés a Docker Desktopról vagy az OrbStackről… gazdagépként hozzáadja a régi motort, és átmásolja az image-eit és köteteit."
             }
           },
           {
@@ -276,6 +276,38 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Igen. A Gantry beépített MCP-szervert és macOS App Intents-támogatást kínál, így a Claude, a Parancsok, a Siri és a szkriptek ugyanazt érik el minden gazdagépen, az SSH-gazdagépeket is beleértve, mint a GUI: konténerek, image-ek, kötetek, hálózatok, Compose, apple/container-gépek, Kubernetes-klaszterek, apple_* rendszereszközök (szolgáltatások, builder, registryk, tulajdonságok, naplók, kernel) és portmegosztás. macOS 26-on és újabb rendszeren a Hiba magyarázata… az Apple Intelligence-től is megkérdezi, miért hibásodott meg egy konténer. Az MCP-szerver hozzáadása: claude mcp add gantry -- /Applications/Gantry.app/Contents/Resources/gantry-mcp."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hogyan térhetek át a Docker Desktopról vagy az OrbStackről a Gantryre?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Válassza a Fájl ▸ Áttérés a Docker Desktopról vagy az OrbStackről… lehetőséget. A Gantry megtalálja a Docker Desktopot, az OrbStacket, a Colimát és a Rancher Desktopot, mindegyik motort hozzáadja gazdagépként, a kiválasztott image-eket és köteteket átmásolja egy apple/container-gazdagépre, és listázza a Compose-projektjeit. A forrásban semmi sem változik, így a régi eszköz az áttérés alatt megmaradhat. Lásd: Áttérés a Docker Desktopról az Apple containerre."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Támogatja a Gantry a fejlesztői konténereket (devcontainer.json)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Igen. Válassza a Fájl ▸ Fejlesztői konténer megnyitása… lehetőséget, vagy húzza a projektmappát az ablakra. A Gantry beolvassa a devcontainer.json fájlt, letölti vagy buildeli az image-et, csatolja a mappát, közzéteszi a portokat, és lefuttatja az életciklus-parancsokat apple/containeren vagy a helyi Dockeren. A nem használt beállításokat, például a features részt, megjeleníti. Lásd: Fejlesztői konténerek apple/containerrel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Mit küld a Kérdezze a Gantryt, és módosíthatja-e a konténereimet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A Kérdezze a Gantryt csak az Apple Intelligence eszközön futó modelljét használja, így a kérdés és a gazdagép adatai a Macen maradnak. A válaszhoz listákat, naplókat és beállításokat olvas. A módosítás, például újraindítás vagy eltávolítás, tervként érkezik, amely csak a Futtatás gombra kattintva fut; az eltávolítás ezen felül megerősítést is kér. Ha az Apple Intelligence ki van kapcsolva, a Gantry ezt jelzi, és nem tesz semmit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Megnyithatok egy konténert a böngészőben a nevével?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Igen. Kapcsolja be a Beállítások ▸ Tartományok lehetőséget. Minden futó, HTTP-porttal rendelkező konténer a http://<name>.gantry.localhost címen nyílik meg, a Compose-szolgáltatás pedig a http://<service>-<project>.gantry.localhost címen. A portot a gantry.http-port címke adja meg. A HTTPS választható, és helyi tanúsítványt használ, amelyet a macOS párbeszédablakában hagy jóvá."
             }
           }
         ]
@@ -362,6 +394,11 @@
           <div class="sec-main">
             <dl class="items">
               <div><dt>Egy <code>docker run</code> beillesztése</dt><dd>Illesszen be egy <code>docker run</code>, <code>podman run</code> vagy <code>container run</code> parancsot, és a Gantry kitölti az Új konténer űrlapot, a nem használható kapcsolók listájával együtt. Bármely konténert visszamásolhat parancsként, vagy elmentheti receptként. <a href="../docker-run-to-container/">Hogyan működik</a></dd></div>
+              <div><dt>Fejlesztői konténerek</dt><dd>A <b>Fájl ▸ Fejlesztői konténer megnyitása…</b> (<span class="kbd">⇧⌘O</span>) vagy egy ráhúzott mappa beolvassa a <code>devcontainer.json</code> fájlt. A Gantry letölti vagy buildeli az image-et, a mappát a <code>/workspaces/&lt;name&gt;</code> útvonalra csatolja, közzéteszi a portokat, és lefuttatja az életciklus-parancsokat apple/containeren vagy a helyi Dockeren. Ezután nyisson terminált, Dockernél VS Code-ot is. Lásd: <a href="../dev-containers-apple-container/">Fejlesztői konténerek apple/containerrel</a>.</dd></div>
+              <div><dt>Konténerek a name.gantry.localhost címen</dt><dd>Kapcsolja be a <b>Beállítások ▸ Tartományok</b> lehetőséget, és minden futó, HTTP-porttal rendelkező konténer a <code>http://web.gantry.localhost</code> címen nyílik meg, a Compose-szolgáltatás a <code>http://web-shop.gantry.localhost</code> címen. A Gantry proxyja továbbítja a kéréseket, a WebSocketeket is. A választható HTTPS helyi tanúsítványt használ, amelyben a macOS párbeszédablakában megbízik. Ez működik apple/containerrel, a helyi Dockerrel és SSH-porttovábbításokkal.</dd></div>
+              <div><dt>Eltávolítás visszavonása</dt><dd>Ha eltávolít egy leállított konténert, egy nem használt image-et, egy kötetet vagy egy hálózatot, a Gantry 6 másodpercig vár, és megjeleníti a <b>Visszavonás</b> gombot. Kattintson rá, vagy nyomja meg a <span class="kbd">⌘Z</span> billentyűt, és az elem megmarad. Az adatvesztéssel járó eltávolítás, például futó konténeré vagy csatolt köteté, továbbra is előbb rákérdez. Kikapcsolható a Beállítások <b>Visszavonás engedélyezése eltávolítás után</b> lehetőségével.</dd></div>
+              <div><dt>Konténer CPU- és memóriakeretének módosítása</dt><dd>Az <b>Erőforrások szerkesztése…</b> módosítja a konténer CPU-, memória- és újraindítási beállítását. Dockeren a futó konténer megkapja az új értékeket. apple/containeren a Gantry az Ön megerősítése után újra létrehozza a konténert az új értékekkel.</dd></div>
+              <div><dt>A konténer fájlváltozásai</dt><dd>A <b>Változások</b> lap listaként vagy faként mutatja a fájlokat, amelyeket a konténer hozzáadott, módosított vagy törölt. A <b>Commitolás image-be…</b> repositoryt, tag-et, üzenetet, szerzőt és szüneteltetési lehetőséget kínál.</dd></div>
               <div><dt>Beépített exec-terminál</dt><dd>Teljes terminálemuláció bármely futó konténerbe, helyibe vagy távoliba – színtémákkal (System, Solarized, Dracula, Nord).</dd></div>
               <div><dt>Fájlböngésző fogd és vidd módszerrel</dt><dd>Böngéssze a konténer fájlrendszerét, mozgasson fájlokat be és ki, és húzzon be teljes mappákat egyenesen a Finderből – Docker- és apple/container-gazdagépeken egyaránt.</dd></div>
               <div><dt>Megnyitás böngészőben &amp; továbbítás</dt><dd>Egy kattintás megnyit egy közzétett portot. Az SSH-portok automatikusan a <code>localhost</code> címre tunnelezve érkeznek – ha pedig foglalt, a Gantry választ egy szabadot, amelyet módosíthat.</dd></div>
@@ -369,9 +406,17 @@
               <div><dt>Kulcskarika-titkok a környezetben</dt><dd>Tárolja a jelszavakat és tokeneket a macOS Kulcskarikában (<b>Beállítások → Titkok</b>), és használja őket környezeti változóként az Új konténer és a Gyorsfuttatás nézetben. Az űrlap a <code>keychain:NAME</code> alakot mutatja, sosem az értéket, és a Gantry csak a konténer létrehozásakor olvassa be az értéket. A Compose-export, a receptek és a Másolás parancsként a nevet írják ki, nem az értéket.</dd></div>
               <div><dt>Több elem egyszerre</dt><dd>Jelöljön ki több konténert, image-et, kötetet vagy hálózatot, és indítsa el, állítsa le, indítsa újra vagy távolítsa el őket egy lépésben, folyamatjelzéssel és elemenkénti jelentéssel.</dd></div>
               <div><dt>Valós idejű statisztika</dt><dd>CPU, memória, hálózat &amp; lemez-I/O élő grafikonokon, másodpercenkénti mintavétellel.</dd></div>
+              <div><dt>Hálózati csomagok és veszteség</dt><dd>A Statisztika lap irányonként mutatja a csomagforgalmat, az eldobott csomagokat és a hibákat, az Erőforrás-használat pedig csomagok és veszteség szerint is rendez. A Gantry akkor mutatja őket, ha a gazdagép jelenti: a Docker igen, az apple/container 1.7.1 csak bájtokat jelent.</dd></div>
+              <div><dt>Ellenőrzőpontok (kísérleti)</dt><dd>Kísérleti funkciókkal és CRIU-val futó Docker-gazdagépen a konténer <b>Ellenőrzőpontok</b> lapja ellenőrzőpontokat hoz létre, állít vissza és töröl, mint a <code>docker checkpoint</code>. Más gazdagépeken a lap nem látszik.</dd></div>
               <div><dt>Konténerek külső meghajtón</dt><dd>Helyezze át az összes apple/container-adatot egy külső lemezre, tartsa a köteteket egy tetszőleges lemezen, és kapjon egyértelmű figyelmeztetést, ha az a lemez nincs csatlakoztatva. <a href="../containers-on-external-drive/">Az útmutató elolvasása</a></dd></div>
             </dl>
             <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/stats-800.webp 800w, ../../assets/stats-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/stats.png" alt="Élő konténerstatisztika: CPU-, memória-, hálózati és lemez-I/O-grafikonok" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 1</span><b>Élő statisztika.</b> CPU, memória, hálózat &amp; lemez-I/O, másodpercenként mérve.</figcaption></figure>
+            <div class="figs">
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/domains-800.webp 800w, ../../assets/shots/0.31.0/domains-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/domains.png" alt="A web konténer részletei a Gantryben a Helyi tartomány http://web.gantry.localhost hivatkozással" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 2</span><b>Helyi tartomány.</b> A web konténer a http://web.gantry.localhost címen nyílik meg.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/undo-800.webp 800w, ../../assets/shots/0.31.0/undo-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/undo.png" alt="A Gantry konténerlistája a Removed worker üzenettel és egy Visszavonás gombbal" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 3</span><b>Visszavonás.</b> Az eltávolítás 6 másodperc után történik meg. Addig a Visszavonás vagy a ⌘Z megtartja a konténert.</figcaption></figure>
+            </div>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/devcontainer-run-800.webp 800w, ../../assets/shots/0.31.0/devcontainer-run-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/devcontainer-run.png" alt="A Gantry Fejlesztői konténer megnyitása lapja indítás után, a pip install kimenetével és A fejlesztői konténer fut üzenettel" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 4</span><b>Fejlesztői konténer.</b> Az életciklus-parancsok apple/containeren futottak. A Terminál megnyitása shellt nyit a munkamappában.</figcaption></figure>
+            <ul class="links"><li><a href="../dev-containers-apple-container/">Fejlesztői konténerek Apple containerrel Macen: devcontainer.json Docker nélkül</a></li></ul>
           </div>
         </div>
       </div>
@@ -384,11 +429,32 @@
           <div class="sec-main">
             <dl class="items">
               <div><dt>Image-ek buildelése &amp; letöltése</dt><dd>Húzzon egy Dockerfile-t az ablakra, és a Gantry élő naplóval buildeli, vagy töltsön le hivatkozás alapján rétegenkénti folyamatjelzéssel. Címkézés, takarítás és a rétegelőzmények megtekintése. Egy jelvény mutatja azokat az image-eket, amelyek a gazdagéptől eltérő CPU-architektúrára készültek.</dd></div>
+              <div><dt>Image-ek keresése</dt><dd>Keressen a Docker Hubon és más registrykben, nézze meg egy image tagjeit, és töltsön le egyet.</dd></div>
+              <div><dt>Image-frissítések</dt><dd>A Gantry ellenőrzi a registryt, és megjelöli azokat az image-eket és konténereket, amelyek tagjéhez újabb image van.</dd></div>
               <div><dt>Buildelőzmények</dt><dd>Minden gazdagépnek van egy <b>Buildek</b> szakasza: a buildek a lépéseikkel, a gyorsítótár-találatokkal és a naplóval. A Gantry megőrzi az általa indított buildeket, a build-argumentumok nevével, de az értékük nélkül. Docker-gazdagépeken a <code>docker buildx history</code> adatait is beolvassa (buildx 0.23.0 vagy újabb). Az apple/container nem őriz buildelőzményeket, ezért ott a Gantry által indított buildek láthatók.</dd></div>
               <div><dt>Image-ek vizsgálata Trivyvel vagy Grype-pal</dt><dd>Válassza a <b>Sebezhetőségek vizsgálata…</b> parancsot egy image-en. A Gantry az Ön által telepített Trivyt (0.50.0 vagy újabb) vagy Grype-ot (0.74.0 vagy újabb) futtatja, például a Homebrew-ból telepítettet, és a találatokat a kritikustól az ismeretlenig csoportosítja. Az <b>SBOM exportálása</b> CycloneDX vagy – Trivyvel – SPDX formátumot ír. Működik az apple/containeren, a helyi Dockeren és az SSH-n elért Dockeren, ahol a Gantry egy címkézett image registryben lévő példányát vizsgálja.</dd></div>
               <div><dt>Privát registryk</dt><dd>A letöltések a már elvégzett <code>docker login</code> bejelentkezést használják – a Gantry a <code>~/.docker/config.json</code> fájlból, a helperekből és a Kulcskarikából olvassa ki a hitelesítő adatokat, létrehozáskor, Gyorsfuttatáskor és Compose-nál egyaránt.</dd></div>
               <div><dt>Hely felszabadítása</dt><dd>Egy panel mutatja, mi foglalja a helyet – gazdátlan image-ek, leállított konténerek, nem használt kötetek, build-gyorsítótár – méretekkel együtt, és egyenként vagy egyszerre takarítja őket. Az apple/containeren a Lemez TRIM-elését is elvégzi.</dd></div>
+              <div><dt>Docker Model Runner-modellek</dt><dd>Docker Model Runnert futtató Docker-gazdagépen a <b>Modellek</b> rész a helyi MI-modelleket listázza. Töltsön le egy modellt a haladás követésével, nézze meg a méretét, formátumát és végpontját, küldjön tesztpromptot, majd távolítsa el.</dd></div>
             </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="sec" id="volumes">
+      <div class="wrap">
+        <div class="sec-head"><div><h2>Kötetek</h2></div><p>Kötetadatok mentése, klónozása és másolása, másik gazdagépre is.</p></div>
+        <div class="sec-body">
+          <ul class="rail"><li>docker volume create</li><li>container volume</li><li>tar -czf</li></ul>
+          <div class="sec-main">
+            <dl class="items">
+              <div><dt>Kötetek ütemezett biztonsági mentése</dt><dd>Válassza egy kötetnél az <b>Ütemezett biztonsági mentés…</b> lehetőséget. Adjon meg egy mappát (külső meghajtón is lehet), napi vagy heti ismétlést, időpontot és a megtartott másolatok számát. Amíg a Gantry fut, ekkor tar-archívumot ír, törli a legrégebbi másolatokat, a kimaradt mentést pedig a következő indításkor pótolja. Ez működik apple/containeren és Docker-gazdagépeken, helyben és SSH-n át is.</dd></div>
+              <div><dt>Kötetek klónozása, exportálása, importálása és másolása</dt><dd>A <b>Klónozás…</b> másolatot készít ugyanazon a gazdagépen. Az <b>Exportálás .tar.gz fájlként…</b> és az <b>Importálás archívumból…</b> archívumot ír és olvas. A <b>Másolás másik gazdagépre…</b> folyamként viszi át a kötetet egyik gazdagépről a másikra, például Dockerről SSH-n át apple/containerre, fájl nélkül a Macen. Minden másolás mutatja a haladását a Tevékenység nézetben és a menüsoron, megszakítási lehetőséggel. A sikertelen másolás eltávolítja a félkész kötetet.</dd></div>
+            </dl>
+            <div class="figs">
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/volume-menu-800.webp 800w, ../../assets/shots/0.31.0/volume-menu-1600.webp 1230w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/volume-menu.png" alt="Kötetmenü a Gantryben a Klónozás, Exportálás .tar.gz fájlként, Másolás másik gazdagépre és Ütemezett biztonsági mentés lehetőséggel" width="1230" height="1478" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 5</span><b>Kötetmenü.</b> Klónozás, exportálás, importálás, másolás másik gazdagépre és ütemezett mentés.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/backup-sheet-800.webp 800w, ../../assets/shots/0.31.0/backup-sheet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/backup-sheet.png" alt="A Gantry lapja a db-data ütemezett mentéséhez mappával, napi ismétléssel, 03:00-s időponttal és 7 megtartott másolattal" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 6</span><b>Mentési ütemezés.</b> Mappa, napi vagy heti ismétlés, időpont és a megtartott másolatok száma.</figcaption></figure>
+            </div>
           </div>
         </div>
       </div>
@@ -417,7 +483,7 @@
               <div><dt>Kubernetes-böngésző</dt><dd>Böngéssze bármely kubeconfig-környezet podjait, deploymentjeit, StatefulSetjeit, DaemonSetjeit, szolgáltatásait, ingresseit, ConfigMapjeit, Secretjeit, csomópontjait és eseményeit. Kövesse a podnaplókat, nyisson shellt, továbbítson portot, skálázzon, indítson újra rolloutot, és alkalmazzon YAML-t. A Gantry közvetlenül a Kubernetes API-val kommunikál, így a <code>container cluster create</code> paranccsal létrehozott klaszter rögtön böngészhető, semmi mást nem kell telepíteni: <code>kubectl</code> sem kell.</dd></div>
               <div><dt>Kubernetes-klaszterek</dt><dd>Hozzon létre Kubernetes-klasztert a <code>container cluster</code> paranccsal: méretezze külön a vezérlősíkot és a workereket, válassza ki a CNI-t, és nézze meg a csomópontokat, a Kubernetes-verziót és a kubeconfig-környezetet. A klaszter csomópontjai védve vannak a véletlen leállítás és törlés ellen. <a href="../apple-container-kubernetes/">Bővebben</a></dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/kubernetes-browser-800.webp 800w, ../../assets/shots/0.27.0/kubernetes-browser-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/kubernetes-browser.png" alt="A Gantry Kubernetes-böngészője podokkal, naplókkal és porttovábbításokkal" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 2</span><b>Kubernetes-böngésző.</b> Podok, naplók, shell és porttovábbítás bármely környezethez.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/kubernetes-browser-800.webp 800w, ../../assets/shots/0.27.0/kubernetes-browser-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/kubernetes-browser.png" alt="A Gantry Kubernetes-böngészője podokkal, naplókkal és porttovábbításokkal" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 7</span><b>Kubernetes-böngésző.</b> Podok, naplók, shell és porttovábbítás bármely környezethez.</figcaption></figure>
             <ul class="links"><li><a href="../apple-container-kubernetes/">Kubernetes az apple/containeren</a></li><li><a href="../apple-container-kubernetes/#terminal">Kubernetes Macen</a></li></ul>
           </div>
         </div>
@@ -433,12 +499,15 @@
               <div><dt>Egy irányítópult minden gazdagéphez</dt><dd>Helyi démon, SSH-flotta és apple/container egy képernyőn – élő CPU- és memória-minigrafikonok, konténerállapot-bontás és állapotproblémák, amelyekről egyenesen a hibás konténerhez ugorhat.</dd></div>
               <div><dt>Távoli gazdagépek SSH-n</dt><dd>Pontosan úgy tunnelez, mint a <code>docker -H ssh://</code>, a <code>dial-stdio</code> segítségével – ProxyJump ugrógépek, többkulcsos hitelesítés, automatikus újracsatlakozás. A szerverre semmit sem kell telepíteni, a titkok a Kulcskarikában vannak. Importálás egy kattintással a <code>~/.ssh/config</code> fájlból és a <code>docker context ls</code> parancsból.</dd></div>
               <div><dt>Erőforrás-használat minden gazdagépen</dt><dd>Egyetlen rendezhető táblázat minden csatlakoztatott gazdagép futó konténereiről: gazdagép, név, image, CPU, memória, hálózati I/O, lemez-I/O és futási idő. Szűrhet név, image vagy gazdagép szerint, vagy megjeleníthet egyetlen gazdagépet. Egy sorra duplán kattintva megnyílik a konténer. A táblázat azokat a mintákat használja, amelyeket a Gantry amúgy is 5 másodpercenként gyűjt, így nem nyit új statisztikai adatfolyamokat. Megnyitható az oldalsávról, a <span class="kbd">⌘K</span> billentyűkkel vagy a <code>gantry://open/usage</code> hivatkozással.</dd></div>
+              <div><dt>Áttérés a Docker Desktopról vagy az OrbStackről</dt><dd>A <b>Fájl ▸ Áttérés a Docker Desktopról vagy az OrbStackről…</b> megtalálja a Docker Desktopot, az OrbStacket, a Colimát és a Rancher Desktopot az alkalmazásaik, socketjeik és Docker-kontextusaik alapján, akkor is, ha nem futnak. A varázsló mindegyik motort hozzáadja gazdagépként, a kiválasztott image-eket és köteteket átmásolja egy apple/container-gazdagépre, és listázza a Compose-projekteket. A forrásban semmit sem állít le és nem távolít el.</dd></div>
             </dl>
             <div class="figs">
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/fleet-800.webp 800w, ../../assets/fleet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/fleet.png" alt="Flottairányítópult egy apple/container- és egy Docker-gazdagéppel, azok CPU-jával, memóriájával és legterheltebb konténereivel" width="1856" height="1190" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 3</span><b>Flottairányítópult.</b> Minden gazdagép, a terhelése és a legterheltebb konténerei egy képernyőn.</figcaption></figure>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/overview-800.webp 800w, ../../assets/overview-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/overview.png" alt="Gazdagép-áttekintés CPU- és memóriamérőkkel és a Docker lemezhasználatával" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 4</span><b>Gazdagép-áttekintés.</b> Mérők, lemezhasználat, a démon adatai.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/fleet-800.webp 800w, ../../assets/fleet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/fleet.png" alt="Flottairányítópult egy apple/container- és egy Docker-gazdagéppel, azok CPU-jával, memóriájával és legterheltebb konténereivel" width="1856" height="1190" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 8</span><b>Flottairányítópult.</b> Minden gazdagép, a terhelése és a legterheltebb konténerei egy képernyőn.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/overview-800.webp 800w, ../../assets/overview-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/overview.png" alt="Gazdagép-áttekintés CPU- és memóriamérőkkel és a Docker lemezhasználatával" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 9</span><b>Gazdagép-áttekintés.</b> Mérők, lemezhasználat, a démon adatai.</figcaption></figure>
             </div>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/fleet-activity-800.webp 800w, ../../assets/shots/0.29.0/fleet-activity-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/fleet-activity.png" alt="Erőforrás-használat táblázat egy apple/container- és egy Docker-gazdagép futó konténereivel, CPU szerint rendezve" width="1856" height="580" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 5</span><b>Erőforrás-használat.</b> Az összes gazdagép összes futó konténere, CPU szerint rendezve.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/fleet-activity-800.webp 800w, ../../assets/shots/0.29.0/fleet-activity-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/fleet-activity.png" alt="Erőforrás-használat táblázat egy apple/container- és egy Docker-gazdagép futó konténereivel, CPU szerint rendezve" width="1856" height="580" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 10</span><b>Erőforrás-használat.</b> Az összes gazdagép összes futó konténere, CPU szerint rendezve.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="A Gantry Áttérés a Docker Desktopról vagy az OrbStackről varázslója, Gazdagépek lépés, a Docker Desktop és az OrbStack alkalmazás, socket és Docker-kontextus alapján megtalálva" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 11</span><b>Áttérés a Docker Desktopról vagy az OrbStackről.</b> Az 1. lépés gazdagépként hozzáadja a Gantry által talált motorokat.</figcaption></figure>
+            <ul class="links"><li><a href="../docker-desktop-to-apple-container/#assistant">Docker Desktopról</a></li></ul>
           </div>
         </div>
       </div>
@@ -455,8 +524,9 @@
               <div><dt>Hibaértesítések</dt><dd>Natív értesítés, ha bármely gazdagépen egy konténer összeomlik, kifogy a memóriából vagy nem egészségessé válik. Kattintson rá, és egyenesen a konténerhez ugrik – a saját leállításai nem váltanak ki értesítést.</dd></div>
               <div><dt>Hiba magyarázata az Apple Intelligence-szel</dt><dd>Válassza a <b>Hiba magyarázata…</b> parancsot egy összeomlott konténeren vagy egy sikertelen műveleten. A Gantry a friss naplókat és adatokat a környezeti változók értékei és a titoknak látszó szövegek nélkül elküldi az eszközön futó modellnek, majd megmutatja a valószínű okot, a bizonyítékokat és a következő lépéseket. A hosszú naplók a Private Cloud Compute-ba is kerülhetnek (macOS 27). A panel pontosan megmutatja, mit küldött el.</dd></div>
               <div><dt>Képernyőképek a Hiba magyarázatában</dt><dd>Húzzon be, illesszen be vagy adjon hozzá legfeljebb 3 képet a Hiba magyarázatában, például egy hibaoldal képernyőképét. A képek ezen a Macen maradnak: csak az eszközön futó modell olvassa őket (macOS 27), a Private Cloud Compute soha.</dd></div>
+              <div><dt>Diagnosztikai jelentés</dt><dd>A <b>Súgó ▸ Diagnosztikai jelentés készítése…</b> egy zip-fájlba gyűjti az alkalmazás és a gazdagépek verzióit, a kapcsolatellenőrzéseket és a friss naplót. Mentés előtt minden fájlt megnézhet. A gazdagépnevek csak akkor kerülnek bele, ha hozzáadja őket, és az IP-címek elrejthetők. A <b>Probléma jelentése…</b> GitHub-hibajegyet nyit az összefoglalóval.</dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/explain-failure-800.webp 800w, ../../assets/shots/0.27.0/explain-failure-1600.webp 1292w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/explain-failure.png" alt="A Hiba magyarázata panel a valószínű okkal és a következő lépésekkel" width="1292" height="1332" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 6</span><b>Hiba magyarázata.</b> A valószínű ok, a bizonyítékok és a következő lépések.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/explain-failure-800.webp 800w, ../../assets/shots/0.27.0/explain-failure-1600.webp 1292w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/explain-failure.png" alt="A Hiba magyarázata panel a valószínű okkal és a következő lépésekkel" width="1292" height="1332" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 12</span><b>Hiba magyarázata.</b> A valószínű ok, a bizonyítékok és a következő lépések.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -473,8 +543,9 @@
               <div><dt>Parancspaletta</dt><dd>Nyomja meg a <span class="kbd">⌘K</span> billentyűkombinációt, és kezdjen gépelni. Egyetlen keresés lefedi a konténereket, a Compose-projekteket, az image-eket, a köteteket, a hálózatokat, a gépeket, a klasztereket és a gazdagépeket, olyan műveletekkel, mint az Indítás, a Naplók megjelenítése és a Shell megnyitása.</dd></div>
               <div><dt>Touch ID a romboló műveletekhez</dt><dd>Ha bekapcsolja, a Gantry Touch ID-t – vagy a bejelentkezési jelszavát – kéri, mielőtt eltávolít egy konténert vagy töröl egy gazdagépet. A titkok eleve a Kulcskarikában vannak.</dd></div>
               <div><dt>Terminál-témák</dt><dd>Adjon a beépített shellnek System, Solarized Dark, Dracula vagy Nord témát – teljes előtér-, háttér- és 16 színű ANSI-paletta, azonnal alkalmazva.</dd></div>
+              <div><dt>Liquid Glass macOS 27 alatt</dt><dd>A Gantry a macOS 27 SDK-jával készül. A lebegő panelek és sávok Liquid Glasst használnak, az eszközsorok keskeny ablakban is megtartják a fő gombokat, az alkalmazás pedig követi az Átlátszóság csökkentése és a Kontraszt növelése beállítást.</dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/menu-bar-progress-1600.webp 640w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/menu-bar-progress.png" alt="Menüsor-panel két folyamatban lévő image-letöltéssel, azok rétegeivel, bájtjaival és Mégse gombjaival" width="640" height="460" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 7</span><b>Tevékenység a menüsorban.</b> Rétegek, bájtok, idő és Mégse minden letöltésnél.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/menu-bar-progress-1600.webp 640w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/menu-bar-progress.png" alt="Menüsor-panel két folyamatban lévő image-letöltéssel, azok rétegeivel, bájtjaival és Mégse gombjaival" width="640" height="460" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 13</span><b>Tevékenység a menüsorban.</b> Rétegek, bájtok, idő és Mégse minden letöltésnél.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -512,6 +583,7 @@
               <li><a href="../docker-desktop-to-apple-container/">Docker Desktopról</a></li>
               <li><a href="../containers-on-external-drive/">Külső meghajtó</a></li>
               <li><a href="../docker-run-to-container/">docker run parancsból</a></li>
+              <li><a href="../dev-containers-apple-container/">Fejlesztői konténerek</a></li>
             </ul>
           </div>
         </div>
@@ -532,9 +604,11 @@
               </div>
             </div>
             <dl class="items">
+              <div><dt>Kérdezze a Gantryt</dt><dd>Írjon kérést a <span class="kbd">⌘K</span> palettába, például „indítsd újra a web és az api konténert” vagy „miért indul újra a db”. A Macen futó Apple Intelligence beolvassa a gazdagép adatait, és a felhasznált forrásokkal válaszol. A módosítás tervként érkezik, amely csak a <b>Futtatás</b> gombra kattintva fut, az eltávolítás pedig megerősítést kér. Semmi sem megy szerverre.</dd></div>
               <div><dt>Másolás promptként</dt><dd>Nyomja meg a <span class="kbd">⌥⌘P</span> billentyűket bármely konténeren, és a Gantry beilleszthető hibakereső promptot tesz a vágólapra – a gazdagépet és elérésének módját, az MCP <code>host_id</code> azonosítót és az eszközöket, a konténer teljes állapotát, valamint a tünethez illő feladatot.</dd></div>
               <div><dt>MCP-eszközök ügynököknek</dt><dd>A beépített MCP-szerver ugyanazt a hatókört adja az ügynököknek: konténerek, gépek, klaszterek és <code>apple_*</code> rendszereszközök szolgáltatásokhoz, builderhez, registrykhez, tulajdonságokhoz, naplókhoz és kernelekhez.</dd></div>
             </dl>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/ask-800.webp 800w, ../../assets/shots/0.31.0/ask-1600.webp 1504w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/ask.png" alt="A Kérdezze a Gantryt ablak a restart web and api kéréssel, a válasszal, egy web, api újraindítási tervvel Elvetés és Futtatás gombokkal, valamint a forrásokkal" width="1504" height="1344" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Ábr. 14</span><b>Kérdezze a Gantryt.</b> Az eszközön futó modell tervet javasol. Semmi sem fut, amíg nem kattint a Futtatás gombra.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -603,7 +677,7 @@
             </details>
             <details class="faq-item">
               <summary>Alternatívája a Gantry a Docker Desktopnak, az OrbStacknek vagy a Podman Desktopnak?</summary>
-              <p>GUI-ként igen. A Gantry ingyenes natív macOS-app konténerek, image-ek, kötetek, hálózatok, naplók és statisztikák kezelésére. Kliens, nem motor: a már futó Docker-démont (Docker Desktop, OrbStack, Colima) vagy az Apple <a href="#apple">container</a> eszközét használja, és többgazdagépes nézetet, SSH-gazdagépeket és MCP-szervert ad hozzá. Lásd az <a href="../compare/">összevetést</a>.</p>
+              <p>GUI-ként igen. A Gantry ingyenes natív macOS-app konténerek, image-ek, kötetek, hálózatok, naplók és statisztikák kezelésére. Kliens, nem motor: a már futó Docker-démont (Docker Desktop, OrbStack, Colima) vagy az Apple <a href="#apple">container</a> eszközét használja, és többgazdagépes nézetet, SSH-gazdagépeket és MCP-szervert ad hozzá. Lásd az <a href="../compare/">összevetést</a>. Az áttéréshez a <b>Fájl ▸ Áttérés a Docker Desktopról vagy az OrbStackről…</b> gazdagépként hozzáadja a régi motort, és átmásolja az image-eit és köteteit.</p>
             </details>
             <details class="faq-item">
               <summary>Ingyenes a Gantry?</summary>
@@ -645,6 +719,22 @@
               <summary>Vezérelhetik MI-ügynökök a Gantryt?</summary>
               <p>Igen. A Gantry beépített <a href="#agents">MCP-szervert</a> és macOS App Intents-támogatást kínál, így a Claude, a Parancsok, a Siri és a szkriptek ugyanazt érik el minden gazdagépen, az SSH-gazdagépeket is beleértve, mint a GUI: konténerek, image-ek, kötetek, hálózatok, Compose, apple/container-gépek, Kubernetes-klaszterek, <code>apple_*</code> rendszereszközök (szolgáltatások, builder, registryk, tulajdonságok, naplók, kernel) és portmegosztás. macOS 26-on és újabb rendszeren a <b>Hiba magyarázata…</b> az Apple Intelligence-től is megkérdezi, miért hibásodott meg egy konténer. Az MCP-szerver hozzáadása: <code>claude mcp add gantry -- /Applications/Gantry.app/Contents/Resources/gantry-mcp</code>.</p>
             </details>
+            <details class="faq-item">
+              <summary>Hogyan térhetek át a Docker Desktopról vagy az OrbStackről a Gantryre?</summary>
+              <p>Válassza a <b>Fájl ▸ Áttérés a Docker Desktopról vagy az OrbStackről…</b> lehetőséget. A Gantry megtalálja a Docker Desktopot, az OrbStacket, a Colimát és a Rancher Desktopot, mindegyik motort hozzáadja gazdagépként, a kiválasztott image-eket és köteteket átmásolja egy apple/container-gazdagépre, és listázza a Compose-projektjeit. A forrásban semmi sem változik, így a régi eszköz az áttérés alatt megmaradhat. Lásd: <a href="../docker-desktop-to-apple-container/">Áttérés a Docker Desktopról az Apple containerre</a>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Támogatja a Gantry a fejlesztői konténereket (devcontainer.json)?</summary>
+              <p>Igen. Válassza a <b>Fájl ▸ Fejlesztői konténer megnyitása…</b> lehetőséget, vagy húzza a projektmappát az ablakra. A Gantry beolvassa a <code>devcontainer.json</code> fájlt, letölti vagy buildeli az image-et, csatolja a mappát, közzéteszi a portokat, és lefuttatja az életciklus-parancsokat apple/containeren vagy a helyi Dockeren. A nem használt beállításokat, például a <code>features</code> részt, megjeleníti. Lásd: <a href="../dev-containers-apple-container/">Fejlesztői konténerek apple/containerrel</a>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Mit küld a Kérdezze a Gantryt, és módosíthatja-e a konténereimet?</summary>
+              <p>A Kérdezze a Gantryt csak az Apple Intelligence eszközön futó modelljét használja, így a kérdés és a gazdagép adatai a Macen maradnak. A válaszhoz listákat, naplókat és beállításokat olvas. A módosítás, például újraindítás vagy eltávolítás, tervként érkezik, amely csak a <b>Futtatás</b> gombra kattintva fut; az eltávolítás ezen felül megerősítést is kér. Ha az Apple Intelligence ki van kapcsolva, a Gantry ezt jelzi, és nem tesz semmit.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Megnyithatok egy konténert a böngészőben a nevével?</summary>
+              <p>Igen. Kapcsolja be a <b>Beállítások ▸ Tartományok</b> lehetőséget. Minden futó, HTTP-porttal rendelkező konténer a <code>http://&lt;name&gt;.gantry.localhost</code> címen nyílik meg, a Compose-szolgáltatás pedig a <code>http://&lt;service&gt;-&lt;project&gt;.gantry.localhost</code> címen. A portot a <code>gantry.http-port</code> címke adja meg. A HTTPS választható, és helyi tanúsítványt használ, amelyet a macOS párbeszédablakában hagy jóvá.</p>
+            </details>
           </div>
         </div>
       </div>
@@ -668,6 +758,7 @@
         <a href="../docker-desktop-to-apple-container/">Docker Desktopról</a>
         <a href="../containers-on-external-drive/">Külső meghajtó</a>
         <a href="../docker-run-to-container/">docker run parancsból</a>
+        <a href="../dev-containers-apple-container/">Fejlesztői konténerek</a>
         <a href="../../llms.txt">llms.txt</a>
         <a href="../#install">Telepítés</a>
       </nav>

@@ -69,7 +69,18 @@
         "Označení cizí architektury u imagů a kontejnerů",
         "Sdílení portu kontejneru přes Cloudflare Tunnel",
         "Server MCP a App Intents (Zkratky, Siri) pro AI agenty",
-        "Uživatelské rozhraní v 28 jazycích"
+        "Uživatelské rozhraní v 28 jazycích",
+        "Zálohy svazků podle plánu s počtem uchovaných kopií",
+        "Klonování, export, import a kopírování svazků mezi hostiteli",
+        "Přechod z Docker Desktop, OrbStack, Colima nebo Rancher Desktop: hostitelé, image, svazky a projekty Compose",
+        "Odvolání odstranění kontejneru, image, svazku nebo sítě",
+        "Kontejnery na name.gantry.localhost přes místní proxy, volitelně s HTTPS",
+        "Vývojové kontejnery z devcontainer.json na apple/container nebo Dockeru",
+        "Zeptat se Gantry: požadavky běžnou řečí s modelem v zařízení; plány běží až po kliknutí na Spustit",
+        "Modely Docker Model Runner, experimentální kontrolní body a čítače síťových paketů",
+        "Změna CPU, paměti a zásady restartu kontejneru",
+        "Aktualizace image, změny souborů kontejneru a hledání image",
+        "Diagnostický report pro hlášení chyb"
       ],
       "howto_name": "Jak nainstalovat Gantry na macOS",
       "howto_desc": "Nainstalujte Gantry přes Homebrew a připojte ji k Dockeru nebo Apple container.",
@@ -138,7 +149,7 @@
         },
         {
           "q": "Je Gantry alternativa k Docker Desktop, OrbStack nebo Podman Desktop?",
-          "a": "Jako GUI ano. Gantry je bezplatná nativní aplikace pro macOS ke správě kontejnerů, imagů, svazků, sítí, logů a statistik. Je to klient, ne engine: používá démona Dockeru, kterého už provozujete (Docker Desktop, OrbStack, Colima), nebo nástroj <a href=\"#apple\">container</a> od Applu, a přidává pohled na více hostitelů, hostitele SSH a server MCP. Viz <a href=\"compare/\">srovnání</a>."
+          "a": "Jako GUI ano. Gantry je bezplatná nativní aplikace pro macOS ke správě kontejnerů, imagů, svazků, sítí, logů a statistik. Je to klient, ne engine: používá démona Dockeru, kterého už provozujete (Docker Desktop, OrbStack, Colima), nebo nástroj <a href=\"#apple\">container</a> od Applu, a přidává pohled na více hostitelů, hostitele SSH a server MCP. Viz <a href=\"compare/\">srovnání</a>. Pro přechod přidá <b>Soubor ▸ Přejít z Docker Desktop nebo OrbStack…</b> starý engine jako hostitele a zkopíruje jeho image a svazky."
         },
         {
           "q": "Je Gantry zdarma?",
@@ -179,6 +190,22 @@
         {
           "q": "Mohou Gantry ovládat AI agenti?",
           "a": "Ano. Gantry obsahuje <a href=\"#agents\">server MCP</a> a App Intents pro macOS, takže Claude, Zkratky, Siri a skripty mají na každém hostiteli, včetně hostitelů SSH, stejné možnosti jako GUI: kontejnery, image, svazky, sítě, Compose, stroje apple/container, clustery Kubernetes, systémové nástroje <code>apple_*</code> (služby, builder, registry, vlastnosti, logy, jádro) a sdílení portů. V macOS 26 a novějším se <b>Vysvětlit selhání…</b> navíc ptá Apple Intelligence, proč kontejner selhal. Server MCP přidáte příkazem <code>claude mcp add gantry -- /Applications/Gantry.app/Contents/Resources/gantry-mcp</code>."
+        },
+        {
+          "q": "Jak přejdu z Docker Desktop nebo OrbStack na Gantry?",
+          "a": "Zvolte <b>Soubor ▸ Přejít z Docker Desktop nebo OrbStack…</b>. Gantry najde Docker Desktop, OrbStack, Colima a Rancher Desktop, přidá každý engine jako hostitele, zkopíruje vybrané image a svazky na hostitele apple/container a vypíše vaše projekty Compose. Ve zdroji se nic nezmění, takže starý nástroj můžete během přechodu ponechat. Viz <a href=\"docker-desktop-to-apple-container/\">Přechod z Docker Desktop na Apple container</a>."
+        },
+        {
+          "q": "Podporuje Gantry vývojové kontejnery (devcontainer.json)?",
+          "a": "Ano. Zvolte <b>Soubor ▸ Otevřít vývojový kontejner…</b> nebo přetáhněte složku projektu do okna. Gantry přečte <code>devcontainer.json</code>, stáhne nebo sestaví image, připojí složku, publikuje porty a spustí příkazy životního cyklu na apple/container nebo místním Dockeru. Nastavení, která nepoužívá, například <code>features</code>, vypíše. Viz <a href=\"dev-containers-apple-container/\">Vývojové kontejnery s apple/container</a>."
+        },
+        {
+          "q": "Co posílá Zeptat se Gantry a může měnit moje kontejnery?",
+          "a": "Zeptat se Gantry používá jen model Apple Intelligence v zařízení, takže dotaz i data hostitele zůstanou na vašem Macu. Pro odpověď čte seznamy, logy a nastavení. Změna, například restart nebo odstranění, přijde jako plán, který běží až po kliknutí na <b>Spustit</b>; odstranění se navíc ptá na potvrzení. Když je Apple Intelligence vypnutá, Gantry to řekne a nic neudělá."
+        },
+        {
+          "q": "Můžu otevřít kontejner v prohlížeči podle názvu?",
+          "a": "Ano. Zapněte <b>Nastavení ▸ Domény</b>. Každý běžící kontejner s portem HTTP se otevře na <code>http://&lt;name&gt;.gantry.localhost</code> a služba Compose na <code>http://&lt;service&gt;-&lt;project&gt;.gantry.localhost</code>. Port určíte štítkem <code>gantry.http-port</code>. HTTPS je volitelné a používá místní certifikát, který schválíte v dialogu macOS."
         }
       ]
     },
@@ -377,6 +404,104 @@
       "s3_text": "Místní Docker se objeví sám. Pro Apple container přidejte hostitele <em>Apple Container</em>; Gantry nabídne instalaci CLI <code>container</code>. Agenti: <code>claude mcp add gantry</code>."
     },
     "footer_meta": "Licence MIT · Postaveno na SwiftUI · © 2026",
+    "r031": {
+      "h2": "Odejděte z Docker Desktop a chraňte své svazky",
+      "p": "Gantry 0.30.0 a 0.31.0 přidávají zálohy svazků podle plánu, kopírování svazků mezi hostiteli, průvodce přechodem z Docker Desktop nebo OrbStack, odvolání po odstranění, místní názvy jako <code>web.gantry.localhost</code>, vývojové kontejnery a Zeptat se Gantry s modelem v zařízení. Můžete také změnit CPU a paměť kontejneru, vidět novější image, vidět změny souborů kontejneru a hledat v registrech.",
+      "backups": {
+        "h3": "Zálohy svazků podle plánu",
+        "p": "U svazku zvolte <b>Zálohovat podle plánu…</b>. Vyberte složku (i na externím disku), denně nebo týdně, čas a počet uchovaných kopií. Dokud Gantry běží, zapíše v tu dobu archiv tar, smaže nejstarší kopie a zmeškanou zálohu udělá při dalším spuštění. Funguje to na apple/container i na hostitelích Docker, místně i přes SSH."
+      },
+      "volumes": {
+        "h3": "Klonování, export, import a kopírování svazků",
+        "p": "<b>Klonovat…</b> vytvoří kopii na stejném hostiteli. <b>Exportovat jako .tar.gz…</b> a <b>Importovat z archivu…</b> zapisují a čtou archivy. <b>Kopírovat na jiného hostitele…</b> přenese svazek proudem z jednoho hostitele na druhého, například z Dockeru přes SSH na apple/container, bez souboru na vašem Macu. Každá kopie ukazuje průběh v Aktivitě a na řádku nabídek, s možností zrušit. Neúspěšná kopie odstraní nedokončený svazek."
+      },
+      "migrate": {
+        "h3": "Přechod z Docker Desktop nebo OrbStack",
+        "p": "<b>Soubor ▸ Přejít z Docker Desktop nebo OrbStack…</b> najde Docker Desktop, OrbStack, Colima a Rancher Desktop podle jejich aplikací, socketů a kontextů Dockeru, i když neběží. Průvodce přidá každý engine jako hostitele, zkopíruje vybrané image a svazky na hostitele apple/container a vypíše vaše projekty Compose. Ve zdroji nic nezastaví ani neodstraní."
+      },
+      "undo": {
+        "h3": "Odvolání odstranění",
+        "p": "Když odstraníte zastavený kontejner, nepoužívanou image, svazek nebo síť, Gantry počká 6 sekund a ukáže <b>Odvolat</b>. Klikněte nebo stiskněte <span class=\"kbd\">⌘Z</span> a položka zůstane. Odstranění, které může ztratit data, například běžícího kontejneru nebo připojeného svazku, se dál nejdřív ptá. Vypnete to volbou <b>Povolit odvolání po odstranění</b> v Nastavení."
+      },
+      "diag": {
+        "h3": "Diagnostický report",
+        "p": "<b>Nápověda ▸ Vytvořit diagnostický report…</b> shromáždí verze aplikace a hostitelů, kontroly připojení a nedávný log do souboru zip. Před uložením si prohlédněte každý soubor. Názvy hostitelů v něm nejsou, pokud je nepřidáte, a IP adresy můžete zamaskovat. <b>Nahlásit problém…</b> otevře issue na GitHubu se souhrnem."
+      },
+      "domains": {
+        "h3": "Kontejnery na name.gantry.localhost",
+        "p": "Zapněte <b>Nastavení ▸ Domény</b> a každý běžící kontejner s portem HTTP se otevře na <code>http://web.gantry.localhost</code>, služba Compose na <code>http://web-shop.gantry.localhost</code>. Proxy v Gantry přeposílá požadavky, i WebSockety. Volitelné HTTPS používá místní certifikát, kterému důvěřujete v dialogu macOS. Funguje to pro apple/container, místní Docker a přesměrování portů přes SSH."
+      },
+      "devc": {
+        "h3": "Vývojové kontejnery",
+        "p": "<b>Soubor ▸ Otevřít vývojový kontejner…</b> (<span class=\"kbd\">⇧⌘O</span>) nebo přetažená složka přečte <code>devcontainer.json</code>. Gantry stáhne nebo sestaví image, připojí složku do <code>/workspaces/&lt;name&gt;</code>, publikuje porty a spustí příkazy životního cyklu na apple/container nebo místním Dockeru. Pak otevřete terminál, nebo VS Code u Dockeru. Viz <a href=\"dev-containers-apple-container/\">Vývojové kontejnery s apple/container</a>."
+      },
+      "netstats": {
+        "h3": "Síťové pakety a ztráty",
+        "p": "Karta Statistiky ukazuje rychlost paketů, zahozené pakety a chyby v každém směru a Využití prostředků umí řadit podle paketů a ztrát. Gantry je ukazuje, když je hostitel hlásí: Docker ano, apple/container 1.7.1 hlásí jen bajty."
+      },
+      "ask": {
+        "h3": "Zeptat se Gantry",
+        "p": "Napište požadavek do palety <span class=\"kbd\">⌘K</span>, například „restartuj web a api“ nebo „proč se db restartuje“. Apple Intelligence na vašem Macu přečte data hostitele a odpoví s použitými zdroji. Změna přijde jako plán, který běží až po kliknutí na <b>Spustit</b>, a odstranění se ptá na potvrzení. Nic nejde na server."
+      },
+      "models": {
+        "h3": "Modely Docker Model Runner",
+        "p": "Na hostiteli Docker s Docker Model Runner ukazuje sekce <b>Modely</b> místní modely AI. Stáhněte model s průběhem, podívejte se na velikost, formát a koncový bod, pošlete testovací prompt a model odstraňte."
+      },
+      "checkpoints": {
+        "h3": "Kontrolní body (experimentální)",
+        "p": "Na hostiteli Docker s experimentálními funkcemi a CRIU karta <b>Kontrolní body</b> kontejneru vytváří, obnovuje a maže kontrolní body, jako <code>docker checkpoint</code>. Jiní hostitelé kartu neukazují."
+      },
+      "glass": {
+        "h3": "Liquid Glass v macOS 27",
+        "p": "Gantry je sestavený s SDK macOS 27. Plovoucí panely a lišty používají Liquid Glass, nástrojové lišty drží hlavní tlačítka i v úzkém okně a aplikace respektuje Snížit průhlednost a Zvýšit kontrast."
+      },
+      "limits": {
+        "h3": "Změna CPU a paměti kontejneru",
+        "p": "<b>Upravit prostředky…</b> mění CPU, paměť a zásadu restartu kontejneru. Na Dockeru dostane běžící kontejner nové hodnoty. Na apple/container Gantry po vašem potvrzení vytvoří kontejner znovu s novými hodnotami."
+      },
+      "updates": {
+        "h3": "Aktualizace image",
+        "p": "Gantry kontroluje registr a označí image a kontejnery, jejichž tag má novější image."
+      },
+      "diff": {
+        "h3": "Změny souborů kontejneru",
+        "p": "Karta <b>Změny</b> vypíše soubory, které kontejner přidal, změnil nebo smazal, jako seznam nebo strom. <b>Uložit jako image…</b> nabízí repozitář, tag, zprávu, autora a volbu pozastavení."
+      },
+      "search": {
+        "h3": "Hledání image",
+        "p": "Hledejte v Docker Hub a dalších registrech, prohlédněte si tagy image a jednu stáhněte."
+      },
+      "shots": {
+        "migrate": {
+          "alt": "Průvodce Gantry Přejít z Docker Desktop nebo OrbStack, krok Hostitelé, s Docker Desktop a OrbStack nalezenými podle aplikace, socketu a kontextu Dockeru",
+          "caption": "<b>Přejít z Docker Desktop nebo OrbStack.</b> Krok 1 přidá enginy, které Gantry našel, jako hostitele."
+        },
+        "devc-run": {
+          "alt": "List Gantry Otevřít vývojový kontejner po spuštění, s výstupem pip install a hlášením Vývojový kontejner běží",
+          "caption": "<b>Vývojový kontejner.</b> Příkazy životního cyklu proběhly na apple/container. Otevřít terminál otevře shell v pracovní složce."
+        },
+        "ask": {
+          "alt": "Okno Zeptat se Gantry s požadavkem restart web and api, odpovědí, plánem Restartovat web, api s tlačítky Zahodit a Spustit a zdroji",
+          "caption": "<b>Zeptat se Gantry.</b> Model v zařízení navrhne plán. Nic neběží, dokud nekliknete na Spustit."
+        },
+        "domains": {
+          "alt": "Detail kontejneru web v Gantry s odkazem Místní doména http://web.gantry.localhost",
+          "caption": "<b>Místní doména.</b> Kontejner web se otevře na http://web.gantry.localhost."
+        },
+        "undo": {
+          "alt": "Seznam kontejnerů v Gantry se zprávou Removed worker a tlačítkem Odvolat",
+          "caption": "<b>Odvolat.</b> Odstranění proběhne po 6 sekundách. Do té doby Odvolat nebo ⌘Z kontejner ponechá."
+        },
+        "volume-menu": {
+          "alt": "Nabídka svazku v Gantry s Klonovat, Exportovat jako .tar.gz, Kopírovat na jiného hostitele a Zálohovat podle plánu",
+          "caption": "<b>Nabídka svazku.</b> Klonovat, exportovat, importovat, kopírovat na jiného hostitele a zálohovat podle plánu."
+        },
+        "backup-sheet": {
+          "alt": "List Gantry pro zálohu db-data podle plánu se složkou, denním opakováním, časem 03:00 a 7 uchovanými kopiemi",
+          "caption": "<b>Plán zálohy.</b> Složka, denně nebo týdně, čas a počet uchovaných kopií."
+        }
+      }
+    },
     "latest": {
       "h2": "Celá flotila v jedné tabulce a bezpečnější image",
       "p": "Gantry 0.28.0 a 0.29.0 přidávají jednu tabulku aktivity pro všechny hostitele, historii sestavení, kontrolu imagů pomocí Trivy nebo Grype, tajné údaje z Klíčenky pro prostředí kontejneru a export do Compose. Logy můžete exportovat s vlastním filtrem, funkci Vysvětlit selhání můžete předat snímek obrazovky a stahování, sestavení i běhy Compose můžete sledovat v řádku nabídek.",
@@ -465,6 +590,8 @@
       "containers_p": "Vytvářejte, spouštějte, otevírejte a měňte kontejnery na každém hostiteli.",
       "images_h2": "Image a sestavení",
       "images_p": "Stahujte, sestavujte, kontrolujte a odstraňujte image.",
+      "volumes_h2": "Svazky",
+      "volumes_p": "Zálohování, klonování a kopírování dat svazků, i na jiného hostitele.",
       "compose_h2": "Compose",
       "compose_p": "Spusťte <code>docker-compose.yml</code> v Dockeru nebo na apple/container a vytvořte ho ze spuštěných kontejnerů.",
       "kube_h2": "Kubernetes",
@@ -1182,7 +1309,7 @@
       ],
       [
         "AI a MCP",
-        "Vestavěný server MCP (<code>gantry-mcp</code>) a Vysvětlit selhání s Apple Intelligence",
+        "Přibalený server MCP (<code>gantry-mcp</code>), Vysvětlit selhání a Zeptat se Gantry s Apple Intelligence v zařízení",
         "MCP Toolkit (brána MCP) a asistent Gordon (vyžaduje přihlášení)",
         "Oficiální server MCP nenalezen",
         "Rozšíření AI Lab, s MCP v jeho playgroundu",
@@ -1190,7 +1317,7 @@
       ],
       [
         "Nejnovější verze (ověřeno 2026-11-07)",
-        "0.29.0 (2026-11-15)",
+        "0.31.0 (2026-12-03)",
         "4.98.0 (2026-11-03)",
         "2.2.5 (2026-10-23)",
         "1.30.5 (2026-10-13)",
@@ -1200,7 +1327,7 @@
     "faq": [
       {
         "q": "Je Gantry alternativa k Docker Desktop?",
-        "a": "Jako GUI ano. Gantry spravuje kontejnery, image, svazky, sítě, logy, statistiky a Compose. Neobsahuje engine Docker: ten vám na Macu zajistí OrbStack, Colima nebo Docker Desktop, případně nástroj <code>container</code> od Applu, který Gantry také spravuje. Gantry má licenci MIT a je zdarma i pro komerční použití."
+        "a": "Jako GUI ano. Gantry spravuje kontejnery, image, svazky, sítě, logy, statistiky a Compose. Neobsahuje engine Docker: ten vám na Macu zajistí OrbStack, Colima nebo Docker Desktop, případně nástroj <code>container</code> od Applu, který Gantry také spravuje. Gantry má licenci MIT a je zdarma i pro komerční použití. Pro přechod přidá <b>Soubor ▸ Přejít z Docker Desktop nebo OrbStack…</b> starý engine jako hostitele a zkopíruje jeho image a svazky na apple/container."
       },
       {
         "q": "Je Gantry alternativa k OrbStacku?",
@@ -1231,7 +1358,7 @@
         "h": "Kdy zvolit kterou možnost",
         "choose1": {
           "h": "Zvolte Gantry",
-          "p1": "Používáte nástroj <code>container</code> od Applu a chcete GUI pro všechno, včetně clusterů Kubernetes, strojů a builderu imagů. Nebo spravujete několik hostitelů Docker, místních i vzdálených přes SSH, a chcete pro všechny jedno nativní okno a oznámení o selhání. Nebo chcete server MCP a Apple Intelligence, které vám pomohou zjistit, proč kontejner selhal. Přecházíte z Docker Desktop? Přečtěte si <a href=\"../docker-desktop-to-apple-container/\">Z Docker Desktop na Apple container</a>."
+          "p1": "Používáte nástroj <code>container</code> od Applu a chcete GUI pro všechno, včetně clusterů Kubernetes, strojů a builderu imagů. Nebo spravujete několik hostitelů Docker, místních i vzdálených přes SSH, a chcete pro všechny jedno nativní okno a oznámení o selhání. Nebo chcete server MCP a Apple Intelligence, které vám pomohou zjistit, proč kontejner selhal. Přecházíte z Docker Desktop? Přečtěte si <a href=\"../docker-desktop-to-apple-container/\">Z Docker Desktop na Apple container</a>. Průvodce <b>Soubor ▸ Přejít z Docker Desktop nebo OrbStack…</b> přidá váš starý engine jako hostitele a zkopíruje image a svazky."
         },
         "choose2": {
           "h": "Zvolte Docker Desktop",
@@ -1307,7 +1434,7 @@
       "desc": "Přechod z Docker Desktop na nástroj container od Applu na Macu: který příkaz docker odpovídá kterému příkazu container, jak přenést image, svazky a soubory Compose a co zatím chybí.",
       "h1": "Z Docker Desktop na Apple container",
       "lead": "Nástroj <code>container</code> od Applu spouští stejné image OCI jako Docker, takže většinu práce přenesete s několika změnami v příkazech. Tento průvodce převádí Docker na <code>container</code>, přenáší image a svazky a uvádí mezery, o kterých byste měli vědět, než přejdete.",
-      "tldr": "<strong>Ve zkratce.</strong> Nainstalujte podepsaný balíček <code>container</code>, u run, build, logs, exec a imagů nahraďte <code>docker</code> za <code>container</code>, pojmenované svazky zkopírujte přes soubor tar a <code>docker-compose.yml</code> otevřete v Gantry, protože CLI nemá <code>compose</code>. Během zkoušení můžete mít Docker Desktop dál nainstalovaný.",
+      "tldr": "<strong>Ve zkratce.</strong> Nainstalujte podepsaný balíček <code>container</code>, u run, build, logs, exec a imagů nahraďte <code>docker</code> za <code>container</code>, pojmenované svazky zkopírujte přes soubor tar a <code>docker-compose.yml</code> otevřete v Gantry, protože CLI nemá <code>compose</code>. Během zkoušení můžete mít Docker Desktop dál nainstalovaný. Gantry 0.31 za vás zvládne hostitele, image a svazky: <strong>Soubor ▸ Přejít z Docker Desktop nebo OrbStack…</strong>.",
       "sections": [
         {
           "id": "why",
@@ -1332,6 +1459,31 @@
             },
             {
               "p": "Většina příznaků <code>run</code> je stejná: <code>-d</code>, <code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--name</code>, <code>--rm</code>, <code>-it</code>, <code>-w</code>, <code>--entrypoint</code>, <code>--cpus</code> a <code>-m</code>. Dlouhý příkaz převedete tak, že ho vložíte do Gantry: viz <a href=\"../docker-run-to-container/\">Kontejner z příkazu docker run</a>."
+            }
+          ]
+        },
+        {
+          "id": "assistant",
+          "h": "Nechte přechod na Gantry",
+          "blocks": [
+            {
+              "p": "Gantry 0.31 má průvodce přechodem. Čte starý engine a kopíruje na apple/container. Ve zdroji nic nezastaví, nezmění ani neodstraní."
+            },
+            {
+              "ol": [
+                "Zvolte <strong>Soubor ▸ Přejít z Docker Desktop nebo OrbStack…</strong>, nebo klikněte na uvítací kartu v přehledu.",
+                "<strong>Hostitelé.</strong> Gantry ukáže Docker Desktop, OrbStack, Colima a Rancher Desktop s tím, co našel: aplikací, socketem a kontextem Dockeru. Klikněte na <strong>Přidat hostitele</strong>. Kontext, který už je hostitelem, je označen jako už přidaný.",
+                "<strong>Image a svazky.</strong> Vyberte hostitele Docker jako zdroj a hostitele apple/container jako cíl, pak otagované image a svazky. Každá kopie běží v Aktivitě s průběhem. Image, která už na cíli je, není vybraná.",
+                "<strong>Projekty Compose.</strong> Gantry vypíše projekty s jejich službami a složkami. Otevřete každý <code>docker-compose.yml</code> na hostiteli apple/container, viz <a href=\"#compose\">Soubory Compose</a>."
+              ]
+            },
+            {
+              "shot": "migrate",
+              "alt": "Průvodce Gantry Přejít z Docker Desktop nebo OrbStack, krok Hostitelé, s Docker Desktop a OrbStack nalezenými podle aplikace, socketu a kontextu Dockeru",
+              "caption": "<b>Přejít z Docker Desktop nebo OrbStack.</b> Krok 1 přidá enginy, které Gantry našel, jako hostitele."
+            },
+            {
+              "note": "Ke kopírování musí starý engine běžet. Image <code>amd64</code> ukazuje svou architekturu, protože na Apple silicon běží v emulaci. Příkazy níže dělají stejné kroky ručně."
             }
           ]
         },
@@ -1394,7 +1546,7 @@
           "blocks": [
             {
               "ul": [
-                "<strong>Žádné Docker Engine API.</strong> Nástroje, které komunikují s <code>/var/run/docker.sock</code>, například Testcontainers, Docker SDK nebo Dev Containers, apple/container nevidí.",
+                "<strong>Žádné API Docker Engine.</strong> Nástroje, které mluví s <code>/var/run/docker.sock</code>, například Testcontainers nebo SDK Dockeru, apple/container nevidí. Rozšíření VS Code Dev Containers také ne, ale Gantry spouští <code>devcontainer.json</code>: viz <a href=\"../dev-containers-apple-container/\">Vývojové kontejnery s apple/container</a>.",
                 "<strong>Žádné zásady restartu.</strong> <code>--restart</code> není k dispozici; kontejner se sám znovu nespustí.",
                 "<strong>Žádný Compose v CLI.</strong> Soubory Compose spouští Gantry: viz <a href=\"#compose\">Soubory Compose</a>.",
                 "<strong>Žádná rozšíření Docker Desktop.</strong>",
@@ -1434,6 +1586,10 @@
         {
           "q": "Je Apple container zdarma pro komerční použití?",
           "a": "Ano. apple/container je open source pod licencí Apache 2.0 a Gantry je pod licencí MIT. Obojí je zdarma pro firmy jakékoli velikosti."
+        },
+        {
+          "q": "Může Gantry zkopírovat moje image a svazky z Docker Desktop do Apple container?",
+          "a": "Ano. <strong>Soubor ▸ Přejít z Docker Desktop nebo OrbStack…</strong> zkopíruje otagované image a vybrané svazky z enginu Docker na hostitele apple/container, jednu operaci na každou položku, s průběhem v Aktivitě. Zdroj zůstane beze změny."
         }
       ],
       "tables": {
@@ -2066,6 +2222,192 @@
           "a": "Ne. Trivy a Grype fungují bez účtu, na imagích Dockeru i na imagích Apple container."
         }
       ]
+    },
+    "dev-containers-apple-container": {
+      "title": "Vývojové kontejnery s Apple container na Macu: devcontainer.json bez Dockeru",
+      "crumb": "Vývojové kontejnery",
+      "desc": "Spusťte vývojový kontejner z devcontainer.json nástrojem container od Applu: otevřete složku v Gantry, nebo udělejte stejné kroky v CLI container. Co funguje, co se přeskočí a proč se VS Code nepřipojí.",
+      "h1": "Vývojové kontejnery s apple/container na Macu",
+      "lead": "Vývojový kontejner drží nástroje projektu v kontejneru a kód na vašem Macu. VS Code a CLI devcontainers potřebují API Docker Engine, které apple/container nemá. Gantry přečte <code>devcontainer.json</code> a kontejner spustí sám na apple/container.",
+      "tldr": "<strong>Stručně.</strong> Dejte do projektu <code>.devcontainer/devcontainer.json</code>, v Gantry 0.31 nebo novějším zvolte <strong>Soubor ▸ Otevřít vývojový kontejner…</strong>, vyberte hostitele apple/container a klikněte na <strong>Spustit</strong>. Gantry stáhne image, připojí složku do <code>/workspaces/&lt;folder&gt;</code>, publikuje porty a spustí příkazy životního cyklu. Pak klikněte na <strong>Otevřít terminál</strong>.",
+      "sections": [
+        {
+          "id": "why",
+          "h": "Proč běžné nástroje nefungují",
+          "blocks": [
+            {
+              "p": "Rozšíření VS Code Dev Containers a CLI <code>devcontainer</code> posílají požadavky na API Docker Engine (<code>/var/run/docker.sock</code>). apple/container má vlastní CLI a žádné API Dockeru, takže ho tyto nástroje nevidí. Image, připojení a příkazy vývojového kontejneru jsou běžná nastavení kontejneru, takže stejnou práci zvládne <code>container run</code>. Gantry soubor přeloží za vás."
+            }
+          ]
+        },
+        {
+          "id": "file",
+          "h": "Soubor devcontainer.json",
+          "blocks": [
+            {
+              "p": "Tento příklad je malý projekt Flask. Vytvořte složku, závislosti a konfiguraci:"
+            },
+            {
+              "code": "file"
+            },
+            {
+              "p": "Pak přidejte aplikaci:"
+            },
+            {
+              "code": "app"
+            },
+            {
+              "p": "Komentáře a čárky na konci jsou povolené (JSONC). Gantry hledá <code>.devcontainer/devcontainer.json</code>, pak <code>.devcontainer.json</code>, pak <code>.devcontainer/&lt;name&gt;/devcontainer.json</code>."
+            }
+          ]
+        },
+        {
+          "id": "open",
+          "h": "Otevření složky v Gantry",
+          "blocks": [
+            {
+              "ol": [
+                "Zvolte <strong>Soubor ▸ Otevřít vývojový kontejner…</strong> (<code>⇧⌘O</code>) a složku <code>api</code>, nebo složku přetáhněte do okna Gantry.",
+                "Zkontrolujte list: image, název kontejneru <code>api-devcontainer</code>, pracovní složku <code>/workspaces/api</code>, port 8000, připojení složky a příkazy. Nastavení, která Gantry nepoužívá, jsou tu vypsaná před spuštěním.",
+                "Vyberte hostitele: hostitele apple/container nebo místního hostitele Docker. Hostitelé Docker přes SSH v seznamu nejsou, protože složka je na vašem Macu.",
+                "Klikněte na <strong>Spustit</strong>."
+              ]
+            },
+            {
+              "shot": "devc-plan",
+              "alt": "List Gantry Otevřít vývojový kontejner pro složku api s hostitelem Apple Container, image python:3.12-alpine, pracovní složkou /workspaces/api, portem 8000 a příkazy",
+              "caption": "List před spuštěním ukazuje, co Gantry vytvoří."
+            }
+          ]
+        },
+        {
+          "id": "run",
+          "h": "Práce v kontejneru",
+          "blocks": [
+            {
+              "p": "Gantry stáhne image, vytvoří kontejner s připojenou složkou, publikuje port 8000 a spustí <code>postCreateCommand</code> a <code>postStartCommand</code> v pracovní složce. Výstup se ukáže v listu a v Aktivitě. Když příkaz selže, operace selže s jeho návratovým kódem a kontejner zůstane, abyste ho mohli prozkoumat."
+            },
+            {
+              "shot": "devc-run",
+              "alt": "List Gantry Otevřít vývojový kontejner po spuštění, s výstupem pip install a hlášením Vývojový kontejner běží",
+              "caption": "pip install proběhl v kontejneru. Balíčky Pythonu jsou v kontejneru, ne na vašem Macu."
+            },
+            {
+              "p": "Klikněte na <strong>Otevřít terminál</strong>. Kontejner se otevře na své kartě Terminál v <code>/workspaces/api</code>. Spusťte aplikaci a pak otevřete <code>http://localhost:8000</code> na Macu:"
+            },
+            {
+              "code": "flask"
+            },
+            {
+              "p": "Soubory upravujte na Macu v libovolném editoru. Kontejner vidí každou změnu hned, protože složka projektu je připojená, ne zkopírovaná."
+            },
+            {
+              "note": "Na hostiteli Docker <strong>Otevřít ve VS Code</strong> připojí VS Code ke kontejneru. VS Code se ke kontejnerům apple/container připojit neumí, takže tam používejte terminál a upravujte na Macu."
+            }
+          ]
+        },
+        {
+          "id": "again",
+          "h": "Opětovné spuštění",
+          "blocks": [
+            {
+              "p": "Gantry označí kontejner štítky se složkou a konfiguračním souborem (<code>devcontainer.local_folder</code> a <code>devcontainer.config_file</code>). Když stejnou složku otevřete znovu, Gantry spustí existující kontejner a provede jen <code>postStartCommand</code>. Kontejner znovu nevytváří. Pro čistý kontejner ho nejdřív odstraňte."
+            }
+          ]
+        },
+        {
+          "id": "settings",
+          "h": "Co Gantry používá a co přeskočí",
+          "blocks": [
+            {
+              "table": "settings"
+            }
+          ]
+        },
+        {
+          "id": "cli",
+          "h": "Stejné kroky v CLI container",
+          "blocks": [
+            {
+              "p": "Bez Gantry udělejte stejné kroky ručně. Tyto příkazy běžely na apple/container 1.7.1:"
+            },
+            {
+              "code": "cli"
+            },
+            {
+              "p": "<code>sleep infinity</code> drží kontejner v běhu, jako <code>overrideCommand</code>. Restart kontejneru příkazy životního cyklu znovu nespustí: spusťte je přes <code>container exec</code>. Kontejner odstraníte příkazem <code>container delete --force api-dev</code>; soubory projektu zůstanou na Macu."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Funguje rozšíření VS Code Dev Containers s Apple container?",
+          "a": "Ne. Rozšíření i CLI <code>devcontainer</code> potřebují API Docker Engine a apple/container ho nemá. Gantry přečte <code>devcontainer.json</code> a spustí kontejner na apple/container. Pracujete v jeho terminálu a soubory upravujete na Macu. Na hostiteli Docker umí Gantry otevřít VS Code připojený ke kontejneru."
+        },
+        {
+          "q": "Instaluje Gantry features vývojových kontejnerů?",
+          "a": "Ne. Gantry vypíše <code>features</code> ze souboru a řekne, že je neinstaluje. Dejte nástroje do image nebo do Dockerfile (<code>build.dockerfile</code>), nebo je nainstalujte v <code>postCreateCommand</code>."
+        },
+        {
+          "q": "Můžu použít vývojový kontejner s docker-compose?",
+          "a": "Ne. Když soubor obsahuje <code>dockerComposeFile</code>, Gantry řekne, že vývojové kontejnery s Compose nejsou podporované, a nic nespustí. Samotný soubor Compose můžete v Gantry otevřít."
+        },
+        {
+          "q": "Kde jsou moje soubory a co se stane, když kontejner odstraním?",
+          "a": "Soubory zůstanou na Macu. Gantry připojí složku projektu do <code>/workspaces/&lt;folder name&gt;</code>, nebo tam, kam určí <code>workspaceMount</code> a <code>workspaceFolder</code>. Odstranění kontejneru smaže jen to, co jste do kontejneru nainstalovali."
+        }
+      ],
+      "tables": {
+        "settings": {
+          "head": [
+            "Nastavení",
+            "V Gantry"
+          ],
+          "rows": [
+            [
+              "<code>image</code>, <code>build</code> (<code>dockerfile</code>, <code>context</code>, <code>args</code>, <code>target</code>)",
+              "Stáhne image, nebo sestaví Dockerfile jako Sestavit image"
+            ],
+            [
+              "<code>forwardPorts</code>, <code>appPort</code>",
+              "Publikuje každý port na stejný port Macu. Položka <code>\"service:port\"</code> je uvedena jako nepoužitá"
+            ],
+            [
+              "<code>containerEnv</code>, <code>remoteEnv</code>, <code>containerUser</code>",
+              "Použito. <code>${localEnv:NAME}</code> a proměnné pracovní složky se nahradí"
+            ],
+            [
+              "<code>mounts</code>, <code>workspaceMount</code>, <code>workspaceFolder</code>",
+              "Použito. Bez nich se složka připojí do <code>/workspaces/&lt;folder&gt;</code>"
+            ],
+            [
+              "<code>runArgs</code>",
+              "Volby formuláře Nový kontejner (<code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--cpus</code>, <code>--memory</code> a další); ostatní volby jsou uvedeny jako nepoužité"
+            ],
+            [
+              "<code>onCreateCommand</code>, <code>updateContentCommand</code>, <code>postCreateCommand</code>, <code>postStartCommand</code>",
+              "Běží v tomto pořadí v pracovní složce, s výstupem v Aktivitě"
+            ],
+            [
+              "<code>overrideCommand</code>",
+              "Pokud není <code>false</code>, kontejner spustí příkaz, který ho drží v běhu"
+            ],
+            [
+              "<code>features</code>",
+              "Vypsány, neinstalují se"
+            ],
+            [
+              "<code>dockerComposeFile</code>",
+              "Nepodporováno: Gantry nespustí"
+            ],
+            [
+              "<code>initializeCommand</code>, <code>postAttachCommand</code>, <code>customizations</code>, <code>hostRequirements</code>",
+              "Uvedeny jako nepoužité. Gantry na vašem Macu nespouští žádné příkazy"
+            ]
+          ]
+        }
+      }
     }
   }
 }

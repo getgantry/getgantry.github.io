@@ -47,7 +47,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Painel de frota do Gantry com hosts Docker e apple/container">
-  <meta property="article:modified_time" content="2026-11-23">
+  <meta property="article:modified_time" content="2026-12-03">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mudar do Docker Desktop para o Apple container: comandos, Compose, volumes e limitações">
   <meta name="twitter:description" content="Mude do Docker Desktop para a ferramenta container da Apple no Mac: que comando docker corresponde a que comando container, como trazer imagens, volumes e ficheiros Compose, e o que ainda falta.">
@@ -68,7 +68,7 @@
       "description": "Mude do Docker Desktop para a ferramenta container da Apple no Mac: que comando docker corresponde a que comando container, como trazer imagens, volumes e ficheiros Compose, e o que ainda falta.",
       "url": "https://getgantry.github.io/pt-PT/docker-desktop-to-apple-container/",
       "inLanguage": "pt-PT",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-12-03",
       "image": "https://getgantry.github.io/assets/dashboard.png",
       "author": {
         "@type": "Organization",
@@ -157,6 +157,14 @@
             "@type": "Answer",
             "text": "Sim. O apple/container é de código aberto com a licença Apache 2.0, e o Gantry tem licença MIT. Ambos são gratuitos para empresas de qualquer dimensão."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "O Gantry pode copiar as minhas imagens e volumes do Docker Desktop para o Apple container?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. Ficheiro ▸ Migrar do Docker Desktop ou OrbStack… copia as imagens com etiqueta e os volumes que escolher do motor Docker para um host apple/container, uma operação para cada um, com o progresso em Atividade. A origem fica como está."
+          }
         }
       ]
     },
@@ -182,41 +190,48 @@
         {
           "@type": "HowToStep",
           "position": 3,
+          "name": "Deixe o Gantry fazer a migração",
+          "text": "O Gantry 0.31 tem um assistente para a migração. Lê o motor antigo e copia para o apple/container. Não para, altera nem remove nada na origem.",
+          "url": "https://getgantry.github.io/pt-PT/docker-desktop-to-apple-container/#assistant"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
           "name": "Trazer as imagens",
           "text": "Imagens de um registo: descarregue-as novamente com container image pull. Imagens locais que só existem no Docker: guarde-as num arquivo e carregue-o. container image load lê arquivos OCI, e as versões recentes do Docker escrevem um layout OCI com docker save. Se o carregamento falhar, envie a imagem para um registo e descarregue-a.",
           "url": "https://getgantry.github.io/pt-PT/docker-desktop-to-apple-container/#images"
         },
         {
           "@type": "HowToStep",
-          "position": 4,
+          "position": 5,
           "name": "Mudar os volumes com nome",
           "text": "O Docker guarda os dados dos volumes dentro da sua VM. Copie cada volume para um ficheiro tar com um contentor de curta duração e depois extraia-o para um novo volume do apple/container:",
           "url": "https://getgantry.github.io/pt-PT/docker-desktop-to-apple-container/#volumes"
         },
         {
           "@type": "HowToStep",
-          "position": 5,
+          "position": 6,
           "name": "Ficheiros Compose",
           "text": "A CLI container não tem um comando compose. Em vez disso, abra o docker-compose.yml no Gantry (Finder, Ficheiro ▸ Abrir ficheiro Compose… ou arrastar e largar). O Gantry compila os serviços com build:, cria a rede do projeto e os volumes com nome, e inicia os serviços pela ordem de depends_on. Os serviços comunicam entre si pelo nome do serviço através de aliases DNS de rede.",
           "url": "https://getgantry.github.io/pt-PT/docker-desktop-to-apple-container/#compose"
         },
         {
           "@type": "HowToStep",
-          "position": 6,
+          "position": 7,
           "name": "Redes e portas",
           "text": "-p 8080:80 publica uma porta em localhost, como no Docker. Cada contentor tem também o seu próprio endereço IP. Crie um domínio DNS local com sudo container system dns create test e execute os contentores com --dns-domain test: recebem nomes como web.test. container network create cria redes de utilizador; os contentores na mesma rede comunicam entre si. Não existem os modos --network host, none nem container:.",
           "url": "https://getgantry.github.io/pt-PT/docker-desktop-to-apple-container/#networks"
         },
         {
           "@type": "HowToStep",
-          "position": 7,
+          "position": 8,
           "name": "O que falta",
-          "text": "Sem API do Docker Engine. As ferramentas que comunicam com /var/run/docker.sock, como Testcontainers, os SDK do Docker ou Dev Containers, não veem o apple/container. Sem políticas de reinício. --restart não está disponível; um contentor não volta a arrancar sozinho. Sem Compose na CLI. O Gantry executa ficheiros Compose: consulte Ficheiros Compose. Sem extensões do Docker Desktop. Apenas CPU inteiras: --cpus 0.5 não funciona. O Kubernetes é diferente: utilize container cluster; consulte Executar Kubernetes num Mac.",
+          "text": "Sem API do Docker Engine. As ferramentas que falam com /var/run/docker.sock, como o Testcontainers ou os SDK do Docker, não veem o apple/container. A extensão Dev Containers do VS Code também não, mas o Gantry executa devcontainer.json: consulte Contentores de desenvolvimento com apple/container. Sem políticas de reinício. --restart não está disponível; um contentor não volta a arrancar sozinho. Sem Compose na CLI. O Gantry executa ficheiros Compose: consulte Ficheiros Compose. Sem extensões do Docker Desktop. Apenas CPU inteiras: --cpus 0.5 não funciona. O Kubernetes é diferente: utilize container cluster; consulte Executar Kubernetes num Mac.",
           "url": "https://getgantry.github.io/pt-PT/docker-desktop-to-apple-container/#missing"
         },
         {
           "@type": "HowToStep",
-          "position": 8,
+          "position": 9,
           "name": "Manter os dois durante a mudança",
           "text": "O Gantry gere o apple/container e qualquer motor Docker (Docker Desktop, OrbStack, Colima ou Docker por SSH) numa única barra lateral. Mude um projeto de cada vez e mantenha o Docker para as ferramentas que precisam da sua API. Quando já não precisar dele, pode remover o Docker Desktop.",
           "url": "https://getgantry.github.io/pt-PT/docker-desktop-to-apple-container/#both"
@@ -281,7 +296,7 @@
 <p class="page-lead">A ferramenta <code>container</code> da Apple executa as mesmas imagens OCI que o Docker, por isso a maior parte do seu trabalho passa com poucas alterações aos comandos. Este guia faz a correspondência entre o Docker e o <code>container</code>, muda imagens e volumes, e lista as limitações que deve conhecer antes de mudar.</p>
 
 <div class="tldr">
-<p><strong>Em resumo.</strong> Instale o pacote assinado do <code>container</code>, substitua <code>docker</code> por <code>container</code> para run, build, logs, exec e imagens, copie os volumes com nome através de um ficheiro tar e abra o seu <code>docker-compose.yml</code> no Gantry, porque a CLI não tem <code>compose</code>. Pode manter o Docker Desktop instalado enquanto experimenta.</p>
+<p><strong>Em resumo.</strong> Instale o pacote assinado do <code>container</code>, substitua <code>docker</code> por <code>container</code> para run, build, logs, exec e imagens, copie os volumes com nome através de um ficheiro tar e abra o seu <code>docker-compose.yml</code> no Gantry, porque a CLI não tem <code>compose</code>. Pode manter o Docker Desktop instalado enquanto experimenta. O Gantry 0.31 trata dos hosts, imagens e volumes por si: <strong>Ficheiro ▸ Migrar do Docker Desktop ou OrbStack…</strong>.</p>
 </div>
 
 <h2 id="why">O que muda</h2>
@@ -316,6 +331,17 @@
 </tbody>
 </table></div>
 <p>A maioria das flags de <code>run</code> é igual: <code>-d</code>, <code>-p</code>, <code>-e</code>, <code>-v</code>, <code>--name</code>, <code>--rm</code>, <code>-it</code>, <code>-w</code>, <code>--entrypoint</code>, <code>--cpus</code> e <code>-m</code>. Para converter um comando longo, cole-o no Gantry: consulte <a href="../docker-run-to-container/">Criar um contentor a partir de um comando docker run</a>.</p>
+
+<h2 id="assistant">Deixe o Gantry fazer a migração</h2>
+<p>O Gantry 0.31 tem um assistente para a migração. Lê o motor antigo e copia para o apple/container. Não para, altera nem remove nada na origem.</p>
+<ol>
+  <li>Escolha <strong>Ficheiro ▸ Migrar do Docker Desktop ou OrbStack…</strong>, ou clique no cartão de boas-vindas do painel.</li>
+  <li><strong>Hosts.</strong> O Gantry mostra o Docker Desktop, OrbStack, Colima e Rancher Desktop com o que encontrou: a app, o socket e o contexto Docker. Clique em <strong>Adicionar hosts</strong>. Um contexto que já é um host aparece como já adicionado.</li>
+  <li><strong>Imagens e volumes.</strong> Escolha o host Docker como origem e o host apple/container como destino, depois as imagens com etiqueta e os volumes. Cada cópia corre em Atividade com o seu progresso. Uma imagem que já está no destino não fica selecionada.</li>
+  <li><strong>Projetos Compose.</strong> O Gantry lista os projetos com os serviços e as pastas. Abra cada <code>docker-compose.yml</code> no host apple/container, consulte <a href="#compose">Ficheiros Compose</a>.</li>
+</ol>
+<figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="Assistente do Gantry Migrar do Docker Desktop ou OrbStack, passo Hosts, com o Docker Desktop e o OrbStack encontrados por app, socket e contexto Docker" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><b>Migrar do Docker Desktop ou OrbStack.</b> O passo 1 adiciona como hosts os motores que o Gantry encontrou.</figcaption></figure>
+<div class="callout callout-note"><span class="callout-tag">Nota</span><div>Para copiar, o motor antigo tem de estar a correr. Uma imagem <code>amd64</code> mostra a sua arquitetura, porque corre em emulação no Apple silicon. Os comandos abaixo fazem os mesmos passos à mão.</div></div>
 
 <h2 id="images">Trazer as imagens</h2>
 <p>Imagens de um registo: descarregue-as novamente com <code>container image pull</code>. Imagens locais que só existem no Docker: guarde-as num arquivo e carregue-o. <code>container image load</code> lê arquivos OCI, e as versões recentes do Docker escrevem um layout OCI com <code>docker save</code>. Se o carregamento falhar, envie a imagem para um registo e descarregue-a.</p>
@@ -354,7 +380,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 
 <h2 id="missing">O que falta</h2>
 <ul>
-  <li><strong>Sem API do Docker Engine.</strong> As ferramentas que comunicam com <code>/var/run/docker.sock</code>, como Testcontainers, os SDK do Docker ou Dev Containers, não veem o apple/container.</li>
+  <li><strong>Sem API do Docker Engine.</strong> As ferramentas que falam com <code>/var/run/docker.sock</code>, como o Testcontainers ou os SDK do Docker, não veem o apple/container. A extensão Dev Containers do VS Code também não, mas o Gantry executa <code>devcontainer.json</code>: consulte <a href="../dev-containers-apple-container/">Contentores de desenvolvimento com apple/container</a>.</li>
   <li><strong>Sem políticas de reinício.</strong> <code>--restart</code> não está disponível; um contentor não volta a arrancar sozinho.</li>
   <li><strong>Sem Compose na CLI.</strong> O Gantry executa ficheiros Compose: consulte <a href="#compose">Ficheiros Compose</a>.</li>
   <li><strong>Sem extensões do Docker Desktop.</strong></li>
@@ -370,6 +396,7 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
   <li><a href="../containers-on-external-drive/">Guardar contentores e volumes num disco externo no Mac</a></li>
   <li><a href="../docker-run-to-container/">Criar um contentor a partir de um comando docker run no Mac (docker run para container run)</a></li>
   <li><a href="../scan-container-images-mac/">Analisar imagens de contentores à procura de vulnerabilidades num Mac com o Trivy e o Grype</a></li>
+  <li><a href="../dev-containers-apple-container/">Contentores de desenvolvimento com o Apple container no Mac: devcontainer.json sem Docker</a></li>
   <li><a href="../apple-container/">GUI do Apple container para Mac: guia completo do apple/container</a></li>
   <li><a href="../apple-container-kubernetes/">Kubernetes no Apple container: GUI para container cluster e explorador Kubernetes</a></li>
   <li><a href="../compare/">Gantry vs. Docker Desktop vs. OrbStack vs. Podman Desktop no Mac (2026)</a></li>
@@ -382,9 +409,10 @@ container run --rm -v data:/to -v &quot;$PWD&quot;:/from alpine tar -C /to -xf /
 <details class="faq-item"><summary>O docker compose funciona com o Apple container?</summary><p>Não a partir da CLI: não existe <code>container compose</code>. O Gantry lê o <code>docker-compose.yml</code> e executa os serviços no apple/container por si.</p></details>
 <details class="faq-item"><summary>Posso usar o Docker Desktop e o Apple container ao mesmo tempo?</summary><p>Sim. Não partilham imagens nem volumes, mas podem ser executados lado a lado. O Gantry mostra os dois numa janela.</p></details>
 <details class="faq-item"><summary>O Apple container é gratuito para uso comercial?</summary><p>Sim. O apple/container é de código aberto com a licença Apache 2.0, e o Gantry tem licença MIT. Ambos são gratuitos para empresas de qualquer dimensão.</p></details>
+<details class="faq-item"><summary>O Gantry pode copiar as minhas imagens e volumes do Docker Desktop para o Apple container?</summary><p>Sim. <strong>Ficheiro ▸ Migrar do Docker Desktop ou OrbStack…</strong> copia as imagens com etiqueta e os volumes que escolher do motor Docker para um host apple/container, uma operação para cada um, com o progresso em Atividade. A origem fica como está.</p></details>
 </div>
 
-<p class="updated">Última atualização: 2026-11-23.</p>
+<p class="updated">Última atualização: 2026-12-03.</p>
     </article>
     <footer class="docs-foot">
       <a href="../">Início</a>

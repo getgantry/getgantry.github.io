@@ -147,7 +147,7 @@
         "applicationSubCategory": "Containeradministration",
         "operatingSystem": "macOS 26",
         "processorRequirements": "Apple-chip eller Intel (apple/container-værter kræver Apple-chip)",
-        "softwareVersion": "0.29.0",
+        "softwareVersion": "0.31.0",
         "inLanguage": [
           "en",
           "zh-Hans",
@@ -225,7 +225,18 @@
           "Mærker for fremmed arkitektur på images og containere",
           "Del en containerport via en Cloudflare Tunnel",
           "MCP-server og App Intents (Genveje, Siri) til AI-agenter",
-          "Brugerflade på 28 sprog"
+          "Brugerflade på 28 sprog",
+          "Planlagte sikkerhedskopier af volumes, med antallet af kopier, der bevares",
+          "Klon, eksportér, importér og kopiér volumes mellem værter",
+          "Flyt fra Docker Desktop, OrbStack, Colima eller Rancher Desktop: værter, images, volumes og Compose-projekter",
+          "Fortryd fjernelse af en container, et image, et volume eller et netværk",
+          "Containere på name.gantry.localhost via en lokal proxy, med valgfri HTTPS",
+          "Udviklingscontainere fra devcontainer.json på apple/container eller Docker",
+          "Spørg Gantry: forespørgsler i almindeligt sprog med modellen på enheden; planer kører først efter et klik på Kør",
+          "Docker Model Runner-modeller, eksperimentelle checkpoints og tællere for netværkspakker",
+          "Ændr CPU, hukommelse og genstartspolitik for en container",
+          "Image-opdateringer, filændringer i en container og søgning efter images",
+          "Diagnoserapport til fejlrapporter"
         ],
         "offers": {
           "@type": "Offer",
@@ -333,7 +344,7 @@
             "name": "Er Gantry et alternativ til Docker Desktop, OrbStack eller Podman Desktop?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Som GUI, ja. Gantry er en gratis, native macOS-app til at administrere containere, images, volumes, netværk, logge og statistik. Det er en klient, ikke en motor: den bruger den Docker-daemon, du allerede kører (Docker Desktop, OrbStack, Colima), eller Apples værktøj container, og tilføjer et overblik over flere værter, SSH-værter og en MCP-server. Se sammenligningen."
+              "text": "Som GUI, ja. Gantry er en gratis, native macOS-app til at administrere containere, images, volumes, netværk, logge og statistik. Det er en klient, ikke en motor: den bruger den Docker-daemon, du allerede kører (Docker Desktop, OrbStack, Colima), eller Apples værktøj container, og tilføjer et overblik over flere værter, SSH-værter og en MCP-server. Se sammenligningen. For at skifte tilføjer Arkiv ▸ Flyt fra Docker Desktop eller OrbStack… den gamle motor som vært og kopierer dens images og volumes."
             }
           },
           {
@@ -448,7 +459,7 @@
           </g>
         </svg>
         </div>
-        <p class="plate">Gantry 0.29.0 · <b>macOS 26+</b> · Apple-chip &amp; Intel · <b>MIT</b>-licens · 28 sprog · MCP-server inkluderet</p>
+        <p class="plate">Gantry 0.31.0 · <b>macOS 26+</b> · Apple-chip &amp; Intel · <b>MIT</b>-licens · 28 sprog · MCP-server inkluderet</p>
             <figure class="guide-shot"><picture><source type="image/webp" srcset="../assets/shots/0.27.0/dashboard-800.webp 800w, ../assets/shots/0.27.0/dashboard-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../assets/shots/0.27.0/dashboard.png" alt="Gantrys nye oversigt med live-grafer for CPU, hukommelse, netværk og disk" width="3104" height="1986" fetchpriority="high" decoding="async"></picture><figcaption><span class="fig-n">Fig. 1</span><b>Oversigtspanel.</b> Hver vært med diagrammer i realtid for CPU, hukommelse, netværk og disk, de mest aktive containere og den seneste aktivitet.</figcaption></figure>
       </div>
     </section>
@@ -486,6 +497,7 @@
             <ul class="areas">
               <li><a href="features/#containers"><b>Containere</b></a><span>Opret, kør, åbn og redigér containere på hver vært.</span><code>container run · docker exec -it</code></li>
               <li><a href="features/#images"><b>Images og builds</b></a><span>Hent, byg, scan og fjern images.</span><code>docker build · trivy image</code></li>
+              <li><a href="features/#volumes"><b>Volumes</b></a><span>Sikkerhedskopiér, klon og kopiér volume-data, også til en anden vært.</span><code>docker volume · container volume</code></li>
               <li><a href="features/#compose"><b>Compose</b></a><span>Kør en <code>docker-compose.yml</code> på Docker eller på apple/container, og lav en ud fra kørende containere.</span><code>docker compose up -d</code></li>
               <li><a href="features/#kubernetes"><b>Kubernetes</b></a><span>Gennemse hver kubeconfig-kontekst, eller opret en klynge med apple/container.</span><code>kubectl logs -f</code></li>
               <li><a href="features/#fleet"><b>Værter og flåde</b></a><span>Denne Mac, Docker-værter over SSH og apple/container i ét oversigtspanel.</span><code>docker -H ssh://user@host</code></li>
@@ -515,6 +527,7 @@
               <li><a href="apple-container-kubernetes/">Kubernetes på apple/container</a></li>
               <li><a href="compare/">Gantry vs. Docker Desktop, OrbStack og Podman Desktop</a></li>
               <li><a href="docker-desktop-to-apple-container/">Fra Docker Desktop</a></li>
+              <li><a href="dev-containers-apple-container/">Udviklingscontainere</a></li>
             </ul>
           </div>
         </div>
@@ -527,6 +540,7 @@
           <div></div>
           <div class="sec-main">
             <ul class="releases">
+              <li><span class="ver">0.31.0 · 0.30.0</span><div><b>Flyt fra Docker Desktop og beskyt dine volumes</b><span class="p">Gantry 0.30.0 og 0.31.0 giver planlagte sikkerhedskopier af volumes, kopier af volumes mellem værter, en assistent til at flytte fra Docker Desktop eller OrbStack, fortryd efter fjernelse, lokale navne som <code>web.gantry.localhost</code>, udviklingscontainere og Spørg Gantry med modellen på enheden. Du kan også ændre CPU og hukommelse for en container, se nyere images, se filændringer i en container og søge i registre.</span></div></li>
               <li><span class="ver">0.29.0 · 0.28.0</span><div><b>Hele flåden i én tabel og mere sikre images</b><span class="p">Gantry 0.28.0 og 0.29.0 tilføjer én aktivitetstabel for alle værter, en build-historik, scanning af images med Trivy eller Grype, hemmeligheder fra nøgleringen til containerens miljø og en eksport til Compose. Du kan eksportere logge med dit filter, give “Forklar fejl” et skærmbillede og følge hentninger, builds og Compose-kørsler i menulinjen.</span></div></li>
               <li><span class="ver">0.27.0</span><div><b>Kubernetes, Apple Intelligence og resten af macOS</b><span class="p">Gantry 0.27.0 tilføjer en Kubernetes-browser, forklarer fejlede containere med Apple Intelligence og arbejder sammen med Spotlight, Siri, widgets og Kontrolcenter. Den understøtter apple/container 1.7.1 og har et nyt design, der følger Apples Human Interface Guidelines.</span></div></li>
             </ul>
@@ -581,7 +595,7 @@
             </details>
             <details class="faq-item">
               <summary>Er Gantry et alternativ til Docker Desktop, OrbStack eller Podman Desktop?</summary>
-              <p>Som GUI, ja. Gantry er en gratis, native macOS-app til at administrere containere, images, volumes, netværk, logge og statistik. Det er en klient, ikke en motor: den bruger den Docker-daemon, du allerede kører (Docker Desktop, OrbStack, Colima), eller Apples værktøj <a href="#apple">container</a>, og tilføjer et overblik over flere værter, SSH-værter og en MCP-server. Se <a href="compare/">sammenligningen</a>.</p>
+              <p>Som GUI, ja. Gantry er en gratis, native macOS-app til at administrere containere, images, volumes, netværk, logge og statistik. Det er en klient, ikke en motor: den bruger den Docker-daemon, du allerede kører (Docker Desktop, OrbStack, Colima), eller Apples værktøj <a href="#apple">container</a>, og tilføjer et overblik over flere værter, SSH-værter og en MCP-server. Se <a href="compare/">sammenligningen</a>. For at skifte tilføjer <b>Arkiv ▸ Flyt fra Docker Desktop eller OrbStack…</b> den gamle motor som vært og kopierer dens images og volumes.</p>
             </details>
             <details class="faq-item">
               <summary>Hvordan installerer jeg Gantry?</summary>
@@ -615,6 +629,7 @@
         <a href="docker-desktop-to-apple-container/">Fra Docker Desktop</a>
         <a href="containers-on-external-drive/">Eksternt drev</a>
         <a href="docker-run-to-container/">Fra docker run</a>
+        <a href="dev-containers-apple-container/">Udviklingscontainere</a>
         <a href="../llms.txt">llms.txt</a>
         <a href="#install">Installer</a>
       </nav>

@@ -195,7 +195,7 @@
             "name": "Este Gantry o alternativă la Docker Desktop, OrbStack sau Podman Desktop?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Ca GUI, da. Gantry este o aplicație nativă macOS gratuită pentru gestionarea containerelor, imaginilor, volumelor, rețelelor, jurnalelor și statisticilor. Este un client, nu un motor: folosește daemonul Docker pe care îl rulați deja (Docker Desktop, OrbStack, Colima) sau instrumentul container de la Apple și adaugă o vizualizare pentru mai multe gazde, gazde SSH și un server MCP. Consultați comparația."
+              "text": "Ca GUI, da. Gantry este o aplicație nativă macOS gratuită pentru gestionarea containerelor, imaginilor, volumelor, rețelelor, jurnalelor și statisticilor. Este un client, nu un motor: folosește daemonul Docker pe care îl rulați deja (Docker Desktop, OrbStack, Colima) sau instrumentul container de la Apple și adaugă o vizualizare pentru mai multe gazde, gazde SSH și un server MCP. Consultați comparația. Pentru trecere, Fișier ▸ Mută de pe Docker Desktop sau OrbStack… adaugă vechiul motor ca gazdă și îi copiază imaginile și volumele."
             }
           },
           {
@@ -276,6 +276,38 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Da. Gantry include un server MCP și App Intents macOS, astfel încât Claude, Scurtături, Siri și scripturile au aceleași posibilități ca GUI-ul pe fiecare gazdă, inclusiv pe gazdele SSH: containere, imagini, volume, rețele, Compose, mașini apple/container, clustere Kubernetes, instrumentele de sistem apple_* (servicii, builder, registre, proprietăți, jurnale, kernel) și partajarea porturilor. Pe macOS 26 și versiunile ulterioare, Explică eșecul… întreabă și Apple Intelligence de ce a eșuat un container. Adăugați serverul MCP cu claude mcp add gantry -- /Applications/Gantry.app/Contents/Resources/gantry-mcp."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Cum trec de pe Docker Desktop sau OrbStack la Gantry?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Alegeți Fișier ▸ Mută de pe Docker Desktop sau OrbStack…. Gantry găsește Docker Desktop, OrbStack, Colima și Rancher Desktop, adaugă fiecare motor ca gazdă, copiază imaginile și volumele alese pe o gazdă apple/container și listează proiectele dvs. Compose. La sursă nu se schimbă nimic, deci puteți păstra vechiul instrument în timpul trecerii. Vedeți Trecerea de la Docker Desktop la Apple container."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Gantry acceptă containere de dezvoltare (devcontainer.json)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Da. Alegeți Fișier ▸ Deschide containerul de dezvoltare… sau trageți dosarul proiectului pe fereastră. Gantry citește devcontainer.json, descarcă sau construiește imaginea, montează dosarul, publică porturile și rulează comenzile ciclului de viață pe apple/container sau pe Docker local. Setările pe care nu le folosește, de exemplu features, le afișează. Vedeți Containere de dezvoltare cu apple/container."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ce trimite Întreabă Gantry și îmi poate modifica containerele?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Întreabă Gantry folosește doar modelul Apple Intelligence de pe dispozitiv, deci întrebarea și datele gazdei rămân pe Mac. Pentru răspuns citește liste, jurnale și setări. O modificare, de exemplu o repornire sau o eliminare, vine ca plan care rulează doar după un clic pe Rulează; o eliminare cere în plus confirmare. Dacă Apple Intelligence este dezactivat, Gantry spune asta și nu face nimic."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Pot deschide un container după nume în browser?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Da. Activați Configurări ▸ Domenii. Fiecare container care rulează cu un port HTTP se deschide la http://<name>.gantry.localhost, iar un serviciu Compose la http://<service>-<project>.gantry.localhost. Alegeți portul cu eticheta gantry.http-port. HTTPS este opțional și folosește un certificat local pe care îl aprobați în dialogul macOS."
             }
           }
         ]
@@ -362,6 +394,11 @@
           <div class="sec-main">
             <dl class="items">
               <div><dt>Lipiți un <code>docker run</code></dt><dd>Lipiți o comandă <code>docker run</code>, <code>podman run</code> sau <code>container run</code>, iar Gantry completează formularul Container nou, cu o listă a flagurilor pe care nu le poate folosi. Copiați orice container înapoi ca comandă sau salvați-l ca rețetă. <a href="../docker-run-to-container/">Cum funcționează</a></dd></div>
+              <div><dt>Containere de dezvoltare</dt><dd><b>Fișier ▸ Deschide containerul de dezvoltare…</b> (<span class="kbd">⇧⌘O</span>) sau un dosar tras pe fereastră citește <code>devcontainer.json</code>. Gantry descarcă sau construiește imaginea, montează dosarul la <code>/workspaces/&lt;name&gt;</code>, publică porturile și rulează comenzile ciclului de viață, pe apple/container sau Docker local. Apoi deschideți un terminal, sau VS Code cu Docker. Vedeți <a href="../dev-containers-apple-container/">Containere de dezvoltare cu apple/container</a>.</dd></div>
+              <div><dt>Containere la name.gantry.localhost</dt><dd>Activați <b>Configurări ▸ Domenii</b> și fiecare container care rulează cu un port HTTP se deschide la <code>http://web.gantry.localhost</code>, un serviciu Compose la <code>http://web-shop.gantry.localhost</code>. Un proxy din Gantry transmite cererile, inclusiv WebSockets. HTTPS opțional folosește un certificat local în care aveți încredere în dialogul macOS. Funcționează pentru apple/container, Docker local și redirecționări de porturi SSH.</dd></div>
+              <div><dt>Anularea unei eliminări</dt><dd>Când eliminați un container oprit, o imagine nefolosită, un volum sau o rețea, Gantry așteaptă 6 secunde și arată <b>Anulează</b>. Faceți clic sau apăsați <span class="kbd">⌘Z</span> ca să păstrați elementul. O eliminare care poate pierde date, de exemplu a unui container care rulează sau a unui volum montat, întreabă în continuare mai întâi. Dezactivați cu <b>Permite anularea după eliminare</b> în Configurări.</dd></div>
+              <div><dt>Modificarea CPU și a memoriei unui container</dt><dd><b>Editează resursele…</b> modifică CPU, memoria și politica de repornire ale unui container. Pe Docker, containerul care rulează primește noile valori. Pe apple/container, Gantry recreează containerul cu noile valori după confirmarea dvs.</dd></div>
+              <div><dt>Modificările de fișiere ale unui container</dt><dd>Fila <b>Modificări</b> listează fișierele pe care un container le-a adăugat, modificat sau șters, ca listă sau arbore. <b>Salvează ca imagine…</b> are depozitul, tagul, un mesaj, autorul și o opțiune de pauză.</dd></div>
               <div><dt>Terminal exec integrat</dt><dd>Emulare completă de terminal în orice container care rulează, local sau la distanță — cu teme de culori (Sistem, Solarized, Dracula, Nord).</dd></div>
               <div><dt>Browser de fișiere cu tragere și plasare</dt><dd>Răsfoiți sistemul de fișiere al unui container, mutați fișiere înăuntru și în afară și plasați dosare întregi direct din Finder — atât pe gazde Docker, cât și pe gazde apple/container.</dd></div>
               <div><dt>Deschidere în browser și redirecționare</dt><dd>Un clic deschide un port publicat. Porturile SSH sunt tunelate automat către <code>localhost</code> — iar dacă portul e ocupat, Gantry alege unul liber, pe care îl puteți modifica.</dd></div>
@@ -369,9 +406,17 @@
               <div><dt>Secrete din portchei în mediu</dt><dd>Păstrați parolele și tokenurile în portcheiul macOS (<b>Configurări → Secrete</b>) și folosiți-le ca variabile de mediu în Container nou și Rulare rapidă. Formularul afișează <code>keychain:NAME</code>, niciodată valoarea, iar Gantry citește valoarea doar când creează containerul. Exportul Compose, rețetele și Copiază ca comandă scriu numele, nu valoarea.</dd></div>
               <div><dt>Acțiuni pe mai multe elemente deodată</dt><dd>Selectați mai multe containere, imagini, volume sau rețele și porniți-le, opriți-le, reporniți-le sau eliminați-le dintr-un singur pas, cu progres și un raport pentru fiecare element.</dd></div>
               <div><dt>Statistici în timp real</dt><dd>CPU, memorie, rețea și I/O pe disc în grafice în timp real, cu eșantionare la fiecare secundă.</dd></div>
+              <div><dt>Pachete de rețea și pierderi</dt><dd>Fila Statistici arată ritmul pachetelor, pachetele pierdute și erorile pe fiecare direcție, iar Utilizarea resurselor poate sorta după pachete și pierderi. Gantry le arată când gazda le raportează: Docker o face, apple/container 1.7.1 raportează doar octeți.</dd></div>
+              <div><dt>Puncte de control (experimental)</dt><dd>Pe o gazdă Docker cu funcții experimentale și CRIU, fila <b>Puncte de control</b> a unui container creează, restaurează și șterge puncte de control, ca <code>docker checkpoint</code>. Alte gazde nu arată fila.</dd></div>
               <div><dt>Containere pe un disc extern</dt><dd>Mutați toate datele apple/container pe un disc extern, păstrați volumele pe un disc ales de dvs. și primiți un avertisment clar când acel disc nu este conectat. <a href="../containers-on-external-drive/">Citiți ghidul</a></dd></div>
             </dl>
             <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/stats-800.webp 800w, ../../assets/stats-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/stats.png" alt="Statistici în timp real ale containerelor: grafice CPU, memorie, rețea și I/O pe disc" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 1</span><b>Statistici în timp real.</b> CPU, memorie, rețea și I/O pe disc, eșantionate în fiecare secundă.</figcaption></figure>
+            <div class="figs">
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/domains-800.webp 800w, ../../assets/shots/0.31.0/domains-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/domains.png" alt="Detaliul containerului web în Gantry cu linkul Domeniu local http://web.gantry.localhost" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 2</span><b>Domeniu local.</b> Containerul web se deschide la http://web.gantry.localhost.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/undo-800.webp 800w, ../../assets/shots/0.31.0/undo-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/undo.png" alt="Lista de containere Gantry cu mesajul Removed worker și un buton Anulează" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 3</span><b>Anulează.</b> Eliminarea are loc după 6 secunde. Până atunci, Anulează sau ⌘Z păstrează containerul.</figcaption></figure>
+            </div>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/devcontainer-run-800.webp 800w, ../../assets/shots/0.31.0/devcontainer-run-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/devcontainer-run.png" alt="Foaia Gantry Deschide containerul de dezvoltare după pornire, cu ieșirea pip install și mesajul Containerul de dezvoltare rulează" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 4</span><b>Container de dezvoltare.</b> Comenzile ciclului de viață au rulat pe apple/container. Deschide terminalul deschide un shell în dosarul de lucru.</figcaption></figure>
+            <ul class="links"><li><a href="../dev-containers-apple-container/">Containere de dezvoltare cu Apple container pe Mac: devcontainer.json fără Docker</a></li></ul>
           </div>
         </div>
       </div>
@@ -384,11 +429,32 @@
           <div class="sec-main">
             <dl class="items">
               <div><dt>Construiți și descărcați imagini</dt><dd>Trageți un Dockerfile în fereastră pentru build cu jurnal în timp real sau descărcați după referință, cu progres pe fiecare strat. Adăugați taguri, curățați și citiți istoricul straturilor. O insignă marchează imaginile construite pentru altă arhitectură de CPU decât cea a gazdei.</dd></div>
+              <div><dt>Căutarea imaginilor</dt><dd>Căutați în Docker Hub și alte registre, vedeți tagurile unei imagini și descărcați una.</dd></div>
+              <div><dt>Actualizări de imagini</dt><dd>Gantry verifică registrul și marchează imaginile și containerele al căror tag are o imagine mai nouă.</dd></div>
               <div><dt>Istoricul build-urilor</dt><dd>Fiecare gazdă are o secțiune <b>Build-uri</b>: build-urile cu pașii lor, accesările din cache și jurnalul. Gantry păstrează build-urile pe care le pornește, cu numele argumentelor de build, dar fără valorile lor. Pe gazdele Docker citește și <code>docker buildx history</code> (buildx 0.23.0 sau mai nou). apple/container nu păstrează un istoric al build-urilor, așa că acolo vedeți build-urile pornite de Gantry.</dd></div>
               <div><dt>Scanați imaginile cu Trivy sau Grype</dt><dd>Alegeți <b>Scanează vulnerabilitățile…</b> pe o imagine. Gantry rulează Trivy (0.50.0 sau mai nou) sau Grype (0.74.0 sau mai nou), pe care l-ați instalat, de exemplu cu Homebrew, și grupează rezultatele de la critice la necunoscute. <b>Exportă SBOM</b> scrie CycloneDX sau, cu Trivy, SPDX. Funcționează pe apple/container, pe Docker local și pe Docker prin SSH, unde Gantry scanează copia din registru a unei imagini cu tag.</dd></div>
               <div><dt>Registre private</dt><dd>Descărcările folosesc <code>docker login</code>-ul pe care l-ați făcut deja — Gantry preia datele de autentificare din <code>~/.docker/config.json</code>, din helpers și din portchei, la creare, în Rulare rapidă și în Compose.</dd></div>
               <div><dt>Recuperați spațiu</dt><dd>Un panou arată ce ocupă spațiu — imagini orfane, containere oprite, volume nefolosite, cache de build — cu dimensiunile lor și curăță fiecare categorie sau pe toate. Pe apple/container rulează și Compactează discul.</dd></div>
+              <div><dt>Modele Docker Model Runner</dt><dd>Pe o gazdă Docker cu Docker Model Runner, secțiunea <b>Modele</b> listează modelele AI locale. Descărcați un model cu progres, vedeți dimensiunea, formatul și endpointul, trimiteți un prompt de test și eliminați-l.</dd></div>
             </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="sec" id="volumes">
+      <div class="wrap">
+        <div class="sec-head"><div><h2>Volume</h2></div><p>Backup, clonare și copiere a datelor volumelor, inclusiv pe altă gazdă.</p></div>
+        <div class="sec-body">
+          <ul class="rail"><li>docker volume create</li><li>container volume</li><li>tar -czf</li></ul>
+          <div class="sec-main">
+            <dl class="items">
+              <div><dt>Backupuri programate ale volumelor</dt><dd>Alegeți <b>Backup programat…</b> la un volum. Alegeți un dosar (și pe un disc extern), zilnic sau săptămânal, o oră și numărul de copii păstrate. Cât timp Gantry rulează, scrie la acea oră o arhivă tar, șterge cele mai vechi copii și face la următoarea pornire un backup ratat. Funcționează pe apple/container și pe gazde Docker, local și prin SSH.</dd></div>
+              <div><dt>Clonarea, exportul, importul și copierea volumelor</dt><dd><b>Clonează…</b> face o copie pe aceeași gazdă. <b>Exportă ca .tar.gz…</b> și <b>Importă din arhivă…</b> scriu și citesc arhive. <b>Copiază pe altă gazdă…</b> transmite un volum de pe o gazdă pe alta, de exemplu de pe Docker prin SSH pe apple/container, fără fișier pe Mac. Fiecare copie își arată progresul în Activitate și în bara de meniu, cu Anulează. O copie eșuată elimină volumul parțial.</dd></div>
+            </dl>
+            <div class="figs">
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/volume-menu-800.webp 800w, ../../assets/shots/0.31.0/volume-menu-1600.webp 1230w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/volume-menu.png" alt="Meniul unui volum în Gantry cu Clonează, Exportă ca .tar.gz, Copiază pe altă gazdă și Backup programat" width="1230" height="1478" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 5</span><b>Meniul volumului.</b> Clonare, export, import, copiere pe altă gazdă și backup programat.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/backup-sheet-800.webp 800w, ../../assets/shots/0.31.0/backup-sheet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/backup-sheet.png" alt="Foaia Gantry pentru backupul programat al db-data cu dosar, repetare zilnică, ora 03:00 și 7 copii păstrate" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 6</span><b>Programul backupului.</b> Un dosar, zilnic sau săptămânal, o oră și numărul de copii păstrate.</figcaption></figure>
+            </div>
           </div>
         </div>
       </div>
@@ -417,7 +483,7 @@
               <div><dt>Browser Kubernetes</dt><dd>Răsfoiți pod-uri, deployment-uri, StatefulSet-uri, DaemonSet-uri, servicii, Ingress-uri, ConfigMap-uri, secrete, noduri și evenimente din orice context kubeconfig. Urmăriți jurnalele pod-urilor, deschideți un shell, redirecționați un port, scalați, reporniți un rollout și aplicați YAML. Gantry comunică direct cu API-ul Kubernetes, așa că un cluster creat cu <code>container cluster create</code> poate fi răsfoit fără să instalați nimic altceva: fără <code>kubectl</code>.</dd></div>
               <div><dt>Clustere Kubernetes</dt><dd>Creați un cluster Kubernetes cu <code>container cluster</code>: dimensionați separat planul de control și workerii, alegeți CNI-ul și vedeți nodurile, versiunea Kubernetes și contextul kubeconfig. Nodurile clusterului sunt protejate împotriva opririi și ștergerii accidentale. <a href="../apple-container-kubernetes/">Aflați mai multe</a></dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/kubernetes-browser-800.webp 800w, ../../assets/shots/0.27.0/kubernetes-browser-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/kubernetes-browser.png" alt="Browserul Kubernetes din Gantry cu pod-uri, jurnale și redirecționări de porturi" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 2</span><b>Browser Kubernetes.</b> Pod-uri, jurnale, shell și redirecționări de porturi pentru orice context.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/kubernetes-browser-800.webp 800w, ../../assets/shots/0.27.0/kubernetes-browser-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/kubernetes-browser.png" alt="Browserul Kubernetes din Gantry cu pod-uri, jurnale și redirecționări de porturi" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 7</span><b>Browser Kubernetes.</b> Pod-uri, jurnale, shell și redirecționări de porturi pentru orice context.</figcaption></figure>
             <ul class="links"><li><a href="../apple-container-kubernetes/">Kubernetes pe apple/container</a></li><li><a href="../apple-container-kubernetes/#terminal">Kubernetes pe Mac</a></li></ul>
           </div>
         </div>
@@ -433,12 +499,15 @@
               <div><dt>Un singur panou pentru toate gazdele</dt><dd>Daemon local, flotă SSH și apple/container pe un singur ecran: minigrafice CPU și memorie în timp real, containere defalcate pe stări și probleme de sănătate care duc direct la cauză.</dd></div>
               <div><dt>Gazde la distanță prin SSH</dt><dd>Tunele exact ca <code>docker -H ssh://</code> prin <code>dial-stdio</code> — bastioane ProxyJump, autentificare cu mai multe chei, reconectare automată. Nimic de instalat pe server, secretele în portchei. Import cu un clic din <code>~/.ssh/config</code> și <code>docker context ls</code>.</dd></div>
               <div><dt>Utilizarea resurselor pentru toate gazdele</dt><dd>Un singur tabel sortabil cu containerele care rulează pe fiecare gazdă conectată: gazdă, nume, imagine, CPU, memorie, I/O de rețea, I/O pe disc și timp de funcționare. Filtrați după nume, imagine sau gazdă ori afișați o singură gazdă. Faceți dublu clic pe un rând pentru a deschide containerul. Tabelul folosește mostrele pe care Gantry le preia deja la fiecare 5 secunde, deci nu deschide fluxuri noi de statistici. Deschideți-l din bara laterală, cu <span class="kbd">⌘K</span> sau cu <code>gantry://open/usage</code>.</dd></div>
+              <div><dt>Mutare de pe Docker Desktop sau OrbStack</dt><dd><b>Fișier ▸ Mută de pe Docker Desktop sau OrbStack…</b> găsește Docker Desktop, OrbStack, Colima și Rancher Desktop după aplicațiile, socketurile și contextele lor Docker, chiar dacă nu rulează. Asistentul adaugă fiecare motor ca gazdă, copiază imaginile și volumele alese pe o gazdă apple/container și listează proiectele Compose. La sursă nu oprește și nu elimină nimic.</dd></div>
             </dl>
             <div class="figs">
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/fleet-800.webp 800w, ../../assets/fleet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/fleet.png" alt="Panoul de flotă cu o gazdă apple/container și o gazdă Docker, cu CPU-ul, memoria și containerele cele mai active ale acestora" width="1856" height="1190" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 3</span><b>Panoul de flotă.</b> Fiecare gazdă, încărcarea ei și containerele cele mai active, pe un singur ecran.</figcaption></figure>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/overview-800.webp 800w, ../../assets/overview-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/overview.png" alt="Prezentarea generală a gazdei cu indicatoare CPU și memorie și utilizarea discului de către Docker" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 4</span><b>Prezentarea gazdei.</b> Indicatoare, utilizarea discului, date despre daemon.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/fleet-800.webp 800w, ../../assets/fleet-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/fleet.png" alt="Panoul de flotă cu o gazdă apple/container și o gazdă Docker, cu CPU-ul, memoria și containerele cele mai active ale acestora" width="1856" height="1190" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 8</span><b>Panoul de flotă.</b> Fiecare gazdă, încărcarea ei și containerele cele mai active, pe un singur ecran.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/overview-800.webp 800w, ../../assets/overview-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/overview.png" alt="Prezentarea generală a gazdei cu indicatoare CPU și memorie și utilizarea discului de către Docker" width="3104" height="1986" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 9</span><b>Prezentarea gazdei.</b> Indicatoare, utilizarea discului, date despre daemon.</figcaption></figure>
             </div>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/fleet-activity-800.webp 800w, ../../assets/shots/0.29.0/fleet-activity-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/fleet-activity.png" alt="Tabelul Utilizarea resurselor cu containerele care rulează pe o gazdă apple/container și pe o gazdă Docker, sortate după CPU" width="1856" height="580" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 5</span><b>Utilizarea resurselor.</b> Toate containerele care rulează pe toate gazdele, sortate după CPU.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/fleet-activity-800.webp 800w, ../../assets/shots/0.29.0/fleet-activity-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/fleet-activity.png" alt="Tabelul Utilizarea resurselor cu containerele care rulează pe o gazdă apple/container și pe o gazdă Docker, sortate după CPU" width="1856" height="580" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 10</span><b>Utilizarea resurselor.</b> Toate containerele care rulează pe toate gazdele, sortate după CPU.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/migrate-800.webp 800w, ../../assets/shots/0.31.0/migrate-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/migrate.png" alt="Asistentul Gantry Mută de pe Docker Desktop sau OrbStack, pasul Gazde, cu Docker Desktop și OrbStack găsite după aplicație, socket și context Docker" width="2544" height="1704" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 11</span><b>Mută de pe Docker Desktop sau OrbStack.</b> Pasul 1 adaugă ca gazde motoarele găsite de Gantry.</figcaption></figure>
+            <ul class="links"><li><a href="../docker-desktop-to-apple-container/#assistant">De la Docker Desktop</a></li></ul>
           </div>
         </div>
       </div>
@@ -455,8 +524,9 @@
               <div><dt>Notificări de eșec</dt><dd>O notificare nativă când un container se închide neașteptat, rămâne fără memorie sau devine nesănătos pe orice gazdă. Faceți clic pe ea pentru a ajunge direct la container — opririle declanșate de dvs. nu generează notificări.</dd></div>
               <div><dt>„Explică eșecul” cu Apple Intelligence</dt><dd>Alegeți <b>Explică eșecul…</b> pe un container care s-a închis neașteptat sau pe o operațiune eșuată. Gantry trimite jurnalele recente și detaliile, fără valorile variabilelor de mediu și fără textul care seamănă cu un secret, la modelul de pe dispozitiv și afișează cauza probabilă, dovezile și pașii următori. Jurnalele lungi pot ajunge la Private Cloud Compute (macOS 27). Panoul arată exact ce s-a trimis.</dd></div>
               <div><dt>Capturi de ecran în „Explică eșecul”</dt><dd>Trageți, lipiți sau adăugați până la 3 imagini în „Explică eșecul”, de exemplu o captură de ecran a unei pagini de eroare. Imaginile rămân pe acest Mac: doar modelul de pe dispozitiv le citește (macOS 27), niciodată Private Cloud Compute.</dd></div>
+              <div><dt>Raport de diagnosticare</dt><dd><b>Ajutor ▸ Creează raport de diagnosticare…</b> strânge versiunile aplicației și ale gazdelor, verificările conexiunii și jurnalul recent într-un fișier zip. Verificați fiecare fișier înainte de salvare. Numele gazdelor nu sunt incluse decât dacă le adăugați, iar adresele IP pot fi mascate. <b>Raportează o problemă…</b> deschide un issue pe GitHub cu rezumatul.</dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/explain-failure-800.webp 800w, ../../assets/shots/0.27.0/explain-failure-1600.webp 1292w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/explain-failure.png" alt="Panoul „Explică eșecul” cu cauza probabilă și pașii următori" width="1292" height="1332" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 6</span><b>Explică eșecul.</b> Cauza probabilă, dovezile și pașii următori.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.27.0/explain-failure-800.webp 800w, ../../assets/shots/0.27.0/explain-failure-1600.webp 1292w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.27.0/explain-failure.png" alt="Panoul „Explică eșecul” cu cauza probabilă și pașii următori" width="1292" height="1332" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 12</span><b>Explică eșecul.</b> Cauza probabilă, dovezile și pașii următori.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -473,8 +543,9 @@
               <div><dt>Paletă de comenzi</dt><dd>Apăsați <span class="kbd">⌘K</span> și tastați. O singură căutare acoperă containere, proiecte Compose, imagini, volume, rețele, mașini, clustere și gazde, cu acțiuni precum Pornește, Afișează jurnalele și Deschide shell.</dd></div>
               <div><dt>Touch ID pentru acțiuni distructive</dt><dd>Dacă activați opțiunea, Gantry cere Touch ID — sau parola de autentificare — înainte de a elimina un container sau de a șterge o gazdă. Secretele stau deja în portchei.</dd></div>
               <div><dt>Teme pentru terminal</dt><dd>Îmbrăcați shellul integrat în Sistem, Solarized Dark, Dracula sau Nord — o paletă completă pentru prim-plan, fundal și 16 culori ANSI, aplicată pe loc.</dd></div>
+              <div><dt>Liquid Glass în macOS 27</dt><dd>Gantry este construit cu SDK-ul macOS 27. Panourile și barele plutitoare folosesc Liquid Glass, barele de instrumente păstrează butoanele principale într-o fereastră îngustă, iar aplicația respectă Reduceți transparența și Măriți contrastul.</dd></div>
             </dl>
-            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/menu-bar-progress-1600.webp 640w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/menu-bar-progress.png" alt="Panoul din bara de meniu cu două descărcări de imagini în curs, cu straturile, octeții și butoanele Anulează ale acestora" width="640" height="460" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 7</span><b>Activitate în bara de meniu.</b> Straturi, octeți, timp și Anulează pentru fiecare descărcare.</figcaption></figure>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.29.0/menu-bar-progress-1600.webp 640w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.29.0/menu-bar-progress.png" alt="Panoul din bara de meniu cu două descărcări de imagini în curs, cu straturile, octeții și butoanele Anulează ale acestora" width="640" height="460" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 13</span><b>Activitate în bara de meniu.</b> Straturi, octeți, timp și Anulează pentru fiecare descărcare.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -512,6 +583,7 @@
               <li><a href="../docker-desktop-to-apple-container/">De la Docker Desktop</a></li>
               <li><a href="../containers-on-external-drive/">Disc extern</a></li>
               <li><a href="../docker-run-to-container/">Din docker run</a></li>
+              <li><a href="../dev-containers-apple-container/">Containere de dezvoltare</a></li>
             </ul>
           </div>
         </div>
@@ -532,9 +604,11 @@
               </div>
             </div>
             <dl class="items">
+              <div><dt>Întreabă Gantry</dt><dd>Scrieți o cerere în paleta <span class="kbd">⌘K</span>, de exemplu „repornește web și api” sau „de ce repornește db”. Apple Intelligence de pe Mac citește datele gazdei și răspunde cu sursele folosite. O modificare vine ca plan care rulează doar după un clic pe <b>Rulează</b>, iar o eliminare cere confirmare. Nimic nu ajunge pe un server.</dd></div>
               <div><dt>Copiază ca prompt</dt><dd>Apăsați <span class="kbd">⌥⌘P</span> pe orice container și Gantry pune în clipboard un prompt de depanare gata de lipit — gazda și cum se ajunge la ea, <code>host_id</code>-ul MCP și instrumentele, starea completă a containerului și o sarcină potrivită simptomului.</dd></div>
               <div><dt>Instrumente MCP pentru agenți</dt><dd>Serverul MCP inclus le oferă agenților aceeași acoperire: containere, mașini, clustere și instrumentele de sistem <code>apple_*</code> pentru servicii, builder, registre, proprietăți, jurnale și kerneluri.</dd></div>
             </dl>
+            <figure class="guide-shot"><picture><source type="image/webp" srcset="../../assets/shots/0.31.0/ask-800.webp 800w, ../../assets/shots/0.31.0/ask-1600.webp 1504w" sizes="(max-width: 800px) 100vw, 760px"><img src="../../assets/shots/0.31.0/ask.png" alt="Fereastra Întreabă Gantry cu cererea restart web and api, răspunsul, un plan Repornește web, api cu Renunță și Rulează, și sursele" width="1504" height="1344" loading="lazy" decoding="async"></picture><figcaption><span class="fig-n">Fig. 14</span><b>Întreabă Gantry.</b> Modelul de pe dispozitiv propune un plan. Nimic nu rulează înainte de clic pe Rulează.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -603,7 +677,7 @@
             </details>
             <details class="faq-item">
               <summary>Este Gantry o alternativă la Docker Desktop, OrbStack sau Podman Desktop?</summary>
-              <p>Ca GUI, da. Gantry este o aplicație nativă macOS gratuită pentru gestionarea containerelor, imaginilor, volumelor, rețelelor, jurnalelor și statisticilor. Este un client, nu un motor: folosește daemonul Docker pe care îl rulați deja (Docker Desktop, OrbStack, Colima) sau instrumentul <a href="#apple">container</a> de la Apple și adaugă o vizualizare pentru mai multe gazde, gazde SSH și un server MCP. Consultați <a href="../compare/">comparația</a>.</p>
+              <p>Ca GUI, da. Gantry este o aplicație nativă macOS gratuită pentru gestionarea containerelor, imaginilor, volumelor, rețelelor, jurnalelor și statisticilor. Este un client, nu un motor: folosește daemonul Docker pe care îl rulați deja (Docker Desktop, OrbStack, Colima) sau instrumentul <a href="#apple">container</a> de la Apple și adaugă o vizualizare pentru mai multe gazde, gazde SSH și un server MCP. Consultați <a href="../compare/">comparația</a>. Pentru trecere, <b>Fișier ▸ Mută de pe Docker Desktop sau OrbStack…</b> adaugă vechiul motor ca gazdă și îi copiază imaginile și volumele.</p>
             </details>
             <details class="faq-item">
               <summary>Gantry este gratuit?</summary>
@@ -645,6 +719,22 @@
               <summary>Pot agenții AI să controleze Gantry?</summary>
               <p>Da. Gantry include un <a href="#agents">server MCP</a> și App Intents macOS, astfel încât Claude, Scurtături, Siri și scripturile au aceleași posibilități ca GUI-ul pe fiecare gazdă, inclusiv pe gazdele SSH: containere, imagini, volume, rețele, Compose, mașini apple/container, clustere Kubernetes, instrumentele de sistem <code>apple_*</code> (servicii, builder, registre, proprietăți, jurnale, kernel) și partajarea porturilor. Pe macOS 26 și versiunile ulterioare, <b>Explică eșecul…</b> întreabă și Apple Intelligence de ce a eșuat un container. Adăugați serverul MCP cu <code>claude mcp add gantry -- /Applications/Gantry.app/Contents/Resources/gantry-mcp</code>.</p>
             </details>
+            <details class="faq-item">
+              <summary>Cum trec de pe Docker Desktop sau OrbStack la Gantry?</summary>
+              <p>Alegeți <b>Fișier ▸ Mută de pe Docker Desktop sau OrbStack…</b>. Gantry găsește Docker Desktop, OrbStack, Colima și Rancher Desktop, adaugă fiecare motor ca gazdă, copiază imaginile și volumele alese pe o gazdă apple/container și listează proiectele dvs. Compose. La sursă nu se schimbă nimic, deci puteți păstra vechiul instrument în timpul trecerii. Vedeți <a href="../docker-desktop-to-apple-container/">Trecerea de la Docker Desktop la Apple container</a>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Gantry acceptă containere de dezvoltare (devcontainer.json)?</summary>
+              <p>Da. Alegeți <b>Fișier ▸ Deschide containerul de dezvoltare…</b> sau trageți dosarul proiectului pe fereastră. Gantry citește <code>devcontainer.json</code>, descarcă sau construiește imaginea, montează dosarul, publică porturile și rulează comenzile ciclului de viață pe apple/container sau pe Docker local. Setările pe care nu le folosește, de exemplu <code>features</code>, le afișează. Vedeți <a href="../dev-containers-apple-container/">Containere de dezvoltare cu apple/container</a>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Ce trimite Întreabă Gantry și îmi poate modifica containerele?</summary>
+              <p>Întreabă Gantry folosește doar modelul Apple Intelligence de pe dispozitiv, deci întrebarea și datele gazdei rămân pe Mac. Pentru răspuns citește liste, jurnale și setări. O modificare, de exemplu o repornire sau o eliminare, vine ca plan care rulează doar după un clic pe <b>Rulează</b>; o eliminare cere în plus confirmare. Dacă Apple Intelligence este dezactivat, Gantry spune asta și nu face nimic.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Pot deschide un container după nume în browser?</summary>
+              <p>Da. Activați <b>Configurări ▸ Domenii</b>. Fiecare container care rulează cu un port HTTP se deschide la <code>http://&lt;name&gt;.gantry.localhost</code>, iar un serviciu Compose la <code>http://&lt;service&gt;-&lt;project&gt;.gantry.localhost</code>. Alegeți portul cu eticheta <code>gantry.http-port</code>. HTTPS este opțional și folosește un certificat local pe care îl aprobați în dialogul macOS.</p>
+            </details>
           </div>
         </div>
       </div>
@@ -668,6 +758,7 @@
         <a href="../docker-desktop-to-apple-container/">De la Docker Desktop</a>
         <a href="../containers-on-external-drive/">Disc extern</a>
         <a href="../docker-run-to-container/">Din docker run</a>
+        <a href="../dev-containers-apple-container/">Containere de dezvoltare</a>
         <a href="../../llms.txt">llms.txt</a>
         <a href="../#install">Instalare</a>
       </nav>

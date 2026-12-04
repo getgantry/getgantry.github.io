@@ -10,4 +10,4 @@ description: "Task list for the Gantry 0.31.1 site update"
 - [x] T003 Set the Gantry comparison cell to "0.31.1 (2026-12-03)" in the 27 `i18n/*.json` files
 - [x] T004 Set "Current version: 0.31.1." in `llms.txt`
 - [ ] T005 Run `build_docs.py`, `build_pages.py`, `build_pages.py --check` and `scripts/check_links.py`
-- [ ] T006 Merge, then send the changed URLs to IndexNow
+- [x] T006 Merge, then send the changed URLs to IndexNow. Result: PR #13 merged, the live site shows 0.31.1, IndexNow returned 200 for 282 URLs

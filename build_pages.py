@@ -16,8 +16,8 @@ from build_docs import GITHUB
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://getgantry.github.io"
-UPDATED = "2026-12-03"
-APP_VERSION = "0.31.0"
+UPDATED = "2026-12-04"
+APP_VERSION = "0.31.1"
 # Features that are built on a branch but not merged yet. The pages show the text for the shipped state only when
 # the flag is True; flip a flag when its branch merges and rebuild.
 FLAGS = {
